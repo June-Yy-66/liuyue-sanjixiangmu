@@ -6,7 +6,7 @@
 <!--
   姓名：刘悦 | 学号：24002120220
   时间：2026-12-04 | 大模型：DeepSeek-V4.1-Flash
-  功能：iCity「随便看看」列表页（分类筛选、卡片列表、分页）
+  功能：iCity「随便看看」列表页（标题旁下拉分类筛选、卡片列表、分页）
 -->
 <title>随便看看 - iCity</title>
 <link rel="stylesheet" href="css/ly_list.css">
@@ -19,11 +19,18 @@
         <path d="m14.5 5-7 7 7 7"/>
       </svg>
     </a>
-    <h1 class="ly_list_title">随便看看</h1>
-  </header>
 
-  <!-- 分类筛选 -->
-  <nav class="ly_filter" id="lyFilter" aria-label="分类筛选"></nav>
+    <div class="ly_list_titlebox">
+      <h1 class="ly_list_title">随便看看</h1>
+      <button class="ly_drop_toggle" type="button" id="lyDropToggle" aria-label="选择分类">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="m6.5 9.5 5.5 5 5.5-5"/>
+        </svg>
+      </button>
+      <!-- 分类下拉菜单 -->
+      <div class="ly_dropdown" id="lyDropdown" hidden></div>
+    </div>
+  </header>
 
   <!-- 卡片列表 -->
   <main class="ly_list" id="lyCardList"></main>

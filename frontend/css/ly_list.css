@@ -2,7 +2,7 @@
 /*
   姓名：刘悦 | 学号：24002120220
   时间：2026-12-04 | 大模型：DeepSeek-V4.1-Flash
-  功能：「随便看看」列表页样式（顶栏、分类筛选、卡片列表、分页）
+  功能：「随便看看」列表页样式（标题旁分类下拉菜单、卡片列表、分页）
 */
 
 /* 1rem = 375px 设计稿下的 16px，随屏幕宽度等比缩放 */
@@ -36,12 +36,15 @@ body {
   height: 3.2rem;
   display: flex;
   align-items: center;
+  justify-content: center;
   padding: 0 0.6rem;
   background: #ffffff;
   border-bottom: 1px solid #f1f1f1;
 }
 
 .ly_list_back {
+  position: absolute;
+  left: 0.55rem;
   width: 2rem;
   height: 2rem;
   display: flex;
@@ -56,52 +59,82 @@ body {
   height: 1.35rem;
 }
 
+.ly_list_titlebox {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.12rem;
+}
+
 .ly_list_title {
-  position: absolute;
-  left: 0;
-  right: 0;
   margin: 0;
-  text-align: center;
   font-size: 1rem;
   font-weight: 600;
   color: #1c1c1c;
-  pointer-events: none;
 }
 
-/* 分类筛选 */
-.ly_filter {
-  position: sticky;
-  top: 3.2rem;
-  z-index: 9;
+.ly_drop_toggle {
+  width: 1.35rem;
+  height: 1.35rem;
   display: flex;
-  gap: 0.5rem;
-  padding: 0.7rem 0.85rem;
-  overflow-x: auto;
-  background: #ffffff;
-  border-bottom: 1px solid #f1f1f1;
-  scrollbar-width: none;
-}
-
-.ly_filter::-webkit-scrollbar {
-  display: none;
-}
-
-.ly_filter_item {
-  flex: 0 0 auto;
-  padding: 0.32rem 0.8rem;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
   border: none;
-  border-radius: 999px;
-  background: #f2f3f5;
-  color: #6b6f76;
-  font-size: 0.74rem;
-  font-family: inherit;
+  background: none;
+  color: #9aa0aa;
   cursor: pointer;
-  transition: background 0.15s ease, color 0.15s ease;
 }
 
-.ly_filter_item.ly_filter_on {
-  background: #2f3542;
-  color: #ffffff;
+.ly_drop_toggle svg {
+  width: 0.9rem;
+  height: 0.9rem;
+  transition: transform 0.2s ease;
+}
+
+.ly_drop_toggle.ly_drop_on svg {
+  transform: rotate(180deg);
+}
+
+/* 分类下拉菜单 */
+.ly_dropdown {
+  position: absolute;
+  top: 2.15rem;
+  left: 50%;
+  z-index: 20;
+  transform: translateX(-50%);
+  min-width: 8.4rem;
+  padding: 0.28rem;
+  border-radius: 0.6rem;
+  background: #ffffff;
+  box-shadow: 0 6px 1.2rem rgba(28, 28, 28, 0.14);
+}
+
+.ly_drop_item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 0.48rem 0.62rem;
+  border: none;
+  border-radius: 0.42rem;
+  background: none;
+  color: #4a4f57;
+  font-size: 0.76rem;
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.ly_drop_item.ly_drop_item_on {
+  background: #f2f4f8;
+  color: #2f3542;
+  font-weight: 600;
+}
+
+.ly_drop_check {
+  font-size: 0.72rem;
+  color: #4a7fd4;
 }
 
 /* 卡片列表 */
@@ -110,25 +143,24 @@ body {
 }
 
 .ly_card {
-  display: flex;
-  gap: 0.7rem;
-  padding: 0.7rem;
-  margin-bottom: 0.7rem;
-  background: #ffffff;
+  margin-bottom: 0.75rem;
   border-radius: 0.9rem;
+  overflow: hidden;
+  background: #ffffff;
   box-shadow: 0 1px 0.55rem rgba(28, 28, 28, 0.06);
 }
 
-.ly_card_thumb {
-  flex: 0 0 auto;
-  width: 5.6rem;
-  height: 5.6rem;
-  border-radius: 0.65rem;
+.ly_card_media {
+  position: relative;
+  padding-top: 62.5%;
   overflow: hidden;
   background: #f2f2f2;
 }
 
-.ly_card_thumb img {
+.ly_card_media img {
+  position: absolute;
+  top: 0;
+  left: 0;
   display: block;
   width: 100%;
   height: 100%;
@@ -136,27 +168,20 @@ body {
 }
 
 .ly_card_body {
-  flex: 1;
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-  padding: 0.1rem 0;
+  padding: 0.7rem 0.8rem 0.78rem;
 }
 
 .ly_card_title {
   margin: 0;
-  font-size: 0.88rem;
+  font-size: 0.9rem;
   font-weight: 600;
-  color: #1c1c1c;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  color: #1f1f1f;
 }
 
 .ly_card_desc {
-  margin: 0.28rem 0 0;
+  margin: 0.3rem 0 0;
   font-size: 0.72rem;
-  line-height: 1.5;
+  line-height: 1.55;
   color: #8f939a;
   display: -webkit-box;
   -webkit-box-orient: vertical;
@@ -168,8 +193,7 @@ body {
   display: flex;
   align-items: center;
   gap: 0.45rem;
-  margin-top: auto;
-  padding-top: 0.4rem;
+  margin-top: 0.5rem;
   font-size: 0.66rem;
   color: #a8acb4;
 }

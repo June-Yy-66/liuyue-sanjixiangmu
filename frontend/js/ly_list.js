@@ -1,7 +1,7 @@
 /*
   姓名：刘悦 | 学号：24002120220
   时间：2026-12-04 | 大模型：DeepSeek-V4.1-Flash
-  功能：「随便看看」列表页交互（分类筛选、卡片渲染、分页、点赞）
+  功能：「随便看看」列表页交互（标题旁下拉分类筛选、卡片渲染、分页、点赞）
 */
 
 /* 分类配置 */
@@ -30,7 +30,7 @@ const ly_posts = [
 ];
 
 /* 每页条数 */
-const ly_pageSize = 4;
+const ly_pageSize = 3;
 
 /* 页面状态 */
 const ly_state = { ly_category: 'all', ly_page: 1 };
@@ -58,30 +58,49 @@ function ly_getCategoryLabel(ly_key) {
 }
 
 /**
- * 渲染顶部分类筛选按钮
+ * 渲染下拉菜单中的分类项
  */
-function ly_renderFilter() {
-  const ly_box = document.getElementById('lyFilter');
-  ly_box.innerHTML = '';
+function ly_renderDropdown() {
+  const ly_menu = document.getElementById('lyDropdown');
+  ly_menu.innerHTML = '';
   ly_categories.forEach(function (ly_cat) {
-    const ly_btn = document.createElement('button');
-    ly_btn.type = 'button';
-    ly_btn.className = 'ly_filter_item' + (ly_state.ly_category === ly_cat.key ? ' ly_filter_on' : '');
-    ly_btn.textContent = ly_cat.label;
-    ly_btn.dataset.ly_cat = ly_cat.key;
-    ly_btn.addEventListener('click', function () {
-      if (ly_state.ly_category === ly_cat.key) {
-        return;
-      }
-      ly_state.ly_category = ly_cat.key;
-      ly_state.ly_page = 1;
-      console.log('[iCity] 切换分类：' + ly_cat.label);
-      ly_renderFilter();
-      ly_renderCards();
-      ly_renderPager();
+    const ly_item = document.createElement('button');
+    ly_item.type = 'button';
+    ly_item.className = 'ly_drop_item' + (ly_state.ly_category === ly_cat.key ? ' ly_drop_item_on' : '');
+    ly_item.innerHTML = '<span>' + ly_cat.label + '</span>' +
+      (ly_state.ly_category === ly_cat.key ? '<span class="ly_drop_check">✓</span>' : '');
+    ly_item.addEventListener('click', function () {
+      ly_selectCategory(ly_cat.key);
     });
-    ly_box.appendChild(ly_btn);
+    ly_menu.appendChild(ly_item);
   });
+}
+
+/**
+ * 打开或收起分类下拉菜单
+ */
+function ly_toggleDropdown(ly_open) {
+  const ly_menu = document.getElementById('lyDropdown');
+  const ly_toggle = document.getElementById('lyDropToggle');
+  const ly_willOpen = typeof ly_open === 'boolean' ? ly_open : ly_menu.hidden;
+  ly_menu.hidden = !ly_willOpen;
+  ly_toggle.classList.toggle('ly_drop_on', ly_willOpen);
+  if (ly_willOpen) {
+    console.log('[iCity] 打开分类下拉菜单');
+  }
+}
+
+/**
+ * 选择分类，重置到第一页并重新渲染
+ */
+function ly_selectCategory(ly_key) {
+  ly_state.ly_category = ly_key;
+  ly_state.ly_page = 1;
+  ly_toggleDropdown(false);
+  ly_renderDropdown();
+  ly_renderCards();
+  ly_renderPager();
+  console.log('[iCity] 选择分类：' + ly_getCategoryLabel(ly_key));
 }
 
 /**
@@ -105,7 +124,7 @@ function ly_renderCards() {
     const ly_card = document.createElement('article');
     ly_card.className = 'ly_card';
     ly_card.innerHTML =
-      '<div class="ly_card_thumb"><img src="' + ly_item.ly_image + '" alt="' + ly_item.ly_title + '" loading="lazy"></div>' +
+      '<div class="ly_card_media"><img src="' + ly_item.ly_image + '" alt="' + ly_item.ly_title + '" loading="lazy"></div>' +
       '<div class="ly_card_body">' +
         '<h2 class="ly_card_title">' + ly_item.ly_title + '</h2>' +
         '<p class="ly_card_desc">' + ly_item.ly_desc + '</p>' +
@@ -202,9 +221,25 @@ function ly_goPage(ly_page) {
  * 列表页初始化入口
  */
 function ly_initListPage() {
-  ly_renderFilter();
+  ly_renderDropdown();
   ly_renderCards();
   ly_renderPager();
+
+  document.getElementById('lyDropToggle').addEventListener('click', function (ly_event) {
+    ly_event.stopPropagation();
+    ly_toggleDropdown();
+  });
+
+  document.addEventListener('click', function () {
+    ly_toggleDropdown(false);
+  });
+
+  document.addEventListener('keydown', function (ly_event) {
+    if (ly_event.key === 'Escape') {
+      ly_toggleDropdown(false);
+    }
+  });
+
   console.log('[iCity] 列表页初始化完成，共 ' + ly_posts.length + ' 条数据');
 }
 
