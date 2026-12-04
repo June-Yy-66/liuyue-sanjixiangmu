@@ -153,7 +153,8 @@ function ly_renderCards() {
       '</div>';
 
     const ly_likeBtn = ly_card.querySelector('.ly_card_like');
-    ly_likeBtn.addEventListener('click', function () {
+    ly_likeBtn.addEventListener('click', function (ly_event) {
+      ly_event.stopPropagation();
       const ly_isOn = ly_likeBtn.classList.toggle('ly_card_liked');
       const ly_numEl = ly_likeBtn.querySelector('span');
       const ly_num = parseInt(ly_numEl.textContent, 10) || 0;
@@ -165,6 +166,13 @@ function ly_renderCards() {
     ly_img.addEventListener('error', function () {
       console.error('[iCity] 图片加载失败：' + ly_item.ly_image);
     });
+
+    // 点击卡片进入详情页，通过 URL 传递 id
+    ly_card.addEventListener('click', function () {
+      console.log('[iCity] 打开详情：detail.html?id=' + ly_item.ly_id);
+      window.location.href = 'detail.html?id=' + ly_item.ly_id;
+    });
+    ly_card.style.cursor = 'pointer';
 
     ly_listEl.appendChild(ly_card);
   });
