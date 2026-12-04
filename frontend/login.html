@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<!--
+  姓名：刘悦 | 学号：24002120220
+  时间：2026-12-04 | 大模型：DeepSeek-V4.1-Flash
+  功能：iCity ID 登录页（图3 还原，星空背景 + 地球）
+-->
+<title>iCity ID 登录</title>
+<link rel="stylesheet" href="css/ly_auth.css">
+</head>
+<body>
+<div class="ly_auth_page ly_auth_page_login">
+  <div class="ly_stars" aria-hidden="true"></div>
+  <a class="ly_back" href="index.html">返回</a>
+
+  <div class="ly_auth_content">
+    <h1 class="ly_auth_title">icity</h1>
+    <p class="ly_auth_sub">iCity ID 账号登录</p>
+
+    <form class="ly_form" id="ly_login_form" novalidate>
+      <div class="ly_field">
+        <svg class="ly_field_icon" viewBox="0 0 24 24" fill="none" stroke="#b9b9b9" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="8" r="3.4"/>
+          <path d="M5 19c1.2-3.2 3.8-4.6 7-4.6s5.8 1.4 7 4.6"/>
+        </svg>
+        <span class="ly_field_split"></span>
+        <input class="ly_input" id="ly_login_account" type="text" placeholder="输入 iCity ID/邮箱" autocomplete="username">
+      </div>
+
+      <div class="ly_field">
+        <svg class="ly_field_icon" viewBox="0 0 24 24" fill="none" stroke="#b9b9b9" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="4.5" y="10" width="15" height="10" rx="2.8"/>
+          <path d="M8 10V7.5a4 4 0 0 1 8 0V10"/>
+        </svg>
+        <span class="ly_field_split"></span>
+        <input class="ly_input" id="ly_login_pwd" type="password" placeholder="输入你的密码" autocomplete="current-password">
+        <button class="ly_eye" type="button" data-target="ly_login_pwd" aria-label="显示或隐藏密码">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#c2c2c2" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M2.6 12S6.1 6.2 12 6.2 21.4 12 21.4 12 17.9 17.8 12 17.8 2.6 12 2.6 12Z"/>
+            <circle cx="12" cy="12" r="2.6"/>
+          </svg>
+        </button>
+      </div>
+
+      <button class="ly_submit ly_submit_login" type="submit">登录</button>
+    </form>
+
+    <a class="ly_forgot" href="#" id="ly_forgot">忘记密码？点这里</a>
+  </div>
+
+  <div class="ly_earth" aria-hidden="true"></div>
+  <div class="ly_cloud ly_cloud_a" aria-hidden="true"></div>
+  <div class="ly_cloud ly_cloud_b" aria-hidden="true"></div>
+  <div class="ly_cloud ly_cloud_c" aria-hidden="true"></div>
+
+  <div class="ly_toast" id="ly_toast" role="status"></div>
+</div>
+<script src="js/ly_auth.js"></script>
+</body>
+</html>

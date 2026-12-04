@@ -1,0 +1,418 @@
+@charset "UTF-8";
+/*
+  姓名：刘悦 | 学号：24002120220
+  时间：2026-12-04 | 大模型：DeepSeek-V4.1-Flash
+  功能：iCity ID 注册页 / 登录页样式（星空渐变背景、地球与云朵、表单）
+*/
+
+html {
+  font-size: min(4.26667vw, 17.92px);
+}
+
+body {
+  margin: 0;
+  background: #20243a;
+  color: #ffffff;
+  font-family: "PingFang SC", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* 页面容器：手机端比例，桌面居中显示 */
+.ly_auth_page {
+  position: relative;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 26.25rem;
+  min-height: 100vh;
+  min-height: 100dvh;
+  margin: 0 auto;
+  padding: 2.5rem 0 4rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: linear-gradient(
+    180deg,
+    #1e2238 0%,
+    #262c49 26%,
+    #3a4064 52%,
+    #5f6484 74%,
+    #97969f 100%
+  );
+}
+
+/* 登录页内容整体略靠上，与设计稿一致 */
+.ly_auth_page_login {
+  padding-bottom: 7.2rem;
+}
+
+/* 星空 */
+.ly_stars {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.ly_star {
+  position: absolute;
+  border-radius: 50%;
+  background: #ffffff;
+}
+
+/* 返回按钮 */
+.ly_back {
+  position: absolute;
+  top: 1rem;
+  left: 1rem;
+  z-index: 5;
+  padding: 0.4rem 0.9rem;
+  border-radius: 0.4rem;
+  background: rgba(22, 24, 36, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  color: #dcdce2;
+  font-size: 0.95rem;
+  text-decoration: none;
+}
+
+.ly_back:active {
+  background: rgba(22, 24, 36, 0.75);
+}
+
+/* 内容区 */
+.ly_auth_content {
+  position: relative;
+  z-index: 3;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.ly_auth_title {
+  margin: 0;
+  font-size: 3.5rem;
+  line-height: 1;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: #ffffff;
+  font-family: "Avenir Next", "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  text-shadow: 0 0.3rem 0.9rem rgba(0, 0, 0, 0.35);
+}
+
+.ly_auth_sub {
+  margin: 1.25rem 0 0;
+  font-size: 1.1rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: #ffffff;
+}
+
+/* 表单 */
+.ly_form {
+  width: 58%;
+  margin-top: 2rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.ly_field {
+  box-sizing: border-box;
+  width: 100%;
+  height: 2.65rem;
+  margin-bottom: 0.62rem;
+  padding: 0 0.85rem;
+  display: flex;
+  align-items: center;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.94);
+  box-shadow: 0 0.18rem 0.55rem rgba(0, 0, 0, 0.14);
+}
+
+.ly_field_icon {
+  flex: 0 0 auto;
+  width: 1.15rem;
+  height: 1.15rem;
+}
+
+.ly_field_split {
+  flex: 0 0 auto;
+  width: 1px;
+  height: 55%;
+  margin: 0 0.7rem;
+  background: #e2e2e2;
+}
+
+.ly_input {
+  flex: 1;
+  min-width: 0;
+  padding: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: #3a3a3a;
+  font-size: 0.92rem;
+  font-family: inherit;
+}
+
+.ly_input::placeholder {
+  color: #b3b3b3;
+}
+
+.ly_eye {
+  flex: 0 0 auto;
+  width: 1.35rem;
+  height: 1.35rem;
+  padding: 0;
+  border: none;
+  background: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ly_eye svg {
+  width: 100%;
+  height: 100%;
+}
+
+/* 协议勾选 */
+.ly_agree {
+  width: 100%;
+  margin: 0.2rem 0 0.85rem;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  color: #ffffff;
+  font-size: 0.82rem;
+  line-height: 1.5;
+}
+
+.ly_check {
+  flex: 0 0 auto;
+  width: 1.05rem;
+  height: 1.05rem;
+  margin: 0.1rem 0 0;
+  padding: 0;
+  border: none;
+  border-radius: 0.22rem;
+  background: #ffffff;
+  appearance: none;
+  -webkit-appearance: none;
+  position: relative;
+  cursor: pointer;
+}
+
+.ly_check:checked {
+  background: #4fb14f;
+}
+
+.ly_check:checked::after {
+  content: "";
+  position: absolute;
+  left: 0.32rem;
+  top: 0.14rem;
+  width: 0.26rem;
+  height: 0.52rem;
+  border-right: 2px solid #ffffff;
+  border-bottom: 2px solid #ffffff;
+  transform: rotate(42deg);
+}
+
+/* 提交按钮 */
+.ly_submit {
+  width: 100%;
+  height: 2.75rem;
+  border: none;
+  border-radius: 999px;
+  color: #ffffff;
+  font-size: 1.1rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-indent: 0.2em;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.ly_submit:active {
+  filter: brightness(0.95);
+}
+
+.ly_submit_reg {
+  background: linear-gradient(#5fc75f, #47b049);
+  box-shadow: 0 0.3rem 0.7rem rgba(0, 0, 0, 0.18);
+}
+
+.ly_submit_login {
+  background: linear-gradient(#90a4df, #7088ce);
+  box-shadow: 0 0.3rem 0.7rem rgba(0, 0, 0, 0.18);
+}
+
+/* 忘记密码 */
+.ly_forgot {
+  margin-top: 1rem;
+  padding: 0.3rem 0.85rem;
+  border: 1.5px solid rgba(255, 255, 255, 0.9);
+  border-radius: 999px;
+  color: #ffffff;
+  font-size: 0.85rem;
+  text-decoration: none;
+}
+
+/* 地球 */
+.ly_earth {
+  position: absolute;
+  left: 50%;
+  bottom: -11rem;
+  z-index: 1;
+  width: 21rem;
+  height: 21rem;
+  border-radius: 50%;
+  transform: translateX(-50%);
+  overflow: hidden;
+  background: radial-gradient(
+    circle at 32% 22%,
+    #9ad9f6 0%,
+    #5cb6e9 20%,
+    #3f92d3 44%,
+    #306fb1 70%,
+    #275891 100%
+  );
+  box-shadow: 0 -0.6rem 3rem rgba(130, 205, 255, 0.45);
+}
+
+.ly_earth::before {
+  content: "";
+  position: absolute;
+  left: -8%;
+  top: 20%;
+  width: 62%;
+  height: 50%;
+  border-radius: 46% 54% 58% 42% / 52% 44% 56% 48%;
+  background: radial-gradient(circle at 40% 40%, #a8d34b 0%, #7cb236 72%);
+  transform: rotate(-12deg);
+}
+
+.ly_earth::after {
+  content: "";
+  position: absolute;
+  right: -6%;
+  top: 42%;
+  width: 55%;
+  height: 46%;
+  border-radius: 55% 45% 40% 60% / 48% 55% 45% 52%;
+  background: radial-gradient(circle at 40% 40%, #cddd45 0%, #8fbf2f 75%);
+  transform: rotate(8deg);
+}
+
+/* 云朵 */
+.ly_cloud {
+  position: absolute;
+  z-index: 2;
+  background: #ffffff;
+  border-radius: 999px;
+  box-shadow: 0 0.2rem 0.6rem rgba(0, 0, 0, 0.08);
+}
+
+.ly_cloud::before,
+.ly_cloud::after {
+  content: "";
+  position: absolute;
+  background: #ffffff;
+  border-radius: 50%;
+}
+
+/* 左侧云 */
+.ly_cloud_a {
+  left: 0.6rem;
+  bottom: 10.9rem;
+  width: 3.8rem;
+  height: 1.5rem;
+}
+
+.ly_cloud_a::before {
+  left: 0.4rem;
+  bottom: 0.4rem;
+  width: 2.1rem;
+  height: 2.1rem;
+}
+
+.ly_cloud_a::after {
+  left: 1.95rem;
+  bottom: 0.3rem;
+  width: 1.35rem;
+  height: 1.35rem;
+}
+
+/* 中间小云 */
+.ly_cloud_b {
+  left: 58%;
+  bottom: 10.6rem;
+  width: 3.2rem;
+  height: 1.2rem;
+  transform: translateX(-50%);
+}
+
+.ly_cloud_b::before {
+  left: 0.35rem;
+  bottom: 0.35rem;
+  width: 1.8rem;
+  height: 1.8rem;
+}
+
+.ly_cloud_b::after {
+  left: 1.6rem;
+  bottom: 0.28rem;
+  width: 1.15rem;
+  height: 1.15rem;
+}
+
+/* 右侧云 */
+.ly_cloud_c {
+  right: -0.6rem;
+  bottom: 9.7rem;
+  width: 6.3rem;
+  height: 2.2rem;
+}
+
+.ly_cloud_c::before {
+  left: 0.8rem;
+  bottom: 0.55rem;
+  width: 3.1rem;
+  height: 3.1rem;
+}
+
+.ly_cloud_c::after {
+  left: 3.5rem;
+  bottom: 0.45rem;
+  width: 2.1rem;
+  height: 2.1rem;
+}
+
+/* 轻提示 */
+.ly_toast {
+  position: absolute;
+  left: 50%;
+  bottom: 40%;
+  z-index: 9;
+  max-width: 80%;
+  padding: 0.5rem 1rem;
+  border-radius: 0.4rem;
+  background: rgba(0, 0, 0, 0.68);
+  color: #ffffff;
+  font-size: 0.9rem;
+  line-height: 1.4;
+  text-align: center;
+  opacity: 0;
+  transform: translateX(-50%);
+  transition: opacity 0.25s;
+  pointer-events: none;
+}
+
+.ly_toast_show {
+  opacity: 1;
+}

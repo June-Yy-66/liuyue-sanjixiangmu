@@ -1,0 +1,15 @@
+# 依赖
+node_modules/
+
+# 环境变量（数据库凭据等，严禁提交）
+.env
+*.env
+
+# 系统与编辑器
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# 日志
+*.log
