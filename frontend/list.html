@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<!--
+  姓名：刘悦 | 学号：24002120220
+  时间：2026-12-04 | 大模型：DeepSeek-V4.1-Flash
+  功能：iCity「随便看看」列表页（分类筛选、卡片列表、分页）
+-->
+<title>随便看看 - iCity</title>
+<link rel="stylesheet" href="css/ly_list.css">
+</head>
+<body>
+<div class="ly_list_page">
+  <header class="ly_list_header">
+    <a class="ly_list_back" href="index.html" aria-label="返回首页">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="m14.5 5-7 7 7 7"/>
+      </svg>
+    </a>
+    <h1 class="ly_list_title">随便看看</h1>
+  </header>
+
+  <!-- 分类筛选 -->
+  <nav class="ly_filter" id="lyFilter" aria-label="分类筛选"></nav>
+
+  <!-- 卡片列表 -->
+  <main class="ly_list" id="lyCardList"></main>
+
+  <!-- 分页 -->
+  <nav class="ly_pager" id="lyPager" aria-label="分页导航"></nav>
+
+  <footer class="ly_list_nav">
+    <a href="index.html">首页</a><i>·</i><a href="register.html">注册</a><i>·</i><a href="login.html">登录</a>
+  </footer>
+</div>
+<script src="js/ly_list.js"></script>
+</body>
+</html>

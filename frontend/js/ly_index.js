@@ -20,7 +20,7 @@ function ly_initPeekEntry() {
     return;
   }
   ly_peekEl.addEventListener('click', function () {
-    console.log('[iCity] 点击「随便看看」，前往信息流首页 index.html');
+    console.log('[iCity] 点击「随便看看」，前往列表页 list.html');
   });
 }
 
