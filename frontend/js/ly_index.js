@@ -19,9 +19,8 @@ function ly_initPeekEntry() {
   if (!ly_peekEl) {
     return;
   }
-  ly_peekEl.addEventListener('click', function (ly_event) {
-    ly_event.preventDefault();
-    console.log('[iCity] 点击了「随便看看」入口');
+  ly_peekEl.addEventListener('click', function () {
+    console.log('[iCity] 点击「随便看看」，前往信息流首页 index.html');
   });
 }
 
