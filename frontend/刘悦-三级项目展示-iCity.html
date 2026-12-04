@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!--
+  姓名：刘悦 | 学号：24002120220
+  时间：2026-12-04 | 大模型：DeepSeek-V4.1-Flash
+  功能：三级项目作品展示页（按模块切换预览 iCity 各移动端页面）
+-->
+<title>刘悦 · 三级项目展示 · iCity</title>
+<link rel="stylesheet" href="css/ly_showcase.css">
+</head>
+<body>
+<div class="ly_show_page">
+  <header class="ly_show_header">
+    <div class="ly_show_brand">
+      <span class="ly_show_logo">icity</span>
+      <div class="ly_show_titles">
+        <h1 class="ly_show_title">刘悦 · 三级项目展示</h1>
+        <p class="ly_show_sub">iCity 移动端 H5 · 原生 HTML / CSS / JavaScript</p>
+      </div>
+    </div>
+    <div class="ly_show_author">
+      <span>刘悦</span>
+      <span class="ly_show_stu">24002120220</span>
+    </div>
+  </header>
+
+  <div class="ly_show_main">
+    <!-- 模块导航 -->
+    <aside class="ly_show_nav">
+      <section class="ly_show_group">
+        <h2 class="ly_show_group_title">首页模块</h2>
+        <button class="ly_show_item ly_show_item_on" type="button"
+                data-src="index.html" data-name="我的日记"
+                data-desc="深色顶部导航、生日卡轮播、「写点什么」入口、日记动态、推荐列表与页脚，底部为常驻标签栏。">
+          <span class="ly_show_no">01</span>
+          <span class="ly_show_info">
+            <strong>我的日记</strong>
+            <em>导航 · 轮播 · 推荐列表 · 页脚</em>
+          </span>
+        </button>
+      </section>
+
+      <section class="ly_show_group">
+        <h2 class="ly_show_group_title">内容模块</h2>
+        <button class="ly_show_item" type="button"
+                data-src="list.html" data-name="随便看看"
+                data-desc="标题旁下拉菜单切换分类，白色大图卡片列表展示日记内容，底部提供页码分页。">
+          <span class="ly_show_no">02</span>
+          <span class="ly_show_info">
+            <strong>随便看看</strong>
+            <em>分类筛选 · 卡片列表 · 分页</em>
+          </span>
+        </button>
+      </section>
+
+      <section class="ly_show_group">
+        <h2 class="ly_show_group_title">账号模块</h2>
+        <button class="ly_show_item" type="button"
+                data-src="register.html" data-name="注册"
+                data-desc="昵称、手机号、密码与确认密码输入，密码可见切换、前端校验与协议勾选。">
+          <span class="ly_show_no">03</span>
+          <span class="ly_show_info">
+            <strong>注册</strong>
+            <em>表单校验 · 密码可见 · 协议</em>
+          </span>
+        </button>
+        <button class="ly_show_item" type="button"
+                data-src="login.html" data-name="登录"
+                data-desc="账号密码登录、密码可见切换、忘记密码入口，登录成功跳转首页。">
+          <span class="ly_show_no">04</span>
+          <span class="ly_show_info">
+            <strong>登录</strong>
+            <em>账号登录 · 忘记密码</em>
+          </span>
+        </button>
+      </section>
+    </aside>
+
+    <!-- 预览区 -->
+    <main class="ly_show_stage">
+      <div class="ly_show_bar">
+        <div class="ly_show_current">
+          <i class="ly_show_dot"></i>
+          <span id="lyShowTitle">我的日记</span>
+        </div>
+        <a class="ly_show_open" id="lyShowOpen" href="index.html" target="_blank" rel="noopener">新窗口打开 ↗</a>
+      </div>
+
+      <div class="ly_show_phone">
+        <iframe class="ly_show_frame" id="lyShowFrame" src="index.html" title="页面预览" loading="lazy"></iframe>
+      </div>
+
+      <p class="ly_show_desc" id="lyShowDesc">深色顶部导航、生日卡轮播、「写点什么」入口、日记动态、推荐列表与页脚，底部为常驻标签栏。</p>
+    </main>
+  </div>
+
+  <footer class="ly_show_footer">
+    © 2026 刘悦 · iCity 三级项目 · 课程作业展示
+  </footer>
+</div>
+<script src="js/ly_showcase.js"></script>
+</body>
+</html>

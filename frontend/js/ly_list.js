@@ -15,18 +15,18 @@ const ly_categories = [
 
 /* 列表数据（配图均为本地图片，不使用网络资源） */
 const ly_posts = [
-  { ly_id: 1, ly_title: '维港夜色', ly_desc: '海风把霓虹吹皱，天星小轮慢慢靠岸。', ly_category: 'city', ly_image: 'images/ly_feed_harbour.jpg', ly_date: '12-01', ly_likes: 36 },
-  { ly_id: 2, ly_title: '海棠湾的黄昏', ly_desc: '泳池把天空完整地复制了一遍。', ly_category: 'island', ly_image: 'images/ly_feed_beach.jpg', ly_date: '12-02', ly_likes: 128 },
-  { ly_id: 3, ly_title: '中环的雨', ly_desc: '下班的人撑着伞，从玻璃幕墙下走过。', ly_category: 'city', ly_image: 'images/ly_feed_harbour.jpg', ly_date: '12-02', ly_likes: 54 },
-  { ly_id: 4, ly_title: '椰林小径', ly_desc: '傍晚六点，影子被拉得很长。', ly_category: 'nature', ly_image: 'images/ly_feed_beach.jpg', ly_date: '11-30', ly_likes: 87 },
-  { ly_id: 5, ly_title: '一杯冰饮的下午', ly_desc: '什么都不做，只是坐着看海。', ly_category: 'life', ly_image: 'images/ly_feed_beach.jpg', ly_date: '11-30', ly_likes: 42 },
-  { ly_id: 6, ly_title: '太平山顶', ly_desc: '整座城市在脚下亮起来的样子。', ly_category: 'city', ly_image: 'images/ly_feed_harbour.jpg', ly_date: '11-29', ly_likes: 201 },
-  { ly_id: 7, ly_title: '潮水退去之后', ly_desc: '沙滩上留下细细的波纹。', ly_category: 'nature', ly_image: 'images/ly_feed_beach.jpg', ly_date: '11-28', ly_likes: 66 },
-  { ly_id: 8, ly_title: '离岛慢船', ly_desc: '船开得很慢，海很蓝。', ly_category: 'island', ly_image: 'images/ly_feed_harbour.jpg', ly_date: '11-27', ly_likes: 73 },
-  { ly_id: 9, ly_title: '周末散步', ly_desc: '沿着海边一直走到没有路灯的地方。', ly_category: 'life', ly_image: 'images/ly_feed_beach.jpg', ly_date: '11-26', ly_likes: 31 },
-  { ly_id: 10, ly_title: '叮叮车经过', ly_desc: '木门开合的一瞬间，像旧电影。', ly_category: 'city', ly_image: 'images/ly_feed_harbour.jpg', ly_date: '11-25', ly_likes: 95 },
-  { ly_id: 11, ly_title: '岛上的一整天', ly_desc: '只带了一本书和一副耳机。', ly_category: 'island', ly_image: 'images/ly_feed_beach.jpg', ly_date: '11-24', ly_likes: 118 },
-  { ly_id: 12, ly_title: '云和海的分界线', ly_desc: '分不清哪里是天空，哪里是水。', ly_category: 'nature', ly_image: 'images/ly_feed_harbour.jpg', ly_date: '11-23', ly_likes: 59 }
+  { ly_id: 1, ly_title: '维港夜色', ly_desc: '海风把霓虹吹皱，天星小轮慢慢靠岸。', ly_category: 'city', ly_image: 'images/ly_feed_harbour.jpg', ly_date: '12-01', ly_likes: 36, ly_author: '六月雨', ly_handle: '@xiaoxiaoliuyue' },
+  { ly_id: 2, ly_title: '海棠湾的黄昏', ly_desc: '泳池把天空完整地复制了一遍。', ly_category: 'island', ly_image: 'images/ly_feed_beach.jpg', ly_date: '12-02', ly_likes: 128, ly_author: '阿岛', ly_handle: '@adao_island' },
+  { ly_id: 3, ly_title: '中环的雨', ly_desc: '下班的人撑着伞，从玻璃幕墙下走过。', ly_category: 'city', ly_image: 'images/ly_feed_harbour.jpg', ly_date: '12-02', ly_likes: 54, ly_author: '六月雨', ly_handle: '@xiaoxiaoliuyue' },
+  { ly_id: 4, ly_title: '椰林小径', ly_desc: '傍晚六点，影子被拉得很长。', ly_category: 'nature', ly_image: 'images/ly_feed_beach.jpg', ly_date: '11-30', ly_likes: 87, ly_author: '林间', ly_handle: '@linjian_photo' },
+  { ly_id: 5, ly_title: '一杯冰饮的下午', ly_desc: '什么都不做，只是坐着看海。', ly_category: 'life', ly_image: 'images/ly_feed_beach.jpg', ly_date: '11-30', ly_likes: 42, ly_author: '小满', ly_handle: '@xiaoman_days' },
+  { ly_id: 6, ly_title: '太平山顶', ly_desc: '整座城市在脚下亮起来的样子。', ly_category: 'city', ly_image: 'images/ly_feed_harbour.jpg', ly_date: '11-29', ly_likes: 201, ly_author: '六月雨', ly_handle: '@xiaoxiaoliuyue' },
+  { ly_id: 7, ly_title: '潮水退去之后', ly_desc: '沙滩上留下细细的波纹。', ly_category: 'nature', ly_image: 'images/ly_feed_beach.jpg', ly_date: '11-28', ly_likes: 66, ly_author: '林间', ly_handle: '@linjian_photo' },
+  { ly_id: 8, ly_title: '离岛慢船', ly_desc: '船开得很慢，海很蓝。', ly_category: 'island', ly_image: 'images/ly_feed_harbour.jpg', ly_date: '11-27', ly_likes: 73, ly_author: '阿岛', ly_handle: '@adao_island' },
+  { ly_id: 9, ly_title: '周末散步', ly_desc: '沿着海边一直走到没有路灯的地方。', ly_category: 'life', ly_image: 'images/ly_feed_beach.jpg', ly_date: '11-26', ly_likes: 31, ly_author: '小满', ly_handle: '@xiaoman_days' },
+  { ly_id: 10, ly_title: '叮叮车经过', ly_desc: '木门开合的一瞬间，像旧电影。', ly_category: 'city', ly_image: 'images/ly_feed_harbour.jpg', ly_date: '11-25', ly_likes: 95, ly_author: '六月雨', ly_handle: '@xiaoxiaoliuyue' },
+  { ly_id: 11, ly_title: '岛上的一整天', ly_desc: '只带了一本书和一副耳机。', ly_category: 'island', ly_image: 'images/ly_feed_beach.jpg', ly_date: '11-24', ly_likes: 118, ly_author: '阿岛', ly_handle: '@adao_island' },
+  { ly_id: 12, ly_title: '云和海的分界线', ly_desc: '分不清哪里是天空，哪里是水。', ly_category: 'nature', ly_image: 'images/ly_feed_harbour.jpg', ly_date: '11-23', ly_likes: 59, ly_author: '林间', ly_handle: '@linjian_photo' }
 ];
 
 /* 每页条数 */
@@ -124,13 +124,25 @@ function ly_renderCards() {
     const ly_card = document.createElement('article');
     ly_card.className = 'ly_card';
     ly_card.innerHTML =
+      '<div class="ly_card_author">' +
+        '<span class="ly_card_avatar" aria-hidden="true">' +
+          '<svg viewBox="0 0 48 48" fill="none">' +
+            '<circle cx="24" cy="19" r="8" fill="#c4c4c4"/>' +
+            '<path d="M8 48c1.6-10 8-15 16-15s14.4 5 16 15Z" fill="#c4c4c4"/>' +
+          '</svg>' +
+        '</span>' +
+        '<span class="ly_card_user">' +
+          '<strong class="ly_card_name">' + ly_item.ly_author + '</strong>' +
+          '<em class="ly_card_handle">' + ly_item.ly_handle + '</em>' +
+        '</span>' +
+        '<span class="ly_card_date">' + ly_item.ly_date + '</span>' +
+      '</div>' +
       '<div class="ly_card_media"><img src="' + ly_item.ly_image + '" alt="' + ly_item.ly_title + '" loading="lazy"></div>' +
       '<div class="ly_card_body">' +
         '<h2 class="ly_card_title">' + ly_item.ly_title + '</h2>' +
         '<p class="ly_card_desc">' + ly_item.ly_desc + '</p>' +
         '<div class="ly_card_meta">' +
           '<span class="ly_card_tag">' + ly_getCategoryLabel(ly_item.ly_category) + '</span>' +
-          '<span>' + ly_item.ly_date + '</span>' +
           '<button class="ly_card_like" type="button" aria-label="点赞">' +
             '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round">' +
               '<path d="M12 20.2 4.8 13a4.5 4.5 0 0 1 6.3-6.4l.9.9.9-.9A4.5 4.5 0 0 1 19.2 13Z"/>' +
