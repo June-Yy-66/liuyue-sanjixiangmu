@@ -1,0 +1,185 @@
+/*
+  姓名：刘悦 | 学号：24002120220
+  时间：2026-12-05 | 大模型：DeepSeek-V4.1-Flash
+  功能：后台管理样式（Flex/Grid 布局、侧边栏、表格、弹窗、过渡动画）
+*/
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
+  background: #f4f6fb;
+  color: #222;
+}
+
+.ly_admin_page { display: flex; min-height: 100vh; }
+
+/* 侧边栏 */
+.ly_aside {
+  width: 220px;
+  flex-shrink: 0;
+  background: #131c2e;
+  color: #cfd6e4;
+  display: flex;
+  flex-direction: column;
+  padding: 22px 16px;
+}
+.ly_brand {
+  font-size: 17px;
+  font-weight: 600;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 6px 20px;
+}
+.ly_brand_dot {
+  width: 10px; height: 10px; border-radius: 50%;
+  background: #4f8cff;
+  box-shadow: 0 0 0 4px rgba(79, 140, 255, .18);
+}
+.ly_aside_nav { display: flex; flex-direction: column; gap: 6px; }
+.ly_nav_item {
+  text-align: left;
+  padding: 11px 14px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: #aab4c8;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background .2s, color .2s;
+}
+.ly_nav_item:hover { background: rgba(255, 255, 255, .07); color: #fff; }
+.ly_nav_on { background: #2f6bff; color: #fff; }
+.ly_aside_foot { margin-top: auto; display: flex; flex-direction: column; gap: 10px; font-size: 13px; }
+.ly_aside_foot a { color: #8ea0c0; text-decoration: none; }
+.ly_aside_foot a:hover { color: #fff; }
+.ly_aside_foot button {
+  background: transparent; border: 1px solid #33415c; color: #cfd6e4;
+  padding: 8px; border-radius: 8px; cursor: pointer; transition: all .2s;
+}
+.ly_aside_foot button:hover { border-color: #ff6b6b; color: #ff8f8f; }
+
+/* 主区域 */
+.ly_admin_main { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.ly_topbar {
+  height: 62px;
+  background: #fff;
+  border-bottom: 1px solid #e6eaf2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 26px;
+}
+.ly_topbar h1 { font-size: 18px; font-weight: 600; }
+.ly_topbar_user { font-size: 13px; color: #6a7791; }
+.ly_admin_body { padding: 22px 26px 40px; flex: 1; }
+.ly_pane { animation: lyFade .25s ease; }
+@keyframes lyFade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+/* KPI */
+.ly_kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.ly_kpi {
+  background: #fff; border-radius: 12px; padding: 20px;
+  box-shadow: 0 2px 10px rgba(19, 28, 46, .05);
+  display: flex; flex-direction: column; gap: 8px;
+  transition: transform .2s, box-shadow .2s;
+}
+.ly_kpi:hover { transform: translateY(-2px); box-shadow: 0 6px 18px rgba(19, 28, 46, .1); }
+.ly_kpi em { font-style: normal; font-size: 13px; color: #7b869c; }
+.ly_kpi strong { font-size: 28px; color: #1b2740; }
+
+/* 图表 */
+.ly_charts { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 18px; }
+.ly_chart_card {
+  background: #fff; border-radius: 12px; padding: 18px;
+  box-shadow: 0 2px 10px rgba(19, 28, 46, .05);
+}
+.ly_chart_card h2 { font-size: 15px; font-weight: 600; color: #3b4761; margin-bottom: 10px; }
+.ly_chart_card canvas { width: 100%; display: block; }
+
+/* 表格工具栏 */
+.ly_toolbar { display: flex; gap: 10px; margin-bottom: 14px; }
+.ly_search {
+  width: 280px; height: 38px; border: 1px solid #dfe4ee; border-radius: 8px;
+  padding: 0 12px; font-size: 14px; outline: none; transition: border-color .2s;
+}
+.ly_search:focus { border-color: #2f6bff; }
+.ly_btn {
+  height: 38px; padding: 0 16px; border-radius: 8px; border: 1px solid #dfe4ee;
+  background: #fff; font-size: 14px; cursor: pointer; transition: all .2s;
+}
+.ly_btn:hover { border-color: #2f6bff; color: #2f6bff; }
+.ly_btn_main { background: #2f6bff; border-color: #2f6bff; color: #fff; }
+.ly_btn_main:hover { background: #1f57e0; color: #fff; }
+
+/* 表格 */
+.ly_table_wrap {
+  background: #fff; border-radius: 12px; overflow: hidden;
+  box-shadow: 0 2px 10px rgba(19, 28, 46, .05);
+}
+.ly_table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.ly_table th, .ly_table td { padding: 13px 16px; text-align: left; border-bottom: 1px solid #eef1f7; }
+.ly_table th { background: #f8faff; color: #6a7791; font-weight: 500; white-space: nowrap; }
+.ly_table tr:last-child td { border-bottom: 0; }
+.ly_table tr:hover td { background: #fafcff; }
+.ly_tag {
+  display: inline-block; padding: 2px 9px; border-radius: 20px;
+  font-size: 12px; background: #eaf1ff; color: #2f6bff;
+}
+.ly_tag_off { background: #ffecec; color: #e05252; }
+.ly_op { display: flex; gap: 8px; }
+.ly_op button {
+  border: 1px solid #dfe4ee; background: #fff; border-radius: 6px;
+  padding: 4px 10px; font-size: 13px; cursor: pointer; transition: all .2s;
+}
+.ly_op button:hover { border-color: #2f6bff; color: #2f6bff; }
+.ly_op .ly_del:hover { border-color: #ff6b6b; color: #ff5a5a; }
+
+/* 分页 */
+.ly_pager { display: flex; gap: 6px; margin-top: 14px; justify-content: flex-end; }
+.ly_pager button {
+  min-width: 34px; height: 34px; border-radius: 7px; border: 1px solid #dfe4ee;
+  background: #fff; cursor: pointer; transition: all .2s;
+}
+.ly_pager button:hover { border-color: #2f6bff; color: #2f6bff; }
+.ly_pager button:disabled { opacity: .45; cursor: not-allowed; }
+.ly_pager_on { background: #2f6bff !important; border-color: #2f6bff !important; color: #fff; }
+
+/* 弹窗 */
+.ly_modal {
+  position: fixed; inset: 0; background: rgba(15, 23, 42, .45);
+  display: flex; align-items: center; justify-content: center; z-index: 50;
+}
+.ly_modal[hidden] { display: none; }
+.ly_modal_box {
+  width: 520px; max-width: calc(100vw - 32px); max-height: 88vh; overflow: auto;
+  background: #fff; border-radius: 14px; padding: 22px;
+  animation: lyPopup .22s ease;
+}
+@keyframes lyPopup { from { opacity: 0; transform: translateY(12px) scale(.97); } to { opacity: 1; transform: none; } }
+.ly_modal_head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; }
+.ly_modal_head h2 { font-size: 17px; }
+.ly_modal_head button {
+  width: 30px; height: 30px; border: 0; border-radius: 8px; background: #f1f4fa;
+  font-size: 18px; cursor: pointer;
+}
+.ly_field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 13px; }
+.ly_field label { font-size: 13px; color: #5c6880; }
+.ly_field input, .ly_field select, .ly_field textarea {
+  border: 1px solid #dfe4ee; border-radius: 8px; padding: 9px 11px;
+  font-size: 14px; font-family: inherit; outline: none; transition: border-color .2s;
+}
+.ly_field input:focus, .ly_field select:focus, .ly_field textarea:focus { border-color: #2f6bff; }
+.ly_field textarea { min-height: 96px; resize: vertical; }
+.ly_modal_actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 6px; }
+.ly_empty_row { text-align: center; color: #98a2b5; padding: 30px 0 !important; }
+
+@media (max-width: 960px) {
+  .ly_aside { width: 68px; padding: 18px 8px; }
+  .ly_brand { font-size: 0; justify-content: center; padding-bottom: 14px; }
+  .ly_nav_item { padding: 11px 6px; font-size: 12px; text-align: center; }
+  .ly_aside_foot a, .ly_aside_foot button { font-size: 11px; }
+  .ly_kpis { grid-template-columns: repeat(2, 1fr); }
+  .ly_charts { grid-template-columns: 1fr; }
+}

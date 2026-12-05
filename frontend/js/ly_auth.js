@@ -84,7 +84,7 @@ function ly_isValidEmail(ly_email) {
 }
 
 /**
- * 注册表单校验：邮箱、用户名、密码（不少于 6 位）、协议勾选
+ * 注册表单：校验后调用 /api/users/register 完成注册
  */
 function ly_initRegisterForm() {
   const ly_form = document.getElementById('ly_register_form');
@@ -92,7 +92,7 @@ function ly_initRegisterForm() {
     return;
   }
 
-  ly_form.addEventListener('submit', function (ly_event) {
+  ly_form.addEventListener('submit', async function (ly_event) {
     ly_event.preventDefault();
 
     const ly_email = document.getElementById('ly_reg_email').value.trim();
@@ -105,9 +105,9 @@ function ly_initRegisterForm() {
       ly_showToast('请输入正确的邮箱地址');
       return;
     }
-    if (ly_user.length < 2 || ly_user.length > 20) {
-      console.error('[iCity] 注册失败：用户名长度需为 2-20 个字符', ly_user);
-      ly_showToast('用户名长度需为 2-20 个字符');
+    if (!/^[a-zA-Z0-9_]{4,20}$/.test(ly_user)) {
+      console.error('[iCity] 注册失败：用户名需为 4-20 位字母、数字或下划线', ly_user);
+      ly_showToast('用户名需为 4-20 位字母、数字或下划线');
       return;
     }
     if (ly_pwd.length < 6) {
@@ -121,14 +121,23 @@ function ly_initRegisterForm() {
       return;
     }
 
-    const ly_payload = { email: ly_email, username: ly_user, password: ly_pwd };
-    console.log('[iCity] 注册信息校验通过，待提交后端：', ly_payload);
-    ly_showToast('注册信息校验通过');
+    try {
+      await lyApiSend('/users/register', {
+        username: ly_user,
+        nickname: ly_user,
+        password: ly_pwd
+      });
+      ly_showToast('注册成功，正在跳转登录…');
+      setTimeout(function () { window.location.href = 'login.html'; }, 1200);
+    } catch (lyErr) {
+      console.error('[iCity] 注册接口调用失败：' + lyErr.message);
+      ly_showToast(lyErr.message);
+    }
   });
 }
 
 /**
- * 登录表单校验：账号必填、密码必填
+ * 登录表单：校验后调用 /api/users/login，保存 token 并跳转首页
  */
 function ly_initLoginForm() {
   const ly_form = document.getElementById('ly_login_form');
@@ -136,7 +145,7 @@ function ly_initLoginForm() {
     return;
   }
 
-  ly_form.addEventListener('submit', function (ly_event) {
+  ly_form.addEventListener('submit', async function (ly_event) {
     ly_event.preventDefault();
 
     const ly_account = document.getElementById('ly_login_account').value.trim();
@@ -153,9 +162,19 @@ function ly_initLoginForm() {
       return;
     }
 
-    const ly_payload = { account: ly_account, password: ly_pwd };
-    console.log('[iCity] 登录信息校验通过，待提交后端：', ly_payload);
-    ly_showToast('登录信息校验通过');
+    try {
+      const ly_data = await lyApiSend('/users/login', {
+        username: ly_account,
+        password: ly_pwd
+      });
+      lySaveLogin(ly_data.token, ly_data.user);
+      ly_showToast('登录成功，正在进入首页…');
+      const lyTarget = ly_data.user.role === 'admin' ? 'admin.html' : 'index.html';
+      setTimeout(function () { window.location.href = lyTarget; }, 1000);
+    } catch (lyErr) {
+      console.error('[iCity] 登录接口调用失败：' + lyErr.message);
+      ly_showToast(lyErr.message);
+    }
   });
 
   const ly_forgot = document.getElementById('ly_forgot');

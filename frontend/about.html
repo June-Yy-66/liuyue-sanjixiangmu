@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<!--
+  姓名：刘悦 | 学号：24002120220
+  时间：2026-12-05 | 大模型：DeepSeek-V4.1-Flash
+  功能：iCity「程序设置 / 关于」页（主屏幕图标切换、账户与安全、隐私推送、排序设置）
+  说明：图标均为内联 SVG 绘制，未使用任何网络资源
+-->
+<title>程序设置 - iCity</title>
+<link rel="stylesheet" href="css/ly_about.css">
+</head>
+<body>
+<div class="ly_about_page">
+  <!-- 页头 -->
+  <header class="ly_about_head">
+    <button class="ly_about_back" type="button" id="lyAboutBack">
+      <span class="ly_about_back_icon" aria-hidden="true"></span>返回
+    </button>
+    <h1 class="ly_about_title">程序设置</h1>
+    <button class="ly_about_done" type="button" id="lyAboutDone">完成</button>
+  </header>
+
+  <main class="ly_about_main">
+    <!-- 主屏幕图标 -->
+    <section class="ly_about_panel ly_about_icons">
+      <div class="ly_about_icon_head">
+        <span class="ly_about_mini" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><rect width="24" height="24" rx="5" fill="#fff"/><path d="M5 8.5 7 5h3.4L12 6.6 13.6 5H17l2 3.5Z" fill="#ffcf3f"/><ellipse cx="12" cy="13.8" rx="7" ry="6" fill="#ffd24a"/><circle cx="9.4" cy="13" r="1" fill="#3a2a12"/><circle cx="14.6" cy="13" r="1" fill="#3a2a12"/><path d="M9.8 16.2c1.4 1 3 1 4.4 0" stroke="#3a2a12" stroke-width="1.1" fill="none" stroke-linecap="round"/></svg>
+        </span>
+        <span class="ly_about_icon_head_text">变更主屏幕图标</span>
+        <span class="ly_about_pro">Pro</span>
+      </div>
+
+      <div class="ly_about_icon_scroll" id="lyAboutIconScroll">
+        <!-- 猫龙 -->
+        <button class="ly_about_icon ly_about_icon_on" type="button" data-name="猫龙™">
+          <span class="ly_about_icon_box">
+            <svg viewBox="0 0 72 72"><rect width="72" height="72" rx="15" fill="#fff"/><path d="M16 26 22 12h9l5 6 5-6h9l6 14Z" fill="#ffcf3f"/><ellipse cx="36" cy="41" rx="21" ry="18" fill="#ffd24a"/><circle cx="28.5" cy="39" r="2.4" fill="#3a2a12"/><circle cx="43.5" cy="39" r="2.4" fill="#3a2a12"/><path d="M29 48c4.4 3 9.6 3 14 0" stroke="#3a2a12" stroke-width="2.6" fill="none" stroke-linecap="round"/><circle cx="19" cy="46" r="3" fill="#ffb3a0" opacity=".7"/><circle cx="53" cy="46" r="3" fill="#ffb3a0" opacity=".7"/></svg>
+          </span>
+          <span class="ly_about_icon_name">猫龙™</span>
+        </button>
+
+        <!-- 独角兽 -->
+        <button class="ly_about_icon" type="button" data-name="独角兽">
+          <span class="ly_about_icon_box">
+            <svg viewBox="0 0 72 72"><rect width="72" height="72" rx="15" fill="#fff"/><path d="M20 30c-4-8 2-12 7-10 5-7 13-7 18 0 5-2 11 2 7 10" fill="#f4b6d7"/><path d="M36 8l5 14h-10Z" fill="#f6a5c9"/><ellipse cx="36" cy="42" rx="19" ry="17" fill="#fff3ec"/><circle cx="29" cy="40" r="2.2" fill="#4a3340"/><circle cx="43" cy="40" r="2.2" fill="#4a3340"/><path d="M31 47c3.4 2.4 6.6 2.4 10 0" stroke="#4a3340" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M18 36c-2 4-1 8 2 10M54 36c2 4 1 8-2 10" stroke="#f4b6d7" stroke-width="4" fill="none" stroke-linecap="round"/></svg>
+          </span>
+          <span class="ly_about_icon_name">独角兽</span>
+        </button>
+
+        <!-- 拉斐尔 -->
+        <button class="ly_about_icon" type="button" data-name="拉斐尔">
+          <span class="ly_about_icon_box">
+            <svg viewBox="0 0 72 72"><rect width="72" height="72" rx="15" fill="#fff"/><ellipse cx="36" cy="17" rx="15" ry="4.5" fill="none" stroke="#69c7ff" stroke-width="3.5"/><ellipse cx="36" cy="42" rx="20" ry="17" fill="#ffd24a"/><circle cx="29" cy="40" r="2.3" fill="#3a2a12"/><circle cx="43" cy="40" r="2.3" fill="#3a2a12"/><path d="M30 48c3.8 2.6 8.2 2.6 12 0" stroke="#3a2a12" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M15 40c-3 3-3 8 0 11M57 40c3 3 3 8 0 11" stroke="#bfe7ff" stroke-width="4" fill="none" stroke-linecap="round"/></svg>
+          </span>
+          <span class="ly_about_icon_name">拉斐尔</span>
+        </button>
+
+        <!-- 路西法 -->
+        <button class="ly_about_icon" type="button" data-name="路西法">
+          <span class="ly_about_icon_box">
+            <svg viewBox="0 0 72 72"><rect width="72" height="72" rx="15" fill="#fff"/><path d="M17 38 8 26c6-2 12 0 15 6Zm38 0 9-12c-6-2-12 0-15 6Z" fill="#e2564f"/><path d="M17 38 12 32c4-1 8 0 10 3Zm38 0 5-6c-4-1-8 0-10 3Z" fill="#ff8a7d"/><ellipse cx="36" cy="43" rx="19" ry="16" fill="#ffd24a"/><path d="M22 30 25 22h5l2 4 4-4h5l3 8" fill="#ffcf3f"/><circle cx="29.5" cy="41" r="2.2" fill="#3a2a12"/><circle cx="42.5" cy="41" r="2.2" fill="#3a2a12"/><path d="M31 48c3.4 2.4 6.6 2.4 10 0" stroke="#3a2a12" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>
+          </span>
+          <span class="ly_about_icon_name">路西法</span>
+        </button>
+
+        <!-- 加百列（横向滚动露出部分） -->
+        <button class="ly_about_icon" type="button" data-name="加百列">
+          <span class="ly_about_icon_box">
+            <svg viewBox="0 0 72 72"><rect width="72" height="72" rx="15" fill="#fff"/><path d="M36 6l6 12-6 4-6-4Z" fill="#9b8bff"/><ellipse cx="36" cy="43" rx="19" ry="16" fill="#ffd24a"/><circle cx="29.5" cy="41" r="2.2" fill="#3a2a12"/><circle cx="42.5" cy="41" r="2.2" fill="#3a2a12"/><path d="M31 48c3.4 2.4 6.6 2.4 10 0" stroke="#3a2a12" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M15 40c-4 3-4 9 0 12M57 40c4 3 4 9 0 12" stroke="#cfc6ff" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="36" cy="21" r="3" fill="#9b8bff"/></svg>
+          </span>
+          <span class="ly_about_icon_name">加百列</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- 账户信息 -->
+    <section class="ly_about_panel">
+      <a class="ly_about_user" href="profile.html?id=2">
+        <img class="ly_about_avatar" src="images/ly_detail_street.jpg" alt="六月雨头像">
+        <span class="ly_about_user_info">
+          <strong>六月雨</strong>
+          <em>xiaoxiaoliuyue</em>
+        </span>
+        <span class="ly_about_user_edit">修改资料<span class="ly_about_arrow"></span></span>
+      </a>
+
+      <button class="ly_about_row" type="button" data-row="账户与安全">
+        <span class="ly_about_row_label">账户与安全</span>
+        <span class="ly_about_row_value">iCity ID / 登录邮箱</span>
+        <span class="ly_about_arrow"></span>
+      </button>
+
+      <button class="ly_about_row" type="button" data-row="iCity 市民称号">
+        <span class="ly_about_row_label">iCity 市民称号<span class="ly_about_pro">Pro</span></span>
+        <span class="ly_about_arrow"></span>
+      </button>
+
+      <button class="ly_about_row" type="button" data-row="iCity 市民徽章">
+        <span class="ly_about_row_label">iCity 市民徽章<span class="ly_about_pro">Pro</span></span>
+        <span class="ly_about_row_value ly_about_value_link">未设置</span>
+        <span class="ly_about_arrow"></span>
+      </button>
+
+      <button class="ly_about_row" type="button" data-row="我来到地球的日子">
+        <span class="ly_about_row_label">我来到地球的日子</span>
+        <span class="ly_about_row_value ly_about_value_link">未设置</span>
+        <span class="ly_about_arrow"></span>
+      </button>
+
+      <button class="ly_about_row" type="button" data-row="推送设置">
+        <span class="ly_about_row_label">推送设置</span>
+        <span class="ly_about_arrow"></span>
+      </button>
+
+      <button class="ly_about_row" type="button" data-row="隐私设置">
+        <span class="ly_about_row_label">隐私设置</span>
+        <span class="ly_about_arrow"></span>
+      </button>
+    </section>
+
+    <!-- 排序与内容 -->
+    <section class="ly_about_panel">
+      <button class="ly_about_row" type="button" data-row="个人主页模块排序">
+        <span class="ly_about_row_label">个人主页模块排序<span class="ly_about_pro">Pro</span></span>
+        <span class="ly_about_arrow"></span>
+      </button>
+
+      <button class="ly_about_row" type="button" data-row="日记本排序">
+        <span class="ly_about_row_label">日记本排序<span class="ly_about_pro">Pro</span></span>
+        <span class="ly_about_arrow"></span>
+      </button>
+
+      <button class="ly_about_row" type="button" data-row="我的封存日记">
+        <span class="ly_about_row_label">我的封存日记</span>
+        <span class="ly_about_arrow"></span>
+      </button>
+
+      <button class="ly_about_row" type="button" data-row="我的日记打印本">
+        <span class="ly_about_row_label">我的日记打印本<span class="ly_about_pro">Pro</span></span>
+        <span class="ly_about_arrow"></span>
+      </button>
+
+      <button class="ly_about_row" type="button" data-row="最近发送日记">
+        <span class="ly_about_row_label">最近发送日记</span>
+        <span class="ly_about_arrow"></span>
+      </button>
+    </section>
+  </main>
+
+  <!-- 页脚 -->
+  <footer class="ly_about_foot">
+    <a href="index.html">首页</a><i>·</i>
+    <a href="list.html">随便看看</a><i>·</i>
+    <a href="profile.html?id=2">我的</a>
+  </footer>
+</div>
+
+<!-- 轻提示 -->
+<div class="ly_about_toast" id="lyAboutToast" hidden></div>
+
+<script src="js/ly_about.js"></script>
+</body>
+</html>

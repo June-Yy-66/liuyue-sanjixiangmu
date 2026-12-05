@@ -1,0 +1,292 @@
+@charset "UTF-8";
+/*
+  姓名：刘悦 | 学号：24002120220
+  时间：2026-12-05 | 大模型：DeepSeek-V4.1-Flash
+  功能：iCity「程序设置 / 关于」页样式（深色页头、图标横滑、设置分组、轻提示）
+*/
+
+html {
+  font-size: min(4.26667vw, 17.92px);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: #ededed;
+  color: #1c1c1c;
+  font-family: "PingFang SC", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.ly_about_page {
+  width: 100%;
+  max-width: 26.25rem;
+  min-height: 100vh;
+  min-height: 100dvh;
+  margin: 0 auto;
+  background: #ededed;
+  display: flex;
+  flex-direction: column;
+}
+
+/* 页头 */
+.ly_about_head {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  height: 4rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 0.75rem;
+  background: #333;
+  color: #fff;
+}
+
+.ly_about_back,
+.ly_about_done {
+  border: 0;
+  background: none;
+  color: #f2f2f2;
+  font-size: 1rem;
+  font-family: inherit;
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.2rem 0;
+  cursor: pointer;
+}
+
+.ly_about_back_icon {
+  width: 0.55rem;
+  height: 0.55rem;
+  border-left: 1.5px solid #f2f2f2;
+  border-bottom: 1.5px solid #f2f2f2;
+  transform: rotate(45deg);
+}
+
+.ly_about_title {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  margin: 0;
+  font-size: 1.08rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.ly_about_done { color: #d9d9d9; }
+
+/* 主体 */
+.ly_about_main { flex: 1; }
+
+.ly_about_panel {
+  background: #fff;
+  margin-bottom: 0.55rem;
+}
+
+/* 图标区 */
+.ly_about_icon_head {
+  display: flex;
+  align-items: center;
+  min-height: 3rem;
+  padding: 0.5rem 1rem;
+  gap: 0.5rem;
+}
+
+.ly_about_mini {
+  width: 1.35rem;
+  height: 1.35rem;
+  border-radius: 0.3rem;
+  overflow: hidden;
+  flex: none;
+  box-shadow: 0 0 0 0.5px rgba(0, 0, 0, .08);
+}
+
+.ly_about_mini svg { width: 100%; height: 100%; display: block; }
+
+.ly_about_icon_head_text { font-size: 0.92rem; }
+
+.ly_about_pro {
+  display: inline-block;
+  margin-left: 0.35rem;
+  padding: 0.05rem 0.32rem;
+  border-radius: 0.55rem;
+  background: #ff6a00;
+  color: #fff;
+  font-size: 0.6rem;
+  font-weight: 600;
+  line-height: 1.25;
+  vertical-align: 0.08rem;
+}
+
+.ly_about_icon_scroll {
+  display: flex;
+  gap: 0.65rem;
+  overflow-x: auto;
+  padding: 0.15rem 1rem 0.75rem;
+  scrollbar-width: none;
+}
+.ly_about_icon_scroll::-webkit-scrollbar { display: none; }
+
+.ly_about_icon {
+  flex: none;
+  width: 4.3rem;
+  border: 0;
+  background: none;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.ly_about_icon_box {
+  width: 4.1rem;
+  height: 4.1rem;
+  border-radius: 0.85rem;
+  border: 2px solid transparent;
+  overflow: hidden;
+  background: #fff;
+  box-shadow: 0 0 0 0.5px rgba(0, 0, 0, .08);
+  transition: border-color .2s ease, transform .2s ease;
+}
+.ly_about_icon_box svg { width: 100%; height: 100%; display: block; }
+
+.ly_about_icon_on .ly_about_icon_box {
+  border-color: #57be6a;
+  transform: translateY(-1px);
+}
+
+.ly_about_icon_name {
+  font-size: 0.66rem;
+  color: #333;
+  white-space: nowrap;
+}
+
+/* 用户行 */
+.ly_about_user {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.75rem 1rem;
+  text-decoration: none;
+  color: inherit;
+  border-bottom: 0.5px solid #ececec;
+}
+
+.ly_about_avatar {
+  width: 2.7rem;
+  height: 2.7rem;
+  border-radius: 0.55rem;
+  object-fit: cover;
+  flex: none;
+}
+
+.ly_about_user_info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  min-width: 0;
+}
+.ly_about_user_info strong { font-size: 1rem; font-weight: 600; }
+.ly_about_user_info em {
+  font-style: normal;
+  font-size: 0.72rem;
+  color: #9a9a9a;
+}
+
+.ly_about_user_edit {
+  display: flex;
+  align-items: center;
+  font-size: 0.82rem;
+  color: #8c8c8c;
+}
+
+/* 设置行 */
+.ly_about_row {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  min-height: 3.1rem;
+  padding: 0.6rem 1rem;
+  border: 0;
+  border-top: 0.5px solid #ececec;
+  background: #fff;
+  font-family: inherit;
+  font-size: 0.92rem;
+  color: #1c1c1c;
+  text-align: left;
+  cursor: pointer;
+  transition: background .15s ease;
+}
+.ly_about_panel .ly_about_row:nth-child(2) { border-top: 0; }
+.ly_about_row:active { background: #f2f2f2; }
+
+.ly_about_row_label {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+
+.ly_about_row_value {
+  font-size: 0.85rem;
+  color: #8c8c8c;
+  white-space: nowrap;
+}
+
+.ly_about_value_link { color: #2f6bd8; }
+
+.ly_about_arrow {
+  width: 0.42rem;
+  height: 0.42rem;
+  margin-left: 0.5rem;
+  border-top: 1.4px solid #c2c2c2;
+  border-right: 1.4px solid #c2c2c2;
+  transform: rotate(45deg);
+  flex: none;
+}
+
+/* 页脚 */
+.ly_about_foot {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  min-height: 3.2rem;
+  border-top: 0.5px solid #e0e0e0;
+  background: #fff;
+  font-size: 0.72rem;
+  color: #9a9a9a;
+}
+.ly_about_foot a { color: #6f6f6f; text-decoration: none; }
+.ly_about_foot i { font-style: normal; color: #c8c8c8; }
+
+/* 轻提示 */
+.ly_about_toast {
+  position: fixed;
+  left: 50%;
+  bottom: 18%;
+  transform: translateX(-50%);
+  max-width: 80%;
+  padding: 0.55rem 1rem;
+  border-radius: 1rem;
+  background: rgba(0, 0, 0, .76);
+  color: #fff;
+  font-size: 0.8rem;
+  white-space: nowrap;
+  animation: lyToastIn .22s ease;
+  z-index: 30;
+}
+.ly_about_toast[hidden] { display: none; }
+
+@keyframes lyToastIn {
+  from { opacity: 0; transform: translate(-50%, 0.5rem); }
+  to { opacity: 1; transform: translate(-50%, 0); }
+}

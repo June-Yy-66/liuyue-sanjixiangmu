@@ -115,6 +115,38 @@ function ly_initTabbar() {
 }
 
 /**
+ * 请求接口渲染「推荐日记」列表
+ */
+async function ly_loadRecommend() {
+  const ly_listEl = document.getElementById('lyRecList');
+  if (!ly_listEl) return;
+  try {
+    const ly_data = await lyApiGet('/diaries?page=1&pageSize=3');
+    ly_listEl.innerHTML = '';
+    ly_data.list.forEach(function (ly_item) {
+      const ly_li = document.createElement('li');
+      ly_li.className = 'ly_rec_item';
+      ly_li.innerHTML =
+        '<a class="ly_rec_link" href="profile.html?id=' + ly_item.ly_id + '">' +
+          '<span class="ly_rec_thumb"><img src="' + lyEscapeHtml(ly_item.ly_cover) +
+            '" alt="' + lyEscapeHtml(ly_item.ly_title) + '" loading="lazy"></span>' +
+          '<span class="ly_rec_body">' +
+            '<strong class="ly_rec_name">' + lyEscapeHtml(ly_item.ly_title) + '</strong>' +
+            '<span class="ly_rec_desc">' + lyEscapeHtml(ly_item.ly_summary) + '</span>' +
+            '<span class="ly_rec_meta">' + lyEscapeHtml(ly_item.ly_nickname) + ' · ' +
+              lyFormatDate(ly_item.ly_created_at) + '</span>' +
+          '</span>' +
+        '</a>';
+      ly_listEl.appendChild(ly_li);
+    });
+    console.log('[iCity] 推荐日记加载完成，共 ' + ly_data.list.length + ' 条');
+  } catch (lyErr) {
+    ly_listEl.innerHTML = '<li class="ly_empty">推荐内容加载失败</li>';
+    console.error('[iCity] 推荐日记加载失败：' + lyErr.message);
+  }
+}
+
+/**
  * 首页初始化入口
  */
 function ly_initHomePage() {
@@ -123,6 +155,7 @@ function ly_initHomePage() {
   ly_initCloseButtons();
   ly_initTabbar();
   ly_startAutoPlay();
+  ly_loadRecommend();
   console.log('[iCity] 我的日记首页加载完成，轮播共 ' + ly_slideCount + ' 张');
 }
 

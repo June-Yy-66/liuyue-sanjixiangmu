@@ -1,0 +1,256 @@
+# iCity 接口文档（ly_interface.md）
+
+> 姓名：刘悦 | 学号：24002120220 | 大模型：DeepSeek-V4.1-Flash
+> 统一响应格式：`{ "code": 0, "msg": "提示信息", "data": {...} }`，`code=0` 成功，非 0 失败。
+
+---
+
+## 1. 服务健康检查
+
+- 接口路径：`/api/health`
+- HTTP 方法：`GET`
+- 请求参数：无
+- 响应示例：
+
+```json
+{
+  "code": 0,
+  "msg": "服务与数据库正常",
+  "data": { "time": "2026-12-05T04:49:30.670Z" }
+}
+```
+
+- 修改时间：2026-12-05
+
+---
+
+## 2. 日记列表
+
+- 接口路径：`/api/diaries`
+- HTTP 方法：`GET`
+- 请求参数（query）：
+
+| 参数 | 必填 | 说明 | 示例 |
+|---|---|---|---|
+| page | 否 | 页码，默认 1 | `1` |
+| pageSize | 否 | 每页条数，默认 6，最大 20 | `3` |
+| categoryId | 否 | 分类 ID | `2` |
+| keyword | 否 | 标题/摘要/正文关键字 | `雨` |
+
+- 响应示例：
+
+```json
+{
+  "code": 0,
+  "msg": "操作成功",
+  "data": {
+    "list": [{
+      "ly_id": 12, "ly_title": "麦理浩径徒步", "ly_summary": "走了十公里……",
+      "ly_cover": "images/ly_feed_harbour.jpg", "ly_likes": 143, "ly_views": 1890,
+      "ly_created_at": "2026-12-01T09:40:00.000Z", "ly_author_id": 4,
+      "ly_category_id": 3, "ly_nickname": "林间", "ly_avatar": "images/ly_feed_harbour.jpg",
+      "ly_category_name": "自然", "ly_slug": "nature"
+    }],
+    "total": 12, "page": 1, "pageSize": 3, "totalPages": 4
+  }
+}
+```
+
+- 修改时间：2026-12-05
+- 补充（2026-12-05）：列表项新增 `ly_username` 字段，供前端显示 @账号
+
+## 3. 日记详情
+
+- 接口路径：`/api/diaries/:id`
+- HTTP 方法：`GET`
+- 请求参数：路径参数 `id`（示例 `/api/diaries/1`）
+- 响应示例：
+
+```json
+{
+  "code": 0,
+  "msg": "操作成功",
+  "data": {
+    "detail": { "ly_id": 1, "ly_title": "维港夜色", "ly_content": "傍晚六点半……", "ly_views": 1561, "ly_nickname": "六月雨", "ly_category_name": "夜景" },
+    "related": [{ "ly_id": 3, "ly_title": "长洲岛的一日", "ly_cover": "images/ly_feed_beach.jpg" }]
+  }
+}
+```
+
+- 说明：每次请求浏览量 +1；`related` 为同分类的 3 条推荐
+- 修改时间：2026-12-05
+
+## 4. 日记搜索
+
+- 接口路径：`/api/diaries/search`
+- HTTP 方法：`GET`
+- 请求参数：`keyword`（必填）、`page`、`pageSize`
+
+| 参数 | 必填 | 示例 |
+|---|---|---|
+| keyword | 是 | `雨` |
+| page | 否 | `1` |
+| pageSize | 否 | `6` |
+
+- 响应示例：与列表接口一致，额外返回 `keyword`
+- 失败示例：`{"code":1102,"msg":"请输入搜索关键字","data":null}`
+- 修改时间：2026-12-05
+
+## 5. 分类列表
+
+- 接口路径：`/api/categories`
+- HTTP 方法：`GET`
+- 请求参数：无
+- 响应示例：
+
+```json
+{
+  "code": 0,
+  "msg": "操作成功",
+  "data": [
+    { "ly_id": 1, "ly_name": "城市", "ly_slug": "city", "ly_sort": 1, "ly_count": 2 }
+  ]
+}
+```
+
+- 修改时间：2026-12-05
+
+## 6. 用户注册
+
+- 接口路径：`/api/users/register`
+- HTTP 方法：`POST`
+- 请求参数（JSON）：
+
+```json
+{ "username": "ly_test_001", "nickname": "测试用户", "password": "123456" }
+```
+
+- 响应示例：`{"code":0,"msg":"注册成功","data":{"id":9}}`
+- 失败码：1001 账号格式、1002 密码长度、1003 昵称、1004 账号已存在
+- 说明：密码 bcrypt 加密存储
+- 修改时间：2026-12-05
+
+## 7. 用户登录
+
+- 接口路径：`/api/users/login`
+- HTTP 方法：`POST`
+- 请求参数（JSON）：`{ "username": "admin", "password": "liuyue2026" }`
+- 响应示例：
+
+```json
+{
+  "code": 0,
+  "msg": "登录成功",
+  "data": {
+    "token": "eyJhbGciOiJIUzI1NiIs...",
+    "user": { "id": 1, "username": "admin", "nickname": "刘悦", "role": "admin" }
+  }
+}
+```
+
+- 失败码：1005 账号或密码错误、1006 账号被禁用
+- 修改时间：2026-12-05
+
+## 8. 当前登录用户
+
+- 接口路径：`/api/users/me`
+- HTTP 方法：`GET`
+- 请求头：`Authorization: Bearer <token>`
+- 响应示例：`{"code":0,"msg":"操作成功","data":{"ly_id":1,"ly_username":"admin","ly_nickname":"刘悦","ly_role":"admin"}}`
+- 未登录：`{"code":401,"msg":"未登录，请先登录"}`（HTTP 401）
+- 修改时间：2026-12-05
+
+## 9. 后台-日记列表
+
+- 接口路径：`/api/admin/diaries`
+- HTTP 方法：`GET`
+- 请求头：`Authorization: Bearer <token>`（管理员）
+- 请求参数：`page`、`pageSize`（默认 8）、`keyword`、`categoryId`
+- 响应示例：`{"code":0,"msg":"操作成功","data":{"list":[...],"total":12,"page":1,"pageSize":8,"totalPages":2}}`
+- 说明：包含草稿（`ly_status=0`）
+- 修改时间：2026-12-05
+
+## 10. 后台-新增日记
+
+- 接口路径：`/api/admin/diaries`
+- HTTP 方法：`POST`
+- 请求参数（JSON）：
+
+```json
+{ "title": "接口测试日记", "summary": "测试", "content": "测试内容", "cover": "images/ly_feed_harbour.jpg", "authorId": 1, "categoryId": 1, "status": 1 }
+```
+
+- 响应示例：`{"code":0,"msg":"新增成功","data":{"id":13}}`
+- 修改时间：2026-12-05
+
+## 11. 后台-修改日记
+
+- 接口路径：`/api/admin/diaries/:id`
+- HTTP 方法：`PUT`
+- 请求参数（JSON）：同新增日记
+- 响应示例：`{"code":0,"msg":"修改成功","data":null}`
+- 修改时间：2026-12-05
+
+## 12. 后台-删除日记
+
+- 接口路径：`/api/admin/diaries/:id`
+- HTTP 方法：`DELETE`
+- 响应示例：`{"code":0,"msg":"删除成功","data":null}`
+- 修改时间：2026-12-05
+
+## 13. 后台-分类列表
+
+- 接口路径：`/api/admin/categories`
+- HTTP 方法：`GET`
+- 响应格式同 `/api/categories`
+- 修改时间：2026-12-05
+
+## 14. 后台-分类增删改
+
+- 新增：`POST /api/admin/categories`，参数 `{ "name": "测试分类", "slug": "ly_test_cat", "sort": 99 }` → `{"code":0,"msg":"新增成功","data":{"id":9}}`
+- 修改：`PUT /api/admin/categories/:id`，参数同上 → `{"code":0,"msg":"修改成功"}`
+- 删除：`DELETE /api/admin/categories/:id` → 分类下有日记时返回 `{"code":1203,"msg":"该分类下仍有日记，无法删除"}`
+- 修改时间：2026-12-05
+
+## 15. 后台-用户列表
+
+- 接口路径：`/api/admin/users`
+- HTTP 方法：`GET`
+- 请求参数：`page`、`pageSize`（默认 8）、`keyword`
+- 响应示例：`{"code":0,"msg":"操作成功","data":{"list":[...],"total":9,"page":1,"pageSize":8,"totalPages":2}}`
+- 修改时间：2026-12-05
+
+## 16. 后台-修改/删除用户
+
+- 修改：`PUT /api/admin/users/:id`，参数 `{ "nickname": "测试用户改", "role": "user", "status": 0 }` → `{"code":0,"msg":"修改成功"}`
+- 删除：`DELETE /api/admin/users/:id` → 不能删除自己（1204），有日记时禁止删除（1205）
+- 修改时间：2026-12-05
+
+## 17. 后台-仪表盘统计
+
+- 接口路径：`/api/admin/dashboard`
+- HTTP 方法：`GET`
+- 请求头：`Authorization: Bearer <token>`（管理员）
+- 响应示例：
+
+```json
+{
+  "code": 0,
+  "msg": "操作成功",
+  "data": {
+    "diary": { "lyTotal": 12, "lyLikes": 1193, "lyViews": 14401 },
+    "userTotal": 8,
+    "categoryTotal": 8,
+    "byCategory": [{ "ly_name": "自然", "lyCount": 3 }],
+    "trend": [{ "lyMonth": "2026-11", "lyCount": 11 }]
+  }
+}
+```
+
+- 说明：`byCategory` 供柱状图、`trend` 供折线图使用
+- 修改时间：2026-12-05
+
+## 鉴权说明
+
+所有 `/api/admin/*` 接口依次经过 `lyAuthRequired` 与 `lyAdminRequired`；无 token 实测返回 HTTP 401，非管理员返回 HTTP 403。
+
