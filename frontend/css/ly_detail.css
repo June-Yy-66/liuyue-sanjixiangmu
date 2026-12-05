@@ -1,0 +1,270 @@
+@charset "UTF-8";
+/*
+  姓名：刘悦 | 学号：24002120220
+  时间：2026-12-05 | 大模型：DeepSeek-V4.1-Flash
+  功能：iCity「世界」动态详情页样式（频道选项卡、动态卡片、双图布局、悬浮底部导航）
+*/
+
+html { font-size: min(4.26667vw, 17.92px); }
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: #fff;
+  color: #151515;
+  font-family: "PingFang SC", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.ly_detail_page {
+  width: 100%;
+  max-width: 26.25rem;
+  min-height: 100vh;
+  min-height: 100dvh;
+  margin: 0 auto;
+  background: #fff;
+  padding-bottom: 5rem;
+}
+
+/* 顶部频道切换 */
+.ly_detail_tabs {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.55rem;
+  height: 3.3rem;
+  padding: 0 0.9rem;
+  background: #fff;
+}
+
+.ly_detail_tab {
+  display: flex;
+  align-items: center;
+  gap: 0.28rem;
+  border: 0;
+  background: none;
+  padding: 0.45rem 0.35rem;
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #1d1d1d;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background .2s ease, color .2s ease, padding .2s ease;
+}
+
+.ly_detail_tab_on {
+  padding: 0.45rem 1.15rem;
+  border-radius: 0.5rem;
+  background: #3c3c3c;
+  color: #fff;
+}
+
+.ly_detail_at { font-weight: 600; }
+
+.ly_detail_like { width: 1.05rem; height: 1.05rem; }
+
+/* 频道标题条 */
+.ly_detail_bar {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  height: 2.15rem;
+  padding: 0 1rem;
+  background: #f4f4f4;
+  border-top: 0.5px solid #ededed;
+  border-bottom: 0.5px solid #ededed;
+}
+
+.ly_detail_globe { width: 1rem; height: 1rem; display: flex; }
+.ly_detail_globe svg { width: 100%; height: 100%; }
+
+.ly_detail_bar_text {
+  flex: 1;
+  font-size: 0.8rem;
+  color: #8d8d8d;
+}
+
+.ly_detail_bar_arrow {
+  width: 0.42rem;
+  height: 0.42rem;
+  border-right: 1.3px solid #b3b3b3;
+  border-bottom: 1.3px solid #b3b3b3;
+  transform: rotate(45deg) translateY(-0.1rem);
+}
+
+/* 动态卡片 */
+.ly_detail_feed { padding-bottom: 0.5rem; }
+
+.ly_detail_post {
+  padding: 0.95rem 1rem 0.6rem;
+  border-bottom: 0.5px solid #f0f0f0;
+  animation: lyPostIn .28s ease;
+}
+
+@keyframes lyPostIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+
+.ly_detail_post_head {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.ly_detail_avatar {
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  object-fit: cover;
+  flex: none;
+  background: #eee;
+}
+
+.ly_detail_user { display: flex; flex-direction: column; gap: 0.1rem; min-width: 0; }
+
+.ly_detail_name {
+  font-size: 0.94rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.ly_detail_handle {
+  font-style: normal;
+  font-size: 0.76rem;
+  color: #9b9b9b;
+  line-height: 1.2;
+}
+
+.ly_detail_text {
+  margin: 0.65rem 0 0;
+  font-size: 0.94rem;
+  line-height: 1.62;
+  color: #202020;
+  word-break: break-word;
+  white-space: pre-wrap;
+}
+
+/* 双图布局 */
+.ly_detail_imgs {
+  display: flex;
+  gap: 0.32rem;
+  margin-top: 0.7rem;
+}
+
+.ly_detail_imgs img {
+  width: 50%;
+  height: 7.6rem;
+  object-fit: cover;
+  display: block;
+  background: #f2f2f2;
+  cursor: pointer;
+}
+
+/* 操作行 */
+.ly_detail_acts {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 1.25rem;
+  margin-top: 0.75rem;
+  color: #b5b5b5;
+}
+
+.ly_detail_act {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  border: 0;
+  background: none;
+  padding: 0.15rem;
+  color: inherit;
+  font-family: inherit;
+  font-size: 0.78rem;
+  cursor: pointer;
+}
+
+.ly_detail_act svg { width: 1.15rem; height: 1.15rem; }
+
+.ly_detail_act_on { color: #ff5a6e; }
+.ly_detail_act_on svg { fill: #ff5a6e; stroke: #ff5a6e; }
+
+.ly_detail_more {
+  letter-spacing: 0.12rem;
+  font-size: 0.95rem;
+  line-height: 1;
+}
+
+.ly_detail_empty {
+  padding: 4rem 1rem;
+  text-align: center;
+  color: #a0a0a0;
+  font-size: 0.85rem;
+}
+
+/* 底部导航 */
+.ly_detail_nav {
+  position: fixed;
+  left: 50%;
+  bottom: 0;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: 26.25rem;
+  height: 4.3rem;
+  padding: 0 0.7rem calc(env(safe-area-inset-bottom, 0px) / 2);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #fff;
+  border-top: 0.5px solid #efefef;
+  z-index: 20;
+}
+
+.ly_detail_nav_item {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  position: relative;
+}
+
+.ly_detail_nav_item > svg { width: 1.55rem; height: 1.55rem; }
+
+.ly_detail_nav_item img {
+  width: 1.9rem;
+  height: 1.9rem;
+  border-radius: 50%;
+  object-fit: cover;
+  display: block;
+}
+
+.ly_detail_nav_globe { flex-direction: column; gap: 0.18rem; }
+
+.ly_detail_dot {
+  width: 0.22rem;
+  height: 0.22rem;
+  border-radius: 50%;
+  background: #2f6bff;
+  display: block;
+}
+
+.ly_detail_nav_write {
+  flex: 0 0 4.8rem;
+  transform: translateY(-0.55rem);
+}
+
+.ly_detail_write_pill {
+  width: 4.7rem;
+  height: 2.55rem;
+  border-radius: 999px;
+  background: #fff;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, .13);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.ly_detail_write_pill svg { width: 1.6rem; height: 1.6rem; transform: rotate(8deg); }
