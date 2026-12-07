@@ -78,3 +78,7 @@
 时间：2026-12-07 14:52:00 | 大模型：DeepSeek-V4.1-Flash
 提示词：将这个页面也提交在 `d:\高级网页三级项目/frontend/刘悦-三级项目展示-iCity.html`（把 AI 客服 chat.html 加入展示页的版块导航）。
 
+
+时间：2026-12-07 15:02:00 | 大模型：DeepSeek-V4.1-Flash
+提示词：为什么我从GitHub的网址中点进去是图2的样子 我需要我点进去是 `d:\高级网页三级项目/frontend/刘悦-三级项目展示-iCity.html`，上传到gitee是单独的（GitHub Pages 打开站点网址应直接展示作品展示页）。
+
