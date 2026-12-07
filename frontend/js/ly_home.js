@@ -105,16 +105,6 @@ function ly_initCloseButtons() {
 }
 
 /**
- * 绑定底部标签栏中暂无页面的按钮
- */
-function ly_initTabbar() {
-  const ly_chatBtn = document.getElementById('lyTabChat');
-  ly_chatBtn.addEventListener('click', function () {
-    console.log('[iCity] 点击底部「消息」入口，页面待开发');
-  });
-}
-
-/**
  * 请求接口渲染「推荐日记」列表
  */
 async function ly_loadRecommend() {
@@ -153,7 +143,6 @@ function ly_initHomePage() {
   ly_renderDots();
   ly_initSwipe();
   ly_initCloseButtons();
-  ly_initTabbar();
   ly_startAutoPlay();
   ly_loadRecommend();
   console.log('[iCity] 我的日记首页加载完成，轮播共 ' + ly_slideCount + ' 张');

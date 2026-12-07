@@ -1,0 +1,354 @@
+@charset "UTF-8";
+/*
+  姓名：刘悦 | 学号：24002120220
+  时间：2026-12-07 | 大模型：DeepSeek-V4.1-Flash
+  功能：AI 客服「小i」聊天页样式（移动端气泡布局、打字动画、快捷提问、底部输入栏）
+*/
+
+/* 1rem = 375px 设计稿下的 16px，随屏幕宽度等比缩放 */
+html {
+  font-size: min(4.26667vw, 17.92px);
+}
+
+body {
+  margin: 0;
+  background: #eef0f3;
+  color: #1c1c1c;
+  font-family: "PingFang SC", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.ly_chat_page {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 26.25rem;
+  height: 100vh;
+  height: 100dvh;
+  margin: 0 auto;
+  background: #f6f6f7;
+  overflow: hidden;
+}
+
+/* 页头 */
+.ly_chat_head {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  height: 3.4rem;
+  padding: 0 0.7rem;
+  background: #ffffff;
+  border-bottom: 1px solid #f1f1f1;
+}
+
+.ly_chat_back {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.8rem;
+  height: 1.8rem;
+  color: #6f7681;
+  text-decoration: none;
+}
+
+.ly_chat_back svg {
+  width: 1.2rem;
+  height: 1.2rem;
+}
+
+.ly_chat_identity {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-width: 0;
+}
+
+.ly_chat_avatar {
+  flex: 0 0 auto;
+  width: 2.1rem;
+  height: 2.1rem;
+  border-radius: 50%;
+  overflow: hidden;
+  background: #eaf1fc;
+}
+
+.ly_chat_avatar svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.ly_chat_identity_text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  min-width: 0;
+}
+
+.ly_chat_identity_text strong {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: #1f2329;
+}
+
+.ly_chat_identity_text em {
+  display: flex;
+  align-items: center;
+  gap: 0.22rem;
+  font-size: 0.62rem;
+  font-style: normal;
+  color: #9aa0aa;
+}
+
+.ly_chat_online {
+  width: 0.32rem;
+  height: 0.32rem;
+  border-radius: 50%;
+  background: #4ecb8d;
+}
+
+.ly_chat_clear {
+  margin-left: auto;
+  padding: 0.3rem 0.62rem;
+  border: 1px solid #e6e7ea;
+  border-radius: 999px;
+  background: #ffffff;
+  color: #8f939a;
+  font-size: 0.68rem;
+  font-family: inherit;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.ly_chat_clear:active {
+  background: #f2f4f8;
+  color: #2f3542;
+}
+
+/* 对话区 */
+.ly_chat_body {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  padding: 0.7rem 0.8rem 0.3rem;
+  -webkit-overflow-scrolling: touch;
+}
+
+.ly_chat_divider {
+  margin: 0.2rem 0 0.9rem;
+  text-align: center;
+  font-size: 0.62rem;
+  color: #b3b7bf;
+}
+
+.ly_chat_divider span {
+  padding: 0.14rem 0.5rem;
+  border-radius: 999px;
+  background: #e9ebef;
+}
+
+.ly_chat_list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ly_msg {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.45rem;
+  margin-bottom: 0.85rem;
+  animation: ly_msg_in 0.26s ease both;
+}
+
+.ly_msg_user {
+  flex-direction: row-reverse;
+}
+
+@keyframes ly_msg_in {
+  from {
+    opacity: 0;
+    transform: translateY(0.4rem);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.ly_msg_avatar {
+  flex: 0 0 auto;
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 50%;
+  overflow: hidden;
+  background: #eaf1fc;
+}
+
+.ly_msg_avatar svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.ly_bubble {
+  max-width: 17.2rem;
+  padding: 0.62rem 0.78rem;
+  border-radius: 0.9rem;
+  font-size: 0.8rem;
+  line-height: 1.68;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.ly_msg_bot .ly_bubble {
+  border-top-left-radius: 0.24rem;
+  background: #ffffff;
+  color: #2b2f36;
+  box-shadow: 0 1px 2px rgba(28, 28, 28, 0.05);
+}
+
+.ly_msg_user .ly_bubble {
+  border-top-right-radius: 0.24rem;
+  background: #2f3542;
+  color: #ffffff;
+}
+
+.ly_msg_error .ly_bubble {
+  border: 1px solid #f3d3d3;
+  background: #fdf6f6;
+  color: #c26060;
+}
+
+/* 打字动画 */
+.ly_typing {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.2rem;
+  height: 1.1rem;
+}
+
+.ly_typing i {
+  width: 0.28rem;
+  height: 0.28rem;
+  border-radius: 50%;
+  background: #b9bec7;
+  animation: ly_typing 1s infinite ease-in-out;
+}
+
+.ly_typing i:nth-child(2) {
+  animation-delay: 0.16s;
+}
+
+.ly_typing i:nth-child(3) {
+  animation-delay: 0.32s;
+}
+
+@keyframes ly_typing {
+  0%, 60%, 100% {
+    transform: translateY(0);
+    opacity: 0.5;
+  }
+  30% {
+    transform: translateY(-0.26rem);
+    opacity: 1;
+  }
+}
+
+/* 页脚：快捷提问 + 输入区 */
+.ly_chat_foot {
+  flex: 0 0 auto;
+}
+
+/* 快捷提问 */
+.ly_chat_quick {
+  display: flex;
+  gap: 0.4rem;
+  overflow-x: auto;
+  padding: 0.35rem 0.8rem 0.5rem;
+  scrollbar-width: none;
+}
+
+.ly_chat_quick::-webkit-scrollbar {
+  display: none;
+}
+
+.ly_chat_chip {
+  flex: 0 0 auto;
+  padding: 0.36rem 0.66rem;
+  border: 1px solid #dfe3ea;
+  border-radius: 999px;
+  background: #ffffff;
+  color: #4a7fd4;
+  font-size: 0.7rem;
+  font-family: inherit;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.ly_chat_chip:active {
+  background: #eaf1fc;
+  border-color: #c9daf5;
+}
+
+/* 输入区 */
+.ly_chat_inputbar {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: flex-end;
+  gap: 0.45rem;
+  padding: 0.55rem 0.7rem calc(0.55rem + env(safe-area-inset-bottom));
+  background: #ffffff;
+  border-top: 1px solid #f0f1f3;
+}
+
+.ly_chat_input {
+  flex: 1 1 auto;
+  max-height: 5rem;
+  min-height: 2.2rem;
+  padding: 0.48rem 0.7rem;
+  border: none;
+  border-radius: 1.1rem;
+  background: #f2f4f8;
+  color: #2b2f36;
+  font-size: 0.8rem;
+  font-family: inherit;
+  line-height: 1.4;
+  resize: none;
+  outline: none;
+}
+
+.ly_chat_input::placeholder {
+  color: #a8acb4;
+}
+
+.ly_chat_send {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.2rem;
+  height: 2.2rem;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: #4a7fd4;
+  color: #ffffff;
+  cursor: pointer;
+  transition: transform 0.16s ease, opacity 0.16s ease;
+}
+
+.ly_chat_send svg {
+  width: 1.15rem;
+  height: 1.15rem;
+}
+
+.ly_chat_send:active {
+  transform: scale(0.92);
+}
+
+.ly_chat_send:disabled {
+  opacity: 0.45;
+  cursor: default;
+}

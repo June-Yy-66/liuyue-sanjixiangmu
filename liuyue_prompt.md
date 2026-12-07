@@ -70,3 +70,11 @@
 时间：2026-12-07 14:11:10 | 大模型：DeepSeek-V4.1-Flash
 提示词：list.html 第二个地方是九宫格，你没还原。
 
+
+时间：2026-12-07 14:40:00 | 大模型：DeepSeek-V4.1-Flash
+提示词：使用硅基流动API key创建基本AI应用:AI聊天。Api-key：sk-****（已脱敏，密钥仅写入 backend/.env 的 SILICONFLOW_API_KEY，不提交到仓库），客服名字为小i，同样为移动端的客服。
+
+
+时间：2026-12-07 14:52:00 | 大模型：DeepSeek-V4.1-Flash
+提示词：将这个页面也提交在 `d:\高级网页三级项目/frontend/刘悦-三级项目展示-iCity.html`（把 AI 客服 chat.html 加入展示页的版块导航）。
+

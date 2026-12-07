@@ -254,3 +254,42 @@
 
 所有 `/api/admin/*` 接口依次经过 `lyAuthRequired` 与 `lyAdminRequired`；无 token 实测返回 HTTP 401，非管理员返回 HTTP 403。
 
+---
+
+## 18. AI 客服「小i」对话
+
+- 接口路径：`/api/chat`
+- HTTP 方法：`POST`
+- 请求参数（JSON）：
+
+| 参数 | 必填 | 说明 | 示例 |
+|---|---|---|---|
+| messages | 是 | 对话数组，后端仅取最近 10 条，单条最长 500 字 | `[{"role":"user","content":"怎么发布日记？"}]` |
+
+请求示例：
+
+```json
+{
+  "messages": [
+    { "role": "user", "content": "你好，你是谁？" }
+  ]
+}
+```
+
+- 响应示例：
+
+```json
+{
+  "code": 0,
+  "msg": "回复成功",
+  "data": {
+    "reply": "你好呀！我是小i，iCity日记社区的智能客服，有问题随时问我哦～",
+    "model": "Qwen/Qwen2.5-7B-Instruct"
+  }
+}
+```
+
+- 说明：后端代理调用硅基流动 `https://api.siliconflow.cn/v1/chat/completions`，密钥只存放在 `backend/.env` 的 `SILICONFLOW_API_KEY`，模型由 `SILICONFLOW_MODEL` 配置；默认人设为 iCity 客服小i。
+- 错误码：2001 未配置密钥、2002 消息为空、2003 上游接口异常、2004 返回内容为空、2005 请求超时（30 秒）
+- 修改时间：2026-12-07
+
