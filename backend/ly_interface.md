@@ -358,3 +358,24 @@
 - 响应 data 新增 `ly_email`、`ly_phone` 字段，前端刷新后据此保持登录态。
 - 修改时间：2026-12-07
 
+## 20. 后台鉴权说明（2026-12-07）
+
+- 管理接口统一前缀 `/api/admin`，路由层统一挂载 `lyAuthRequired` + `lyAdminRequired`，无需逐个接口重复校验。
+- 未携带或 token 无效：
+
+```json
+{ "code": 401, "msg": "未登录，请先登录", "data": null }
+```
+
+- 已登录但非管理员：
+
+```json
+{ "code": 403, "msg": "无管理员权限", "data": null }
+```
+
+- 前端处理：
+  - `admin.html` 加载时先调用 `/api/users/me` 校验 token 与角色，失败跳转 `login.html?redirect=admin.html`。
+  - `lyApiGet` / `lyApiSend` 统一拦截 HTTP 401 或 `code=401`，清除本地登录态并跳转登录页。
+  - 管理员登录成功后回跳 `admin.html`，普通用户登录回跳 `index.html` 或 `redirect` 指定页面。
+- 修改时间：2026-12-07
+

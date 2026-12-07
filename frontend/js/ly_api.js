@@ -10,6 +10,20 @@ const LY_API_BASE = (window.location.port === '8220')
   : 'http://localhost:8220/api';
 
 /**
+ * 统一处理 401：清除登录态并跳转登录页（登录页自身除外）
+ */
+function lyHandleUnauthorized() {
+  lyClearLogin();
+  const ly_page = window.location.pathname.split('/').pop() || 'index.html';
+  if (ly_page === 'login.html') {
+    return;
+  }
+  const ly_back = encodeURIComponent(ly_page + window.location.search);
+  console.error('[iCity] 登录已失效，跳转登录页');
+  window.location.href = 'login.html?redirect=' + ly_back;
+}
+
+/**
  * 统一 GET 请求，返回后端 data 字段；失败时抛出错误
  * @param {string} ly_path 接口路径（不含 /api）
  */
@@ -20,6 +34,10 @@ async function lyApiGet(ly_path) {
   });
   const ly_json = await ly_res.json();
   console.log('[iCity][API] GET ' + ly_path, ly_json);
+  if (ly_res.status === 401 || ly_json.code === 401) {
+    lyHandleUnauthorized();
+    throw new Error(ly_json.msg || '登录已失效，请重新登录');
+  }
   if (ly_json.code !== 0) {
     console.error('[iCity][API] 请求失败：' + ly_json.msg);
     throw new Error(ly_json.msg);
@@ -45,6 +63,10 @@ async function lyApiSend(ly_path, ly_body, ly_method) {
   });
   const ly_json = await ly_res.json();
   console.log('[iCity][API] ' + (ly_method || 'POST') + ' ' + ly_path, ly_json);
+  if (ly_res.status === 401 || ly_json.code === 401) {
+    lyHandleUnauthorized();
+    throw new Error(ly_json.msg || '登录已失效，请重新登录');
+  }
   if (ly_json.code !== 0) {
     console.error('[iCity][API] 请求失败：' + ly_json.msg + '（code=' + ly_json.code + '）');
     throw new Error(ly_json.msg);

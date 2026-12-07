@@ -175,8 +175,8 @@ function ly_initLoginForm() {
         password: ly_pwd
       });
       lySaveLogin(ly_data.token, ly_data.user);
-      ly_showToast('登录成功，正在进入首页…');
-      const lyTarget = ly_data.user.role === 'admin' ? 'admin.html' : 'index.html';
+      ly_showToast('登录成功，正在进入…');
+      const lyTarget = ly_resolveTarget(ly_data.user.role);
       setTimeout(function () { window.location.href = lyTarget; }, 1000);
     } catch (lyErr) {
       console.error('[iCity] 登录接口调用失败：' + lyErr.message);
@@ -204,10 +204,22 @@ async function ly_restoreLoginState() {
   }
   const ly_user = await lyFetchMe();
   if (ly_user) {
-    ly_showToast('已登录：' + ly_user.ly_nickname + '，正在进入首页…');
+    ly_showToast('已登录：' + ly_user.ly_nickname + '，正在进入…');
     console.log('[iCity] token 有效，刷新后仍保持登录：' + ly_user.ly_username);
-    setTimeout(function () { window.location.href = 'index.html'; }, 1000);
+    const lyTarget = ly_resolveTarget(ly_user.ly_role);
+    setTimeout(function () { window.location.href = lyTarget; }, 1000);
   }
+}
+
+/**
+ * 登录后的跳转地址：管理员进后台，普通用户优先回跳 redirect 参数
+ */
+function ly_resolveTarget(ly_role) {
+  const ly_param = new URLSearchParams(window.location.search).get('redirect') || '';
+  if (ly_param.indexOf('admin') === 0) {
+    return ly_role === 'admin' ? ly_param : 'index.html';
+  }
+  return ly_param || 'index.html';
 }
 
 /**

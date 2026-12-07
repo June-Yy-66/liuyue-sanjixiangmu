@@ -68,15 +68,15 @@
         <h2 class="ly_show_group_title">账号模块</h2>
         <button class="ly_show_item" type="button"
                 data-src="register.html" data-name="register.html"
-                data-desc="昵称、手机号、密码与确认密码输入，密码可见切换、前端校验与协议勾选。">
+                data-desc="邮箱、用户名、密码输入，使用正则校验邮箱格式、用户名（4-20 位字母数字下划线）与密码长度（6-20 位），勾选协议后注册，密码经 bcrypt 加密入库。">
           <span class="ly_show_no">06</span>
-          <span class="ly_show_info"><strong>register.html</strong><em>iCity ID 注册 · 表单校验</em></span>
+          <span class="ly_show_info"><strong>register.html</strong><em>iCity ID 注册 · 正则校验 / 加密</em></span>
         </button>
         <button class="ly_show_item" type="button"
                 data-src="login.html" data-name="login.html"
-                data-desc="账号密码登录、密码可见切换、忘记密码入口，登录成功写入 token 并跳转首页。">
+                data-desc="支持用户名、邮箱或手机号登录，正则校验账号与密码长度，密码可见切换；登录成功保存 token，刷新首页仍显示登录昵称。">
           <span class="ly_show_no">07</span>
-          <span class="ly_show_info"><strong>login.html</strong><em>iCity ID 登录 · 登录态</em></span>
+          <span class="ly_show_info"><strong>login.html</strong><em>iCity ID 登录 · token 保持</em></span>
         </button>
       </section>
 

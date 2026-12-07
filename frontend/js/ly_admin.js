@@ -20,16 +20,22 @@ const LY_COVERS = [
 ];
 
 /**
- * 鉴权守卫：无 token 或非管理员立即跳转登录页
+ * 鉴权守卫：页面加载时携带 token 请求接口校验，未登录或非管理员跳转登录页
  */
-function lyGuard() {
-  const ly_me = lyGetUser();
-  if (!lyGetToken() || !ly_me || ly_me.role !== 'admin') {
-    console.error('[iCity][Admin] 未登录或非管理员，拦截访问');
-    window.location.replace('login.html');
+async function lyGuard() {
+  if (!lyGetToken()) {
+    console.error('[iCity][Admin] 未登录，拦截访问');
+    window.location.replace('login.html?redirect=admin.html');
     return false;
   }
-  document.getElementById('lyAdminUser').textContent = ly_me.nickname + ' · 管理员';
+  const ly_me = await lyFetchMe();
+  if (!ly_me || ly_me.ly_role !== 'admin') {
+    console.error('[iCity][Admin] 登录已失效或无管理员权限，拦截访问');
+    lyClearLogin();
+    window.location.replace('login.html?redirect=admin.html');
+    return false;
+  }
+  document.getElementById('lyAdminUser').textContent = ly_me.ly_nickname + ' · 管理员';
   return true;
 }
 
@@ -567,7 +573,7 @@ function lyRenderPager(lyId, lyPage, lyTotalPages, lyOnClick) {
  * 后台页面初始化
  */
 async function lyInitAdmin() {
-  if (!lyGuard()) return;
+  if (!(await lyGuard())) return;
 
   document.getElementById('lyAsideNav').addEventListener('click', function (lyEvent) {
     const lyBtn = lyEvent.target.closest('.ly_nav_item');
