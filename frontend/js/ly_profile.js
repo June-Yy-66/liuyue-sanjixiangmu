@@ -79,17 +79,30 @@ function ly_renderRelated(ly_list) {
 }
 
 /**
- * 绑定操作按钮（输出日志）
+ * 绑定操作按钮：设置跳转程序设置页，私信与底部消息入口跳转 AI 客服
  */
 function ly_initButtons() {
+  const ly_links = {
+    lyDtGear: 'about.html',
+    lyDtSet: 'about.html',
+    lyDtChat: 'chat.html',
+    lyDtTabChat: 'chat.html'
+  };
+  Object.keys(ly_links).forEach(function (ly_key) {
+    const ly_el = document.getElementById(ly_key);
+    if (ly_el) {
+      ly_el.addEventListener('click', function (ly_event) {
+        ly_event.preventDefault();
+        console.log('[iCity] 跳转页面：' + ly_links[ly_key]);
+        window.location.href = ly_links[ly_key];
+      });
+    }
+  });
+
   const ly_logs = {
-    lyDtGear: '点击封面左上角「设置」',
     lyDtCrown: '点击封面右上角「会员」',
     lyDtEdit: '点击「修改资料」',
-    lyDtChat: '点击「私信」',
-    lyDtUpgrade: '点击「升级」',
-    lyDtSet: '点击「设置」按钮',
-    lyDtTabChat: '点击底部「消息」入口'
+    lyDtUpgrade: '点击「升级」'
   };
   Object.keys(ly_logs).forEach(function (ly_key) {
     const ly_el = document.getElementById(ly_key);

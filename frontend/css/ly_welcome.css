@@ -1,0 +1,171 @@
+@charset "UTF-8";
+/*
+  姓名：刘悦 | 学号：24002120220
+  时间：2026-12-07 | 大模型：DeepSeek-V4.1-Flash
+  功能：iCity 欢迎启动页样式（横线本背景、吉祥物品牌区、注册/登录按钮、进入动画）
+*/
+
+/* 1rem = 375px 设计稿下的 16px，随屏幕宽度等比缩放 */
+html {
+  font-size: min(4.26667vw, 17.92px);
+}
+
+body {
+  margin: 0;
+  background: #f2f2f2;
+  color: #1c1c1c;
+  font-family: "PingFang SC", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* 横线本页面 */
+.ly_welcome_page {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  max-width: 26.25rem;
+  min-height: 100vh;
+  min-height: 100dvh;
+  margin: 0 auto;
+  box-sizing: border-box;
+  padding: 5.2rem 1.2rem 1.9rem;
+  background-color: #f4f4f3;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent calc(2.1rem - 1px),
+    #e4e4e2 calc(2.1rem - 1px),
+    #e4e4e2 2.1rem
+  );
+}
+
+/* 品牌区 */
+.ly_welcome_brand {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  animation: ly_welcome_fade 0.55s ease both;
+}
+
+.ly_welcome_mascot {
+  width: 13.8rem;
+  height: auto;
+}
+
+.ly_welcome_logo {
+  margin: 0.25rem 0 0;
+  font-family: "Arial Rounded MT Bold", "Trebuchet MS", "PingFang SC", "Microsoft YaHei", sans-serif;
+  font-size: 4.7rem;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.045em;
+  color: #2b2b2b;
+}
+
+.ly_welcome_slogan {
+  margin: 0.55rem 0 0;
+  font-size: 1.32rem;
+  letter-spacing: 0.1em;
+  color: #4b4b4b;
+}
+
+/* 操作区 */
+.ly_welcome_actions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  margin-top: auto;
+  padding-top: 2.6rem;
+  animation: ly_welcome_fade 0.55s ease 0.15s both;
+}
+
+.ly_welcome_dots {
+  display: flex;
+  align-items: center;
+  gap: 0.36rem;
+  margin-bottom: 1.55rem;
+}
+
+.ly_welcome_dot {
+  width: 0.36rem;
+  height: 0.36rem;
+  border-radius: 50%;
+  background: #dcdcda;
+}
+
+.ly_welcome_dot_on {
+  background: #6f9bea;
+}
+
+.ly_welcome_btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 16.1rem;
+  height: 2.62rem;
+  margin-bottom: 0.85rem;
+  border-radius: 1.31rem;
+  color: #ffffff;
+  font-size: 0.95rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-decoration: none;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease;
+}
+
+.ly_welcome_btn_reg {
+  background: #59b75c;
+  box-shadow: 0 0.28rem 0.7rem rgba(89, 183, 92, 0.28);
+}
+
+.ly_welcome_btn_login {
+  background: #7ea1e4;
+  box-shadow: 0 0.28rem 0.7rem rgba(126, 161, 228, 0.28);
+}
+
+.ly_welcome_btn:active {
+  transform: scale(0.97);
+  filter: brightness(0.96);
+  box-shadow: 0 0.1rem 0.3rem rgba(28, 28, 28, 0.12);
+}
+
+.ly_welcome_more {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.18rem;
+  margin-top: 0.55rem;
+  padding: 0.35rem 0.6rem;
+  font-size: 0.76rem;
+  letter-spacing: 0.06em;
+  color: #9b9d9f;
+  text-decoration: none;
+  transition: color 0.18s ease;
+}
+
+.ly_welcome_more svg {
+  width: 0.8rem;
+  height: 0.8rem;
+  transition: transform 0.18s ease;
+}
+
+.ly_welcome_more:active {
+  color: #5f6368;
+}
+
+.ly_welcome_more:active svg {
+  transform: translateX(0.12rem);
+}
+
+@keyframes ly_welcome_fade {
+  from {
+    opacity: 0;
+    transform: translateY(0.5rem);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

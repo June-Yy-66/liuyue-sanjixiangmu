@@ -194,6 +194,15 @@ function ly_initAuthPage() {
   ly_initEyeToggle();
   ly_initRegisterForm();
   ly_initLoginForm();
+  /* 左上角返回：有历史记录则返回上一页，否则回首页 */
+  document.querySelectorAll('.ly_back').forEach(function (lyBack) {
+    lyBack.addEventListener('click', function (lyEvent) {
+      lyEvent.preventDefault();
+      if (window.history.length > 1) window.history.back();
+      else window.location.href = 'index.html';
+    });
+  });
+
   console.log('[iCity] 账号页面加载完成：' + document.title);
 }
 

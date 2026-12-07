@@ -222,6 +222,13 @@ function ly_chatInit() {
 
   document.getElementById('lyChatClear').addEventListener('click', ly_chatClear);
 
+  /* 返回上一页；直接从地址栏打开时回到首页 */
+  document.getElementById('lyChatBack').addEventListener('click', function (lyEvent) {
+    lyEvent.preventDefault();
+    if (window.history.length > 1) window.history.back();
+    else window.location.href = 'index.html';
+  });
+
   ly_chatScrollBottom();
   console.log('[iCity] 客服小i 聊天页加载完成，历史消息 ' + ly_chatState.ly_history.length + ' 条');
 }

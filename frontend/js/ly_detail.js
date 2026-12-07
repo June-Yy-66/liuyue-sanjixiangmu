@@ -145,7 +145,8 @@ function ly_initDetail() {
   const ly_chat = document.getElementById('lyDetailChat');
   if (ly_chat) {
     ly_chat.addEventListener('click', function () {
-      console.log('[iCity] 点击底部消息入口');
+      console.log('[iCity] 打开 AI 客服小i');
+      window.location.href = 'chat.html';
     });
   }
 

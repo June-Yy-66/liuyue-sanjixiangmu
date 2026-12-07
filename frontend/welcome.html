@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<!--
+  姓名：刘悦 | 学号：24002120220
+  时间：2026-12-07 | 大模型：DeepSeek-V4.1-Flash
+  功能：iCity 欢迎启动页（1:1 还原参考图，横线本背景、吉祥物、icity 标识、注册/登录/随便看看入口）
+-->
+<title>icity 我的日记</title>
+<link rel="stylesheet" href="css/ly_welcome.css">
+</head>
+<body>
+<div class="ly_welcome_page">
+  <!-- 品牌区：吉祥物 + 标识 -->
+  <section class="ly_welcome_brand">
+    <svg class="ly_welcome_mascot" viewBox="0 0 260 230" role="img" aria-label="提着钢笔的 iCity 吉祥物">
+      <path d="M44 196c-24-20-28-54-11-82 14-25 21-44 46-54 21-9 40 2 65 1 25-2 41-17 62-3 23 15 27 51 13 77-17 33-47 47-84 59-32 10-64 17-91 2Z" fill="#d7e8f8"/>
+      <path d="M74 66c-8-20-6-40 6-46 13-7 24 6 28 26 2 10-2 14-6 18z" fill="#f6a623"/>
+      <path d="M186 66c8-20 6-40-6-46-13-7-24 6-28 26-2 10 2 14 6 18z" fill="#f6a623"/>
+      <ellipse cx="130" cy="140" rx="94" ry="86" fill="#f6a623"/>
+      <ellipse cx="130" cy="172" rx="62" ry="42" fill="#fcbf4a" opacity=".5"/>
+      <!-- 眼睛 -->
+      <ellipse cx="97" cy="116" rx="18" ry="20" fill="#ffffff"/>
+      <ellipse cx="163" cy="116" rx="18" ry="20" fill="#ffffff"/>
+      <circle cx="99" cy="119" r="9.5" fill="#4a2b12"/>
+      <circle cx="161" cy="119" r="9.5" fill="#4a2b12"/>
+      <circle cx="102" cy="115" r="3" fill="#ffffff"/>
+      <circle cx="164" cy="115" r="3" fill="#ffffff"/>
+      <!-- 嘴巴 -->
+      <path d="M120 148c3 6 7 9 10 9s7-3 10-9" stroke="#d37a06" stroke-width="4" fill="none" stroke-linecap="round"/>
+      <!-- 钢笔 -->
+      <g transform="translate(-18 12) rotate(-44 130 150)">
+        <path d="M130 26l15 38h-30z" fill="#c3c8cf"/>
+        <path d="M130 36v20" stroke="#9aa1aa" stroke-width="3" stroke-linecap="round"/>
+        <rect x="113" y="64" width="34" height="16" rx="7" fill="#d9dde3"/>
+        <rect x="109" y="80" width="42" height="106" rx="18" fill="#5b8def"/>
+        <rect x="118" y="86" width="9" height="92" rx="4.5" fill="#89aef7" opacity=".8"/>
+        <rect x="115" y="184" width="30" height="28" rx="12" fill="#e3e6ea"/>
+      </g>
+    </svg>
+
+    <h1 class="ly_welcome_logo">icity</h1>
+    <p class="ly_welcome_slogan">我的日记</p>
+  </section>
+
+  <!-- 操作区：页码点 + 注册/登录/随便看看 -->
+  <section class="ly_welcome_actions">
+    <div class="ly_welcome_dots" aria-hidden="true">
+      <i class="ly_welcome_dot ly_welcome_dot_on"></i>
+      <i class="ly_welcome_dot"></i>
+      <i class="ly_welcome_dot"></i>
+    </div>
+
+    <a class="ly_welcome_btn ly_welcome_btn_reg" href="register.html">注册</a>
+    <a class="ly_welcome_btn ly_welcome_btn_login" href="login.html">登录</a>
+    <a class="ly_welcome_more" href="list.html">
+      随便看看
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="m9 5 7 7-7 7"/>
+      </svg>
+    </a>
+  </section>
+</div>
+</body>
+</html>
