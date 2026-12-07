@@ -55,6 +55,17 @@ body {
   font-weight: 400;
 }
 
+/* 登录态昵称 */
+.ly_home_greet {
+  max-width: 4.4rem;
+  overflow: hidden;
+  font-size: 0.62rem;
+  color: #f0c987;
+  text-decoration: none;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
 .ly_home_tools {
   display: flex;
   align-items: center;

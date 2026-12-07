@@ -116,3 +116,18 @@ SELECT 'ly_user' AS ly_table, COUNT(*) AS ly_count FROM ly_user
 UNION ALL SELECT 'ly_category', COUNT(*) FROM ly_category
 UNION ALL SELECT 'ly_diary', COUNT(*) FROM ly_diary;
 ```
+
+## 6. 用户表新增邮箱与手机号字段（2026-12-07）
+
+```sql
+ALTER TABLE ly_user
+  ADD COLUMN ly_email VARCHAR(100) NOT NULL DEFAULT '' COMMENT '邮箱' AFTER ly_username,
+  ADD COLUMN ly_phone VARCHAR(20) NOT NULL DEFAULT '' COMMENT '手机号' AFTER ly_email;
+
+-- 为已有测试用户回填邮箱
+UPDATE ly_user SET ly_email = CONCAT(ly_username, '@icity.com') WHERE ly_email = '';
+```
+
+- 说明：邮箱在注册时必填并用正则校验；手机号选填，填写时需匹配 `^1[3-9]\d{9}$`。
+- 登录支持用户名 / 邮箱 / 手机号三种账号形式，密码仍使用 bcrypt 加密存储。
+

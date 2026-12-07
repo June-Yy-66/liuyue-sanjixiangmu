@@ -16,6 +16,12 @@ const LY_EYE_CLOSED =
   '<path d="M3 14c2.6 2.6 5.6 3.9 9 3.9s6.4-1.3 9-3.9"/>' +
   '<path d="m6.2 16.2-1.4 2.1M12 17.9v2.3M17.8 16.2l1.4 2.1"/></svg>';
 
+/* 表单校验正则：账号、邮箱、手机号、密码长度 */
+const LY_RE_USERNAME = /^[a-zA-Z0-9_]{4,20}$/;
+const LY_RE_EMAIL = /^[^\s@]+@[^\s@]+\.[A-Za-z]{2,}$/;
+const LY_RE_PHONE = /^1[3-9]\d{9}$/;
+const LY_RE_PASSWORD = /^.{6,20}$/;
+
 /**
  * 在星空容器内随机生成星星，模拟夜空效果
  * @param {number} ly_count 星星数量
@@ -80,7 +86,7 @@ function ly_showToast(ly_msg) {
  * @returns {boolean} 是否合法
  */
 function ly_isValidEmail(ly_email) {
-  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(ly_email);
+  return LY_RE_EMAIL.test(ly_email);
 }
 
 /**
@@ -105,14 +111,14 @@ function ly_initRegisterForm() {
       ly_showToast('请输入正确的邮箱地址');
       return;
     }
-    if (!/^[a-zA-Z0-9_]{4,20}$/.test(ly_user)) {
+    if (!LY_RE_USERNAME.test(ly_user)) {
       console.error('[iCity] 注册失败：用户名需为 4-20 位字母、数字或下划线', ly_user);
       ly_showToast('用户名需为 4-20 位字母、数字或下划线');
       return;
     }
-    if (ly_pwd.length < 6) {
-      console.error('[iCity] 注册失败：密码不足 6 位');
-      ly_showToast('密码不能少于 6 位');
+    if (!LY_RE_PASSWORD.test(ly_pwd)) {
+      console.error('[iCity] 注册失败：密码长度需为 6-20 位');
+      ly_showToast('密码长度需为 6-20 位');
       return;
     }
     if (!ly_agree) {
@@ -124,6 +130,7 @@ function ly_initRegisterForm() {
     try {
       await lyApiSend('/users/register', {
         username: ly_user,
+        email: ly_email,
         nickname: ly_user,
         password: ly_pwd
       });
@@ -151,14 +158,14 @@ function ly_initLoginForm() {
     const ly_account = document.getElementById('ly_login_account').value.trim();
     const ly_pwd = document.getElementById('ly_login_pwd').value;
 
-    if (!ly_account) {
-      console.error('[iCity] 登录失败：账号为空');
-      ly_showToast('请输入 iCity ID 或邮箱');
+    if (!LY_RE_USERNAME.test(ly_account) && !LY_RE_EMAIL.test(ly_account) && !LY_RE_PHONE.test(ly_account)) {
+      console.error('[iCity] 登录失败：账号格式不正确', ly_account);
+      ly_showToast('请输入正确的 iCity ID、邮箱或手机号');
       return;
     }
-    if (!ly_pwd) {
-      console.error('[iCity] 登录失败：密码为空');
-      ly_showToast('请输入密码');
+    if (!LY_RE_PASSWORD.test(ly_pwd)) {
+      console.error('[iCity] 登录失败：密码长度需为 6-20 位');
+      ly_showToast('密码长度需为 6-20 位');
       return;
     }
 
@@ -183,6 +190,23 @@ function ly_initLoginForm() {
       ly_event.preventDefault();
       console.log('[iCity] 点击「忘记密码」');
     });
+  }
+
+  ly_restoreLoginState();
+}
+
+/**
+ * 刷新后若本地 token 仍有效，保持登录并直接进入首页
+ */
+async function ly_restoreLoginState() {
+  if (!lyGetToken()) {
+    return;
+  }
+  const ly_user = await lyFetchMe();
+  if (ly_user) {
+    ly_showToast('已登录：' + ly_user.ly_nickname + '，正在进入首页…');
+    console.log('[iCity] token 有效，刷新后仍保持登录：' + ly_user.ly_username);
+    setTimeout(function () { window.location.href = 'index.html'; }, 1000);
   }
 }
 

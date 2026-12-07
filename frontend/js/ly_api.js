@@ -81,11 +81,34 @@ function lyGetUser() {
 }
 
 /**
+ * 清除本地保存的登录态
+ */
+function lyClearLogin() {
+  localStorage.removeItem('ly_token');
+  localStorage.removeItem('ly_user');
+}
+
+/**
+ * 携带 token 校验登录态，返回当前用户；无效时自动清除本地登录态
+ */
+async function lyFetchMe() {
+  if (!lyGetToken()) {
+    return null;
+  }
+  try {
+    return await lyApiGet('/users/me');
+  } catch (lyErr) {
+    console.error('[iCity] 登录态校验失败：' + lyErr.message);
+    lyClearLogin();
+    return null;
+  }
+}
+
+/**
  * 退出登录
  */
 function lyLogout() {
-  localStorage.removeItem('ly_token');
-  localStorage.removeItem('ly_user');
+  lyClearLogin();
   console.log('[iCity] 已退出登录');
   window.location.href = 'login.html';
 }

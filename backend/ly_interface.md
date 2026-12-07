@@ -293,3 +293,68 @@
 - 错误码：2001 未配置密钥、2002 消息为空、2003 上游接口异常、2004 返回内容为空、2005 请求超时（30 秒）
 - 修改时间：2026-12-07
 
+## 19. 登录注册校验增强（2026-12-07）
+
+### 19.1 用户注册
+
+- 接口路径：`/api/users/register`
+- HTTP 方法：`POST`
+- 请求参数：
+
+```json
+{
+  "username": "testly01",
+  "email": "testly01@icity.com",
+  "nickname": "小悦",
+  "password": "abc123",
+  "phone": ""
+}
+```
+
+- 校验规则：
+  - 用户名 `^[a-zA-Z0-9_]{4,20}$`
+  - 密码长度 6-20 位
+  - 邮箱必填，`^[^\s@]+@[^\s@]+\.[A-Za-z]{2,}$`
+  - 手机号选填，填写时需匹配 `^1[3-9]\d{9}$`
+- 响应示例：
+
+```json
+{ "code": 0, "msg": "注册成功", "data": { "id": 10 } }
+```
+
+- 错误码：1001 用户名格式、1002 密码长度、1003 昵称为空、1004 用户名已注册、1007 邮箱格式、1008 手机号格式、1009 邮箱已注册
+
+### 19.2 用户登录
+
+- 接口路径：`/api/users/login`
+- HTTP 方法：`POST`
+- 请求参数：
+
+```json
+{ "username": "testly01@icity.com", "password": "abc123" }
+```
+
+- 说明：`username` 字段可传用户名、邮箱或手机号，后端统一正则校验后查询。
+- 响应示例：
+
+```json
+{
+  "code": 0,
+  "msg": "登录成功",
+  "data": {
+    "token": "eyJhbGciOi...",
+    "user": { "id": 10, "username": "testly01", "email": "testly01@icity.com", "nickname": "小悦", "avatar": "images/ly_detail_bay.jpg", "role": "user" }
+  }
+}
+```
+
+- 错误码：1002 密码长度、1005 账号或密码错误、1006 账号被禁用、1010 账号格式不正确
+
+### 19.3 当前登录用户
+
+- 接口路径：`/api/users/me`
+- HTTP 方法：`GET`
+- 请求头：`Authorization: Bearer <token>`
+- 响应 data 新增 `ly_email`、`ly_phone` 字段，前端刷新后据此保持登录态。
+- 修改时间：2026-12-07
+

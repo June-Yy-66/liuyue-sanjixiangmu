@@ -137,6 +137,24 @@ async function ly_loadRecommend() {
 }
 
 /**
+ * 刷新后读取本地 token 校验登录态，保持登录并在页头显示昵称
+ */
+async function ly_loadLoginState() {
+  const ly_greet = document.getElementById('lyHomeGreet');
+  if (!ly_greet || !lyGetToken()) {
+    return;
+  }
+  const ly_user = await lyFetchMe();
+  if (!ly_user) {
+    return;
+  }
+  ly_greet.hidden = false;
+  ly_greet.textContent = 'Hi，' + ly_user.ly_nickname;
+  ly_greet.href = 'profile.html?id=' + ly_user.ly_id;
+  console.log('[iCity] 刷新后仍保持登录：' + ly_user.ly_username);
+}
+
+/**
  * 首页初始化入口
  */
 function ly_initHomePage() {
@@ -145,6 +163,7 @@ function ly_initHomePage() {
   ly_initCloseButtons();
   ly_startAutoPlay();
   ly_loadRecommend();
+  ly_loadLoginState();
   console.log('[iCity] 我的日记首页加载完成，轮播共 ' + ly_slideCount + ' 张');
 }
 

@@ -14,11 +14,30 @@ async function lyFindUserByUsername(lyUsername) {
 }
 
 /**
+ * 按账号查询（登录用，支持用户名 / 邮箱 / 手机号，含密码）
+ */
+async function lyFindUserByAccount(lyAccount) {
+  const [lyRows] = await lyPool.query(
+    'SELECT * FROM ly_user WHERE ly_username = ? OR (ly_email <> \'\' AND ly_email = ?) OR (ly_phone <> \'\' AND ly_phone = ?)',
+    [lyAccount, lyAccount, lyAccount]
+  );
+  return lyRows[0] || null;
+}
+
+/**
+ * 按邮箱查询（注册查重用）
+ */
+async function lyFindUserByEmail(lyEmail) {
+  const [lyRows] = await lyPool.query('SELECT ly_id FROM ly_user WHERE ly_email = ? LIMIT 1', [lyEmail]);
+  return lyRows[0] || null;
+}
+
+/**
  * 按 ID 查询（不含密码）
  */
 async function lyFindUserById(lyId) {
   const [lyRows] = await lyPool.query(
-    'SELECT ly_id, ly_username, ly_nickname, ly_avatar, ly_role, ly_status, ly_created_at FROM ly_user WHERE ly_id = ?',
+    'SELECT ly_id, ly_username, ly_email, ly_phone, ly_nickname, ly_avatar, ly_role, ly_status, ly_created_at FROM ly_user WHERE ly_id = ?',
     [lyId]
   );
   return lyRows[0] || null;
@@ -29,8 +48,8 @@ async function lyFindUserById(lyId) {
  */
 async function lyCreateUser(lyData) {
   const [lyRes] = await lyPool.query(
-    'INSERT INTO ly_user (ly_username, ly_password, ly_nickname, ly_avatar) VALUES (?, ?, ?, ?)',
-    [lyData.username, lyData.password, lyData.nickname, lyData.avatar]
+    'INSERT INTO ly_user (ly_username, ly_email, ly_phone, ly_password, ly_nickname, ly_avatar) VALUES (?, ?, ?, ?, ?, ?)',
+    [lyData.username, lyData.email, lyData.phone, lyData.password, lyData.nickname, lyData.avatar]
   );
   return lyRes.insertId;
 }
@@ -70,5 +89,6 @@ async function lyDeleteUser(lyId) {
 }
 
 module.exports = {
-  lyFindUserByUsername, lyFindUserById, lyCreateUser, lyListUsers, lyUpdateUser, lyDeleteUser
+  lyFindUserByAccount, lyFindUserByEmail, lyFindUserByUsername,
+  lyFindUserById, lyCreateUser, lyListUsers, lyUpdateUser, lyDeleteUser
 };
