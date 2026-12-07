@@ -13,7 +13,9 @@ const lyPool = mysql.createPool({
   database: process.env.DB_NAME || 'ly_icity',
   waitForConnections: true,
   connectionLimit: 10,
-  charset: 'utf8mb4'
+  charset: 'utf8mb4',
+  // 本地 MySQL 8 使用 caching_sha2_password，需要允许获取公钥（仅课程本地环境）
+  allowPublicKeyRetrieval: true
 });
 
 /**

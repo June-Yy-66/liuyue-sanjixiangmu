@@ -5,92 +5,96 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <!--
   姓名：刘悦 | 学号：24002120220
-  时间：2026-12-04 | 大模型：DeepSeek-V4.1-Flash
-  功能：三级项目作品展示页（按模块切换预览 iCity 各移动端页面）
+  时间：2026-12-07 | 大模型：DeepSeek-V4.1-Flash
+  功能：三级项目作品展示页（大标题 + 分版块导航 + 点击切换页面展示）
 -->
-<title>刘悦 · 三级项目展示 · iCity</title>
+<title>刘悦-三级项目展示-iCity</title>
 <link rel="stylesheet" href="css/ly_showcase.css">
 </head>
 <body>
 <div class="ly_show_page">
   <header class="ly_show_header">
-    <div class="ly_show_brand">
-      <span class="ly_show_logo">icity</span>
-      <div class="ly_show_titles">
-        <h1 class="ly_show_title">刘悦 · 三级项目展示</h1>
-        <p class="ly_show_sub">iCity 移动端 H5 · 原生 HTML / CSS / JavaScript</p>
-      </div>
-    </div>
-    <div class="ly_show_author">
-      <span>刘悦</span>
-      <span class="ly_show_stu">24002120220</span>
-    </div>
+    <p class="ly_show_kicker">icity 三级项目 · 作品展示</p>
+    <h1 class="ly_show_title">刘悦-三级项目展示-iCity</h1>
+    <p class="ly_show_sub">原生 HTML / CSS / JavaScript · 移动端 H5 · 页面展示</p>
   </header>
 
   <div class="ly_show_main">
-    <!-- 模块导航 -->
+    <!-- 版块导航 -->
     <aside class="ly_show_nav">
       <section class="ly_show_group">
         <h2 class="ly_show_group_title">首页模块</h2>
         <button class="ly_show_item ly_show_item_on" type="button"
-                data-src="index.html" data-name="我的日记"
+                data-src="index.html" data-name="index.html"
                 data-desc="深色顶部导航、生日卡轮播、「写点什么」入口、日记动态、推荐列表与页脚，底部为常驻标签栏。">
           <span class="ly_show_no">01</span>
-          <span class="ly_show_info">
-            <strong>我的日记</strong>
-            <em>导航 · 轮播 · 推荐列表 · 页脚</em>
-          </span>
+          <span class="ly_show_info"><strong>index.html</strong><em>我的日记 · 导航 / 轮播 / 推荐</em></span>
         </button>
       </section>
 
       <section class="ly_show_group">
         <h2 class="ly_show_group_title">内容模块</h2>
         <button class="ly_show_item" type="button"
-                data-src="list.html" data-name="随便看看"
-                data-desc="标题旁下拉菜单切换分类，白色大图卡片列表展示日记内容，底部提供页码分页。">
+                data-src="list.html" data-name="list.html"
+                data-desc="标题旁下拉菜单切换分类，大图卡片列表展示日记内容，底部提供页码分页。">
           <span class="ly_show_no">02</span>
-          <span class="ly_show_info">
-            <strong>随便看看</strong>
-            <em>分类筛选 · 卡片列表 · 分页</em>
-          </span>
+          <span class="ly_show_info"><strong>list.html</strong><em>随便看看 · 筛选 / 分页</em></span>
+        </button>
+        <button class="ly_show_item" type="button"
+                data-src="detail.html" data-name="detail.html"
+                data-desc="世界 / 朋友 / 通知 / 喜欢频道切换，动态长文与双图布局，底部悬浮羽毛按钮导航。">
+          <span class="ly_show_no">03</span>
+          <span class="ly_show_info"><strong>detail.html</strong><em>世界 · World / 频道切换</em></span>
+        </button>
+        <button class="ly_show_item" type="button"
+                data-src="profile.html?id=2" data-name="profile.html"
+                data-desc="封面、头像与资料卡、关注/日记/被喜欢数据、通栏大图与相关推荐，支持 URL 传参取用户。">
+          <span class="ly_show_no">04</span>
+          <span class="ly_show_info"><strong>profile.html</strong><em>日记详情 · URL 传参 / 推荐</em></span>
         </button>
       </section>
 
       <section class="ly_show_group">
         <h2 class="ly_show_group_title">账号模块</h2>
         <button class="ly_show_item" type="button"
-                data-src="register.html" data-name="注册"
+                data-src="register.html" data-name="register.html"
                 data-desc="昵称、手机号、密码与确认密码输入，密码可见切换、前端校验与协议勾选。">
-          <span class="ly_show_no">03</span>
-          <span class="ly_show_info">
-            <strong>注册</strong>
-            <em>表单校验 · 密码可见 · 协议</em>
-          </span>
+          <span class="ly_show_no">05</span>
+          <span class="ly_show_info"><strong>register.html</strong><em>iCity ID 注册 · 表单校验</em></span>
         </button>
         <button class="ly_show_item" type="button"
-                data-src="login.html" data-name="登录"
-                data-desc="账号密码登录、密码可见切换、忘记密码入口，登录成功跳转首页。">
-          <span class="ly_show_no">04</span>
-          <span class="ly_show_info">
-            <strong>登录</strong>
-            <em>账号登录 · 忘记密码</em>
-          </span>
+                data-src="login.html" data-name="login.html"
+                data-desc="账号密码登录、密码可见切换、忘记密码入口，登录成功写入 token 并跳转首页。">
+          <span class="ly_show_no">06</span>
+          <span class="ly_show_info"><strong>login.html</strong><em>iCity ID 登录 · 登录态</em></span>
+        </button>
+      </section>
+
+      <section class="ly_show_group">
+        <h2 class="ly_show_group_title">系统模块</h2>
+        <button class="ly_show_item" type="button"
+                data-src="about.html" data-name="about.html"
+                data-desc="主屏幕图标横滑切换并记忆选择，账户与安全、隐私推送、排序等设置分组，页脚导航。">
+          <span class="ly_show_no">07</span>
+          <span class="ly_show_info"><strong>about.html</strong><em>程序设置 · 图标 / 设置分组</em></span>
         </button>
       </section>
     </aside>
 
-    <!-- 预览区 -->
+    <!-- 展示区 -->
     <main class="ly_show_stage">
       <div class="ly_show_bar">
         <div class="ly_show_current">
           <i class="ly_show_dot"></i>
-          <span id="lyShowTitle">我的日记</span>
+          <span id="lyShowTitle">index.html</span>
         </div>
         <a class="ly_show_open" id="lyShowOpen" href="index.html" target="_blank" rel="noopener">新窗口打开 ↗</a>
       </div>
 
-      <div class="ly_show_phone">
-        <iframe class="ly_show_frame" id="lyShowFrame" src="index.html" title="页面预览" loading="lazy"></iframe>
+      <div class="ly_show_view">
+        <div class="ly_show_device">
+          <iframe class="ly_show_frame" id="lyShowFrame" src="index.html" title="页面展示"></iframe>
+        </div>
       </div>
 
       <p class="ly_show_desc" id="lyShowDesc">深色顶部导航、生日卡轮播、「写点什么」入口、日记动态、推荐列表与页脚，底部为常驻标签栏。</p>

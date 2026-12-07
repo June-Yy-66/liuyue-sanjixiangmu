@@ -1,56 +1,55 @@
 /*
   姓名：刘悦 | 学号：24002120220
   时间：2026-12-05 | 大模型：DeepSeek-V4.1-Flash
-  功能：「世界」动态详情页交互（频道切换、接口动态渲染、点赞、跳转个人主页）
+  功能：「世界」动态详情页交互（频道切换、动态渲染、点赞、跳转个人主页）
+  说明：动态文案按参考图 1:1 还原，头像与配图使用本地图片
 */
+
+/* 世界动态数据（按参考图还原） */
+const LY_WORLD_POSTS = [
+  {
+    ly_name: 'aa_ranTuT.',
+    ly_handle: 'aa_ranTut',
+    ly_time: '4秒钟前',
+    ly_avatar: 'images/ly_detail_bay.jpg',
+    ly_text: '就像金靖说的 我们土象的门很难打开 但是打开了就可以在里面住很久…土象的爱像一场小雪 待你发觉时已经很厚了 可是很多人等不到就离开了 生性迟钝慢热 一旦动心 便是数年阴雨 土象本来就是很浓的一类人 因为没人能接住她们的表达她们的情绪 所以她们就像蜗牛一样 用淡淡的样子伪装自己 保护壳而已。但是一旦你接住了她们的情绪 你就能清晰的感受她们的强烈 所以像我这种土象摩羯即内耗又敏感真的好累.',
+    ly_imgs: []
+  },
+  {
+    ly_name: 'yezihui2018',
+    ly_handle: 'yezihui2018',
+    ly_time: '8秒钟前',
+    ly_avatar: 'images/ly_detail_street.jpg',
+    ly_text: '第一次自己去医院看病 做了很久的心理斗争 希望没事',
+    ly_imgs: ['images/ly_detail_street.jpg', 'images/ly_detail_bay.jpg']
+  }
+];
 
 /* 当前频道 */
 let ly_worldKind = '世界';
 
 /**
- * 相对时间：x秒钟前 / x分钟前 / x小时前 / x天前
- * @param {string} lyValue 时间字符串
- */
-function ly_relativeTime(lyValue) {
-  const ly_time = new Date(lyValue).getTime();
-  if (isNaN(ly_time)) return '';
-  const ly_diff = Math.max(0, Math.floor((Date.now() - ly_time) / 1000));
-  if (ly_diff < 60) return ly_diff + '秒钟前';
-  if (ly_diff < 3600) return Math.floor(ly_diff / 60) + '分钟前';
-  if (ly_diff < 86400) return Math.floor(ly_diff / 3600) + '小时前';
-  return Math.floor(ly_diff / 86400) + '天前';
-}
-
-/**
  * 渲染单条动态
- * @param {object} ly_item 接口返回的日记
- * @param {number} ly_index 序号，0 为纯文字动态，1 为带双图动态
+ * @param {object} ly_item 动态数据
  */
-function ly_renderPost(ly_item, ly_index) {
-  const ly_text = ly_index === 0 ? ly_item.ly_content : ly_item.ly_summary;
-  const ly_hasImgs = ly_index === 1;
-  const ly_secondImg = ly_item.ly_cover === 'images/ly_detail_street.jpg'
-    ? 'images/ly_detail_bay.jpg'
-    : 'images/ly_detail_street.jpg';
-
+function ly_renderPost(ly_item) {
   const ly_article = document.createElement('article');
   ly_article.className = 'ly_detail_post';
   ly_article.innerHTML =
     '<header class="ly_detail_post_head">' +
-      '<img class="ly_detail_avatar" src="' + lyEscapeHtml(ly_item.ly_cover) + '" alt="' +
-        lyEscapeHtml(ly_item.ly_nickname) + '头像">' +
+      '<img class="ly_detail_avatar" src="' + ly_item.ly_avatar + '" alt="' +
+        ly_item.ly_name + '头像">' +
       '<span class="ly_detail_user">' +
-        '<strong class="ly_detail_name">' + lyEscapeHtml(ly_item.ly_nickname) + '</strong>' +
-        '<em class="ly_detail_handle">@' + lyEscapeHtml(ly_item.ly_username) + '</em>' +
+        '<strong class="ly_detail_name">' + ly_item.ly_name + '</strong>' +
+        '<em class="ly_detail_handle">@' + ly_item.ly_handle + '</em>' +
       '</span>' +
     '</header>' +
-    (ly_hasImgs
-      ? '<div class="ly_detail_imgs">' +
-          '<img src="' + lyEscapeHtml(ly_item.ly_cover) + '" alt="动态配图一">' +
-          '<img src="' + lyEscapeHtml(ly_secondImg) + '" alt="动态配图二">' +
-        '</div>'
+    (ly_item.ly_imgs.length
+      ? '<div class="ly_detail_imgs">' + ly_item.ly_imgs.map(function (ly_src, ly_i) {
+          return '<img src="' + ly_src + '" alt="动态配图' + (ly_i + 1) + '">';
+        }).join('') + '</div>'
       : '') +
-    '<p class="ly_detail_text">' + lyEscapeHtml(ly_text) + '</p>' +
+    '<p class="ly_detail_text">' + ly_item.ly_text + '</p>' +
     '<footer class="ly_detail_acts">' +
       '<button class="ly_detail_act" type="button" data-act="like">' +
         '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M12 20.2 4.8 13a4.5 4.5 0 0 1 6.3-6.4l.9.9.9-.9A4.5 4.5 0 0 1 19.2 13Z"/></svg>' +
@@ -60,15 +59,15 @@ function ly_renderPost(ly_item, ly_index) {
       '</button>' +
       '<button class="ly_detail_act" type="button" data-act="time">' +
         '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="8.2"/><path d="M12 7.6V12l3 1.8"/></svg>' +
-        '<span>' + ly_relativeTime(ly_item.ly_created_at) + '</span>' +
+        '<span>' + ly_item.ly_time + '</span>' +
       '</button>' +
       '<button class="ly_detail_act ly_detail_more" type="button" data-act="more">⋯</button>' +
     '</footer>';
 
   // 进入个人主页
   const ly_openProfile = function () {
-    console.log('[iCity] 打开用户主页：profile.html?id=' + ly_item.ly_id);
-    window.location.href = 'profile.html?id=' + ly_item.ly_id;
+    console.log('[iCity] 打开用户主页：' + ly_item.ly_name);
+    window.location.href = 'profile.html?id=2';
   };
   ly_article.querySelector('.ly_detail_post_head').addEventListener('click', ly_openProfile);
   ly_article.querySelectorAll('.ly_detail_imgs img').forEach(function (ly_img) {
@@ -79,45 +78,29 @@ function ly_renderPost(ly_item, ly_index) {
   const ly_likeBtn = ly_article.querySelector('[data-act="like"]');
   ly_likeBtn.addEventListener('click', function () {
     const ly_on = ly_likeBtn.classList.toggle('ly_detail_act_on');
-    console.log('[iCity] ' + (ly_on ? '点赞' : '取消点赞') + '：' + ly_item.ly_title);
+    console.log('[iCity] ' + (ly_on ? '点赞' : '取消点赞') + '：' + ly_item.ly_name + ' 的动态');
   });
 
   ly_article.querySelector('[data-act="comment"]').addEventListener('click', function () {
-    console.log('[iCity] 点击评论：' + ly_item.ly_title);
+    console.log('[iCity] 点击评论：' + ly_item.ly_name + ' 的动态');
   });
   ly_article.querySelector('[data-act="more"]').addEventListener('click', function () {
-    console.log('[iCity] 点击更多操作：' + ly_item.ly_title);
+    console.log('[iCity] 点击更多操作：' + ly_item.ly_name + ' 的动态');
   });
 
   return ly_article;
 }
 
 /**
- * 加载「世界」动态（接口取最新的 2 条）
+ * 渲染「世界」动态列表
  */
-async function ly_loadWorld() {
+function ly_loadWorld() {
   const ly_feed = document.getElementById('lyDetailFeed');
-  ly_feed.innerHTML = '<p class="ly_detail_empty">正在加载动态…</p>';
-  try {
-    const ly_data = await lyApiGet('/diaries?page=1&pageSize=2');
-    // 列表接口不含正文，首条动态额外取详情以展示完整长文
-    if (ly_data.list[0]) {
-      try {
-        const ly_detail = await lyApiGet('/diaries/' + ly_data.list[0].ly_id);
-        ly_data.list[0].ly_content = ly_detail.detail.ly_content;
-      } catch (lyErr) {
-        console.error('[iCity] 首条正文加载失败：' + lyErr.message);
-      }
-    }
-    ly_feed.innerHTML = '';
-    ly_data.list.forEach(function (ly_item, ly_index) {
-      ly_feed.appendChild(ly_renderPost(ly_item, ly_index));
-    });
-    console.log('[iCity] 世界动态加载完成，共 ' + ly_data.list.length + ' 条');
-  } catch (lyErr) {
-    ly_feed.innerHTML = '<p class="ly_detail_empty">动态加载失败，请确认后端服务已启动</p>';
-    console.error('[iCity] 世界动态加载失败：' + lyErr.message);
-  }
+  ly_feed.innerHTML = '';
+  LY_WORLD_POSTS.forEach(function (ly_item) {
+    ly_feed.appendChild(ly_renderPost(ly_item));
+  });
+  console.log('[iCity] 世界动态渲染完成，共 ' + LY_WORLD_POSTS.length + ' 条');
 }
 
 /**

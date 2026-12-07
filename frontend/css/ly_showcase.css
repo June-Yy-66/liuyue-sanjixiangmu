@@ -1,307 +1,238 @@
 @charset "UTF-8";
 /*
   姓名：刘悦 | 学号：24002120220
-  时间：2026-12-04 | 大模型：DeepSeek-V4.1-Flash
-  功能：三级项目作品展示页样式（模块导航、手机预览框、说明与页脚）
+  时间：2026-12-07 | 大模型：DeepSeek-V4.1-Flash
+  功能：三级项目作品展示页样式（大标题、版块导航、宽屏页面展示区、页脚）
 */
 
-* {
-  box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
 body {
   margin: 0;
-  background: linear-gradient(180deg, #f2f4f8 0%, #e9ecf2 100%);
-  color: #23262b;
+  background: #f4f6f9;
+  color: #1f2329;
   font-family: "PingFang SC", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
   -webkit-font-smoothing: antialiased;
 }
 
-/* 顶部信息栏 */
+.ly_show_page {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 32px;
+}
+
+/* 顶部标题 */
 .ly_show_header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  padding: 18px 28px;
-  background: #23262d;
+  padding: 52px 4px 30px;
+  border-bottom: 1px solid #e3e7ed;
 }
 
-.ly_show_brand {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-}
-
-.ly_show_logo {
-  padding: 6px 12px;
-  border-radius: 8px;
-  background: rgba(255, 255, 255, 0.1);
-  color: #ffffff;
-  font-size: 18px;
-  font-weight: 700;
-  letter-spacing: 0.02em;
+.ly_show_kicker {
+  margin: 0 0 10px;
+  font-size: 13px;
+  letter-spacing: 0.14em;
+  color: #2f6bff;
+  font-weight: 600;
 }
 
 .ly_show_title {
   margin: 0;
-  font-size: 18px;
-  font-weight: 600;
-  color: #ffffff;
+  font-size: clamp(30px, 3.4vw, 46px);
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  line-height: 1.2;
 }
 
 .ly_show_sub {
-  margin: 4px 0 0;
-  font-size: 12px;
-  color: #9aa0aa;
+  margin: 12px 0 0;
+  font-size: 14px;
+  color: #7a828e;
 }
 
-.ly_show_author {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 13px;
-  color: #cfd4dc;
-}
-
-.ly_show_stu {
-  padding: 3px 8px;
-  border-radius: 6px;
-  background: rgba(255, 255, 255, 0.09);
-  font-size: 12px;
-  color: #e8ebf0;
-}
-
-/* 主体布局 */
+/* 主体两栏 */
 .ly_show_main {
   display: grid;
-  grid-template-columns: 300px 1fr;
-  gap: 24px;
-  width: 100%;
-  max-width: 1240px;
-  margin: 0 auto;
-  padding: 26px 24px 8px;
+  grid-template-columns: 320px minmax(0, 1fr);
+  gap: 28px;
+  padding: 28px 0 40px;
+  align-items: start;
 }
 
-/* 模块导航 */
+/* 版块导航 */
 .ly_show_nav {
-  align-self: start;
-  padding: 12px;
-  border-radius: 16px;
-  background: #ffffff;
-  box-shadow: 0 2px 14px rgba(26, 32, 45, 0.06);
+  position: sticky;
+  top: 24px;
 }
 
-.ly_show_group + .ly_show_group {
-  margin-top: 14px;
-}
+.ly_show_group { margin-bottom: 22px; }
 
 .ly_show_group_title {
-  margin: 0 0 6px;
-  padding-left: 8px;
+  margin: 0 0 10px;
+  padding-left: 2px;
   font-size: 12px;
-  font-weight: 500;
-  color: #9aa0aa;
-  letter-spacing: 0.04em;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  color: #98a1ad;
 }
 
 .ly_show_item {
-  display: flex;
-  align-items: center;
-  gap: 12px;
   width: 100%;
-  padding: 11px 10px;
-  border: none;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 8px;
+  padding: 12px 14px;
+  border: 1px solid #e3e7ed;
   border-radius: 12px;
-  background: none;
+  background: #fff;
+  font-family: inherit;
   text-align: left;
   cursor: pointer;
-  transition: background 0.18s ease;
+  transition: border-color .18s ease, box-shadow .18s ease, transform .18s ease, background .18s ease;
 }
 
 .ly_show_item:hover {
-  background: #f4f6fa;
+  border-color: #c9d4e6;
+  box-shadow: 0 4px 14px rgba(24, 39, 75, .07);
+  transform: translateY(-1px);
 }
 
-.ly_show_item_on,
-.ly_show_item_on:hover {
-  background: #eaf1fd;
+.ly_show_item_on {
+  border-color: #2f6bff;
+  background: #eef4ff;
+  box-shadow: 0 4px 16px rgba(47, 107, 255, .12);
 }
 
 .ly_show_no {
-  flex: 0 0 auto;
+  flex: none;
   width: 26px;
   height: 26px;
+  border-radius: 8px;
+  background: #f1f3f7;
+  color: #98a1ad;
+  font-size: 12px;
+  font-weight: 600;
   display: flex;
   align-items: center;
   justify-content: center;
-  border-radius: 8px;
-  background: #f2f4f8;
-  color: #9aa0aa;
-  font-size: 11px;
+  transition: background .18s ease, color .18s ease;
 }
 
 .ly_show_item_on .ly_show_no {
-  background: #4a7fd4;
-  color: #ffffff;
+  background: #2f6bff;
+  color: #fff;
 }
 
 .ly_show_info {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
   min-width: 0;
 }
 
 .ly_show_info strong {
-  display: block;
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 600;
-  color: #23262b;
-}
-
-.ly_show_item_on .ly_show_info strong {
-  color: #2f5aa8;
+  line-height: 1.3;
 }
 
 .ly_show_info em {
-  display: block;
-  margin-top: 3px;
-  font-size: 11px;
   font-style: normal;
-  color: #9aa0aa;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  font-size: 12px;
+  color: #8b939f;
+  line-height: 1.4;
 }
 
-/* 预览区 */
-.ly_show_stage {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  padding: 16px 18px 18px;
-  border-radius: 18px;
-  background: #ffffff;
-  box-shadow: 0 2px 14px rgba(26, 32, 45, 0.06);
-}
+/* 展示区 */
+.ly_show_stage { min-width: 0; }
 
 .ly_show_bar {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  width: 100%;
-  margin-bottom: 14px;
+  gap: 12px;
+  padding: 12px 16px;
+  border: 1px solid #e3e7ed;
+  border-bottom: 0;
+  border-radius: 14px 14px 0 0;
+  background: #fff;
 }
 
 .ly_show_current {
   display: flex;
   align-items: center;
-  gap: 7px;
-  font-size: 13px;
+  gap: 8px;
+  font-size: 14px;
   font-weight: 600;
-  color: #3a3f47;
 }
 
 .ly_show_dot {
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: #4ad48b;
+  background: #2f6bff;
 }
 
 .ly_show_open {
-  padding: 6px 12px;
-  border: 1px solid #dbe5f8;
-  border-radius: 8px;
-  background: #f7faff;
-  color: #4a7fd4;
-  font-size: 12px;
+  font-size: 13px;
+  color: #2f6bff;
   text-decoration: none;
-  transition: background 0.18s ease;
+  white-space: nowrap;
+}
+.ly_show_open:hover { text-decoration: underline; }
+
+.ly_show_view {
+  display: flex;
+  justify-content: center;
+  padding: 24px 16px;
+  border: 1px solid #e3e7ed;
+  background: #eef1f6;
 }
 
-.ly_show_open:hover {
-  background: #eaf1fd;
-}
-
-/* 手机预览框 */
-.ly_show_phone {
-  width: 340px;
-  height: 720px;
-  padding: 8px;
-  border-radius: 34px;
-  background: #1c1e22;
-  box-shadow: 0 18px 40px rgba(20, 26, 38, 0.2);
+/* 移动端比例展示区（无手机外框） */
+.ly_show_device {
+  width: min(390px, 100%);
+  aspect-ratio: 390 / 844;
+  background: #fff;
+  border: 1px solid #dfe3ea;
+  overflow: hidden;
 }
 
 .ly_show_frame {
-  display: block;
   width: 100%;
   height: 100%;
-  border: none;
-  border-radius: 26px;
-  background: #ffffff;
+  border: 0;
+  display: block;
+  background: #fff;
 }
 
 .ly_show_desc {
-  width: 340px;
-  margin: 14px 0 2px;
-  font-size: 12px;
+  margin: 0;
+  padding: 14px 16px;
+  border: 1px solid #e3e7ed;
+  border-top: 0;
+  border-radius: 0 0 14px 14px;
+  background: #fff;
+  font-size: 13px;
   line-height: 1.7;
-  color: #8a8f99;
+  color: #707885;
 }
 
 /* 页脚 */
 .ly_show_footer {
-  padding: 18px 24px 28px;
+  padding: 22px 4px 34px;
+  border-top: 1px solid #e3e7ed;
   text-align: center;
   font-size: 12px;
-  color: #9aa0aa;
+  color: #98a1ad;
 }
 
-/* 窄屏适配 */
+/* 窄屏 */
 @media (max-width: 960px) {
-  .ly_show_header {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 10px;
-    padding: 16px 18px;
-  }
-
-  .ly_show_main {
-    grid-template-columns: 1fr;
-    padding: 18px 14px 6px;
-  }
-
-  .ly_show_nav {
-    display: flex;
-    gap: 10px;
-    overflow-x: auto;
-    padding: 10px;
-  }
-
-  .ly_show_group {
-    flex: 0 0 auto;
-  }
-
-  .ly_show_group + .ly_show_group {
-    margin-top: 0;
-    padding-left: 10px;
-    border-left: 1px solid #eef0f4;
-  }
-
-  .ly_show_item {
-    flex: 0 0 auto;
-    width: auto;
-    background: #f7f8fb;
-  }
-
-  .ly_show_phone {
-    width: 100%;
-    max-width: 340px;
-    height: 660px;
-  }
-
-  .ly_show_desc {
-    width: 100%;
-    max-width: 340px;
-  }
+  .ly_show_page { padding: 0 16px; }
+  .ly_show_header { padding: 32px 2px 22px; }
+  .ly_show_main { grid-template-columns: 1fr; gap: 18px; padding: 20px 0 28px; }
+  .ly_show_nav { position: static; }
+  .ly_show_item { padding: 10px 12px; }
+  .ly_show_view { padding: 16px 12px; }
 }

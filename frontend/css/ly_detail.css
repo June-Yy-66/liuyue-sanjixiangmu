@@ -33,8 +33,8 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 1.55rem;
-  height: 3.3rem;
+  gap: 1.5rem;
+  height: 3rem;
   padding: 0 0.9rem;
   background: #fff;
 }
@@ -47,7 +47,7 @@ body {
   background: none;
   padding: 0.45rem 0.35rem;
   font-family: inherit;
-  font-size: 1rem;
+  font-size: 1.04rem;
   font-weight: 600;
   color: #1d1d1d;
   cursor: pointer;
@@ -56,7 +56,7 @@ body {
 }
 
 .ly_detail_tab_on {
-  padding: 0.45rem 1.15rem;
+  padding: 0.5rem 1.15rem;
   border-radius: 0.5rem;
   background: #3c3c3c;
   color: #fff;
@@ -71,7 +71,7 @@ body {
   display: flex;
   align-items: center;
   gap: 0.4rem;
-  height: 2.15rem;
+  height: 2rem;
   padding: 0 1rem;
   background: #f4f4f4;
   border-top: 0.5px solid #ededed;
@@ -83,7 +83,7 @@ body {
 
 .ly_detail_bar_text {
   flex: 1;
-  font-size: 0.8rem;
+  font-size: 0.85rem;
   color: #8d8d8d;
 }
 
@@ -99,7 +99,7 @@ body {
 .ly_detail_feed { padding-bottom: 0.5rem; }
 
 .ly_detail_post {
-  padding: 0.95rem 1rem 0.6rem;
+  padding: 1rem 1.15rem 0.65rem;
   border-bottom: 0.5px solid #f0f0f0;
   animation: lyPostIn .28s ease;
 }
@@ -116,8 +116,8 @@ body {
 }
 
 .ly_detail_avatar {
-  width: 2.5rem;
-  height: 2.5rem;
+  width: 2.2rem;
+  height: 2.2rem;
   border-radius: 50%;
   object-fit: cover;
   flex: none;
@@ -127,22 +127,22 @@ body {
 .ly_detail_user { display: flex; flex-direction: column; gap: 0.1rem; min-width: 0; }
 
 .ly_detail_name {
-  font-size: 0.94rem;
+  font-size: 0.98rem;
   font-weight: 600;
   line-height: 1.2;
 }
 
 .ly_detail_handle {
   font-style: normal;
-  font-size: 0.76rem;
+  font-size: 0.8rem;
   color: #9b9b9b;
   line-height: 1.2;
 }
 
 .ly_detail_text {
-  margin: 0.65rem 0 0;
-  font-size: 0.94rem;
-  line-height: 1.62;
+  margin: 0.7rem 0 0;
+  font-size: 1.03rem;
+  line-height: 1.5;
   color: #202020;
   word-break: break-word;
   white-space: pre-wrap;
@@ -157,7 +157,7 @@ body {
 
 .ly_detail_imgs img {
   width: 50%;
-  height: 7.6rem;
+  height: 7.25rem;
   object-fit: cover;
   display: block;
   background: #f2f2f2;
@@ -169,8 +169,8 @@ body {
   display: flex;
   align-items: center;
   justify-content: flex-end;
-  gap: 1.25rem;
-  margin-top: 0.75rem;
+  gap: 1.45rem;
+  margin-top: 0.8rem;
   color: #b5b5b5;
 }
 
@@ -183,11 +183,11 @@ body {
   padding: 0.15rem;
   color: inherit;
   font-family: inherit;
-  font-size: 0.78rem;
+  font-size: 0.8rem;
   cursor: pointer;
 }
 
-.ly_detail_act svg { width: 1.15rem; height: 1.15rem; }
+.ly_detail_act svg { width: 1.05rem; height: 1.05rem; }
 
 .ly_detail_act_on { color: #ff5a6e; }
 .ly_detail_act_on svg { fill: #ff5a6e; stroke: #ff5a6e; }

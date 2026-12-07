@@ -212,6 +212,22 @@ body {
   object-fit: cover;
 }
 
+/* 九宫格配图 */
+.ly_card_grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.08rem;
+  background: #ffffff;
+}
+
+.ly_card_grid img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  background: #f2f2f2;
+}
+
 .ly_card_body {
   padding: 0.7rem 0.8rem 0.78rem;
 }

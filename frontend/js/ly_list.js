@@ -88,12 +88,39 @@ function ly_renderCards(ly_rows) {
     return;
   }
 
-  ly_rows.forEach(function (ly_item) {
+  /* 九宫格配图池（全部为本地图片） */
+  const ly_gridPool = [
+    'images/ly_home_bay.jpg',
+    'images/ly_detail_street.jpg',
+    'images/ly_detail_bay.jpg',
+    'images/ly_feed_beach.jpg',
+    'images/ly_feed_harbour.jpg'
+  ];
+
+  ly_rows.forEach(function (ly_item, ly_idx) {
     const ly_card = document.createElement('article');
     ly_card.className = 'ly_card';
     const ly_avatar = ly_item.ly_avatar
       ? '<img src="' + lyEscapeHtml(ly_item.ly_avatar) + '" alt="头像">'
       : '<svg viewBox="0 0 48 48" fill="none"><circle cx="24" cy="19" r="8" fill="#c4c4c4"/><path d="M8 48c1.6-10 8-15 16-15s14.4 5 16 15Z" fill="#c4c4c4"/></svg>';
+
+    /* 第二条卡片使用九宫格配图 */
+    const ly_isGrid = ly_idx === 1;
+    let ly_media;
+    if (ly_isGrid) {
+      const ly_imgs = [];
+      for (let ly_i = 0; ly_i < 9; ly_i++) {
+        ly_imgs.push(ly_i === 0 ? ly_item.ly_cover : ly_gridPool[(ly_i - 1) % ly_gridPool.length]);
+      }
+      ly_media = '<div class="ly_card_grid">' + ly_imgs.map(function (ly_src, ly_i) {
+        return '<img src="' + lyEscapeHtml(ly_src) + '" alt="' + lyEscapeHtml(ly_item.ly_title) +
+          '配图' + (ly_i + 1) + '" loading="lazy">';
+      }).join('') + '</div>';
+    } else {
+      ly_media = '<div class="ly_card_media"><img src="' + lyEscapeHtml(ly_item.ly_cover) + '" alt="' +
+        lyEscapeHtml(ly_item.ly_title) + '" loading="lazy"></div>';
+    }
+
     ly_card.innerHTML =
       '<div class="ly_card_author">' +
         '<span class="ly_card_avatar" aria-hidden="true">' + ly_avatar + '</span>' +
@@ -103,8 +130,7 @@ function ly_renderCards(ly_rows) {
         '</span>' +
         '<span class="ly_card_date">' + lyFormatDate(ly_item.ly_created_at) + '</span>' +
       '</div>' +
-      '<div class="ly_card_media"><img src="' + lyEscapeHtml(ly_item.ly_cover) + '" alt="' +
-        lyEscapeHtml(ly_item.ly_title) + '" loading="lazy"></div>' +
+      ly_media +
       '<div class="ly_card_body">' +
         '<h2 class="ly_card_title">' + lyEscapeHtml(ly_item.ly_title) + '</h2>' +
         '<p class="ly_card_desc">' + lyEscapeHtml(ly_item.ly_summary) + '</p>' +
@@ -115,9 +141,10 @@ function ly_renderCards(ly_rows) {
         '</div>' +
       '</div>';
 
-    const ly_img = ly_card.querySelector('img');
-    ly_img.addEventListener('error', function () {
-      console.error('[iCity] 图片加载失败：' + ly_item.ly_cover);
+    ly_card.querySelectorAll('img').forEach(function (ly_img) {
+      ly_img.addEventListener('error', function () {
+        console.error('[iCity] 图片加载失败：' + ly_img.getAttribute('src'));
+      });
     });
 
     ly_card.addEventListener('click', function () {
