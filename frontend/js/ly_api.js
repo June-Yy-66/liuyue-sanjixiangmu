@@ -4,8 +4,8 @@
   功能：前端接口请求与登录态工具（fetch 封装、token 存取、登录态判断）
 */
 
-/* 公网后端地址：部署完成后填 https://你的域名/api，GitHub Pages 会优先使用它 */
-const LY_PUBLIC_API = '';
+/* 公网后端地址：cloudflared 临时隧道，重启隧道后需同步更新此处 */
+const LY_PUBLIC_API = 'https://course-crm-picking-bathrooms.trycloudflare.com/api';
 
 /* 接口根地址：后端同源部署时用 /api；静态托管时用公网后端，未配置则回退本机 8220 */
 const LY_IS_STATIC_PAGES = /\.github\.io$/i.test(window.location.hostname);
