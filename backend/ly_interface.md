@@ -242,13 +242,21 @@
     "userTotal": 8,
     "categoryTotal": 8,
     "byCategory": [{ "ly_name": "自然", "lyCount": 3 }],
-    "trend": [{ "lyMonth": "2026-11", "lyCount": 11 }]
+    "trend": [
+      { "lyDay": "12-03", "lyCount": 0 },
+      { "lyDay": "12-04", "lyCount": 1 },
+      { "lyDay": "12-05", "lyCount": 0 },
+      { "lyDay": "12-06", "lyCount": 2 },
+      { "lyDay": "12-07", "lyCount": 1 },
+      { "lyDay": "12-08", "lyCount": 2 },
+      { "lyDay": "12-09", "lyCount": 1 }
+    ]
   }
 }
 ```
 
-- 说明：`byCategory` 供柱状图、`trend` 供折线图使用
-- 修改时间：2026-12-05
+- 说明：`byCategory` 供柱状图、`trend` 供折线图使用；`trend` 固定返回近 7 天（`lyDay` 为 `MM-DD`），无新增日期补 0
+- 修改时间：2026-12-09
 
 ## 鉴权说明
 

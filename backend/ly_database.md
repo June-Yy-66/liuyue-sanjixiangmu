@@ -201,3 +201,20 @@ UNION ALL SELECT 'ly_comment', COUNT(*) FROM ly_comment;
 | 发表 | ly_user | ly_comment | ly_user_id | 1 : N | 一个用户可发表多条评论 |
 | 回复 | ly_comment | ly_comment | ly_parent_id | 1 : N（自关联） | 一条评论可被多条评论回复 |
 
+## 10. 调整测试数据发布时间（2026-12-09）
+
+> 说明：仪表盘趋势图由「近 6 个月」改为「近 7 天每日新增」，为保证测试数据能体现趋势变化，
+> 将 6–12 号日记的创建时间调整到最近 7 天内，1–5 号仍保留在 11 月。
+
+```sql
+UPDATE ly_diary SET ly_created_at = '2026-12-09 10:20:00' WHERE ly_id = 12;
+UPDATE ly_diary SET ly_created_at = '2026-12-08 19:05:00' WHERE ly_id = 11;
+UPDATE ly_diary SET ly_created_at = '2026-12-08 14:30:00' WHERE ly_id = 10;
+UPDATE ly_diary SET ly_created_at = '2026-12-07 09:15:00' WHERE ly_id = 9;
+UPDATE ly_diary SET ly_created_at = '2026-12-06 16:40:00' WHERE ly_id = 8;
+UPDATE ly_diary SET ly_created_at = '2026-12-06 11:25:00' WHERE ly_id = 7;
+UPDATE ly_diary SET ly_created_at = '2026-12-04 08:50:00' WHERE ly_id = 6;
+```
+
+调整后近 7 天分布：12-04 1 篇、12-06 2 篇、12-07 1 篇、12-08 2 篇、12-09 1 篇，其余日期为 0。
+

@@ -138,7 +138,7 @@ function lyDrawBar(lyRows) {
 }
 
 /**
- * 绘制月度趋势折线图
+ * 绘制近 7 天新增折线图
  */
 function lyDrawLine(lyRows) {
   const { lyCtx, lyWidth, lyHeight } = lyInitCanvas(document.getElementById('lyChartLine'));
@@ -148,23 +148,24 @@ function lyDrawLine(lyRows) {
   const lyMax = Math.max.apply(null, lyRows.map(function (lyItem) { return lyItem.lyCount; }).concat([1]));
   const lyStep = lyRows.length > 1 ? lyAreaW / (lyRows.length - 1) : 0;
 
+  const lyTickCount = lyMax <= 4 ? lyMax : 4;
   lyCtx.strokeStyle = '#eef1f7';
   lyCtx.fillStyle = '#98a2b5';
   lyCtx.font = '11px sans-serif';
-  for (let ly_i = 0; ly_i <= 4; ly_i++) {
-    const lyY = lyPad.top + lyAreaH - (lyAreaH * ly_i) / 4;
+  for (let ly_i = 0; ly_i <= lyTickCount; ly_i++) {
+    const lyY = lyPad.top + lyAreaH - (lyAreaH * ly_i) / lyTickCount;
     lyCtx.beginPath();
     lyCtx.moveTo(lyPad.left, lyY);
     lyCtx.lineTo(lyWidth - lyPad.right, lyY);
     lyCtx.stroke();
-    lyCtx.fillText(Math.round((lyMax * ly_i) / 4), 6, lyY + 4);
+    lyCtx.fillText(Math.round((lyMax * ly_i) / lyTickCount), 6, lyY + 4);
   }
 
   const lyPoints = lyRows.map(function (lyItem, lyIndex) {
     return {
       x: lyPad.left + lyStep * lyIndex,
       y: lyPad.top + lyAreaH - lyAreaH * (lyItem.lyCount / lyMax),
-      label: lyItem.lyMonth,
+      label: lyItem.lyDay,
       value: lyItem.lyCount
     };
   });

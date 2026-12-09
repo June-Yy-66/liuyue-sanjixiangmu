@@ -120,7 +120,7 @@ async function lyDeleteDiary(lyId) {
 }
 
 /**
- * 仪表盘统计：总览、分类分布、近 6 个月趋势
+ * 仪表盘统计：总览、分类分布、近 7 天每日新增
  */
 async function lyDiaryStats() {
   const [[lySummary]] = await lyPool.query(
@@ -132,12 +132,23 @@ async function lyDiaryStats() {
        FROM ly_category c LEFT JOIN ly_diary d ON d.ly_category_id = c.ly_id
       GROUP BY c.ly_id ORDER BY lyCount DESC`
   );
-  const [lyTrend] = await lyPool.query(
-    `SELECT DATE_FORMAT(ly_created_at, '%Y-%m') AS lyMonth, COUNT(*) AS lyCount
+  const [lyDaily] = await lyPool.query(
+    `SELECT DATE_FORMAT(ly_created_at, '%Y-%m-%d') AS lyDate, COUNT(*) AS lyCount
        FROM ly_diary
-      WHERE ly_created_at >= DATE_SUB(CURDATE(), INTERVAL 6 MONTH)
-      GROUP BY lyMonth ORDER BY lyMonth`
+      WHERE ly_created_at >= DATE_SUB(CURDATE(), INTERVAL 6 DAY)
+      GROUP BY lyDate ORDER BY lyDate`
   );
+  // 补齐最近 7 天（含今天），没有新增的日期补 0，保证图表横轴固定 7 个点
+  const lyTrend = [];
+  for (let ly_i = 6; ly_i >= 0; ly_i--) {
+    const lyDay = new Date();
+    lyDay.setDate(lyDay.getDate() - ly_i);
+    const lyKey = lyDay.getFullYear() + '-' +
+      String(lyDay.getMonth() + 1).padStart(2, '0') + '-' +
+      String(lyDay.getDate()).padStart(2, '0');
+    const lyHit = lyDaily.find(function (lyItem) { return lyItem.lyDate === lyKey; });
+    lyTrend.push({ lyDay: lyKey.slice(5), lyCount: lyHit ? lyHit.lyCount : 0 });
+  }
   return { lySummary, lyByCategory, lyTrend };
 }
 

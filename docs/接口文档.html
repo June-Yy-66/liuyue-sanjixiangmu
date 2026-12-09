@@ -531,7 +531,7 @@ Authorization: Bearer &lt;token&gt;</pre>
     <h3>10 仪表盘统计</h3>
     <span class="auth admin">需管理员</span>
   </div>
-  <p class="desc">返回日记总量、点赞/浏览总量、用户与分类总量、分类分布（柱状图）与月度趋势（折线图）数据。</p>
+  <p class="desc">返回日记总量、点赞/浏览总量、用户与分类总量、分类分布（柱状图）与近 7 天每日新增（折线图）数据，无新增的日期补 0。</p>
   <div class="sub">请求参数</div>
   <p class="none">无请求参数</p>
   <div class="sub">请求示例</div><pre class="code">无请求参数。</pre>
@@ -584,14 +584,13 @@ Authorization: Bearer &lt;token&gt;</pre>
       }
     ],
     <span class="key">"trend":</span> [
-      {
-        <span class="key">"lyMonth":</span> <span class="str">"2026-11"</span>,
-        <span class="key">"lyCount":</span> <span class="num">11</span>
-      },
-      {
-        <span class="key">"lyMonth":</span> <span class="str">"2026-12"</span>,
-        <span class="key">"lyCount":</span> <span class="num">1</span>
-      }
+      { <span class="key">"lyDay":</span> <span class="str">"12-03"</span>, <span class="key">"lyCount":</span> <span class="num">0</span> },
+      { <span class="key">"lyDay":</span> <span class="str">"12-04"</span>, <span class="key">"lyCount":</span> <span class="num">1</span> },
+      { <span class="key">"lyDay":</span> <span class="str">"12-05"</span>, <span class="key">"lyCount":</span> <span class="num">0</span> },
+      { <span class="key">"lyDay":</span> <span class="str">"12-06"</span>, <span class="key">"lyCount":</span> <span class="num">2</span> },
+      { <span class="key">"lyDay":</span> <span class="str">"12-07"</span>, <span class="key">"lyCount":</span> <span class="num">1</span> },
+      { <span class="key">"lyDay":</span> <span class="str">"12-08"</span>, <span class="key">"lyCount":</span> <span class="num">2</span> },
+      { <span class="key">"lyDay":</span> <span class="str">"12-09"</span>, <span class="key">"lyCount":</span> <span class="num">1</span> }
     ]
   }
 }</pre>

@@ -160,7 +160,7 @@
         </tr>
         <tr>
           <td>不少于 1 个图表</td>
-          <td><span class="ly_ok">已实现</span>：分类分布柱状图、近 6 个月发布趋势折线图（共 2 个）</td>
+          <td><span class="ly_ok">已实现</span>：分类分布柱状图、近 7 天每日新增折线图（共 2 个）</td>
           <td>截图 04</td>
         </tr>
       </tbody>
@@ -206,13 +206,14 @@
     <h2>四、仪表盘（数据来自统计接口）</h2>
     <figure class="ly_shot">
       <img src="后台管理截图/04_仪表盘.png" alt="后台仪表盘">
-      <figcaption>04 仪表盘：4 个 KPI + 分类分布柱状图 + 近 6 个月发布趋势折线图</figcaption>
+      <figcaption>04 仪表盘：4 个 KPI + 分类分布柱状图 + 近 7 天新增日记折线图（12-03 至 12-09）</figcaption>
     </figure>
     <div class="ly_note">
       数据来源：页面加载时请求 <code>GET /api/admin/dashboard</code>，接口返回
       <code>diary.lyTotal、lyViewTotal、lyLikeTotal、userTotal、byCategory[]、trend[]</code>；
       当前截图对应数据为日记 12 篇、总浏览量 14440、总点赞 1193、注册用户 8 个，与数据库一致。
-      趋势图当前只有 2026-11 与 2026-12 两个月份点，是测试数据的实际分布，未做任何补点。
+      趋势图固定展示最近 7 天（含今天），接口按天分组统计并补齐缺失日期为 0；当前截图为 12-03 至 12-09，
+      对应新增数量 0、1、0、2、1、2、1，随每天新增日记实时变化。
     </div>
   </section>
 
