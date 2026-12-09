@@ -1,0 +1,62 @@
+﻿{
+    "code":  0,
+    "msg":  "操作成功",
+    "data":  [
+                 {
+                     "ly_id":  1,
+                     "ly_name":  "城市",
+                     "ly_slug":  "city",
+                     "ly_sort":  1,
+                     "ly_count":  2
+                 },
+                 {
+                     "ly_id":  2,
+                     "ly_name":  "海岛",
+                     "ly_slug":  "island",
+                     "ly_sort":  2,
+                     "ly_count":  3
+                 },
+                 {
+                     "ly_id":  3,
+                     "ly_name":  "自然",
+                     "ly_slug":  "nature",
+                     "ly_sort":  3,
+                     "ly_count":  3
+                 },
+                 {
+                     "ly_id":  4,
+                     "ly_name":  "生活",
+                     "ly_slug":  "life",
+                     "ly_sort":  4,
+                     "ly_count":  1
+                 },
+                 {
+                     "ly_id":  5,
+                     "ly_name":  "美食",
+                     "ly_slug":  "food",
+                     "ly_sort":  5,
+                     "ly_count":  1
+                 },
+                 {
+                     "ly_id":  6,
+                     "ly_name":  "建筑",
+                     "ly_slug":  "arch",
+                     "ly_sort":  6,
+                     "ly_count":  0
+                 },
+                 {
+                     "ly_id":  7,
+                     "ly_name":  "夜景",
+                     "ly_slug":  "night",
+                     "ly_sort":  7,
+                     "ly_count":  1
+                 },
+                 {
+                     "ly_id":  8,
+                     "ly_name":  "人文",
+                     "ly_slug":  "culture",
+                     "ly_sort":  8,
+                     "ly_count":  1
+                 }
+             ]
+}

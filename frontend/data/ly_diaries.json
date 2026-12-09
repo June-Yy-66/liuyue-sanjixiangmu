@@ -1,0 +1,60 @@
+﻿{
+    "code":  0,
+    "msg":  "操作成功",
+    "data":  {
+                 "list":  [
+                              {
+                                  "ly_id":  12,
+                                  "ly_title":  "麦理浩径徒步",
+                                  "ly_summary":  "走了十公里，只遇到三个人和一群牛。",
+                                  "ly_cover":  "images/ly_feed_harbour.jpg",
+                                  "ly_likes":  143,
+                                  "ly_views":  1898,
+                                  "ly_created_at":  "2026-12-09T02:20:00.000Z",
+                                  "ly_author_id":  4,
+                                  "ly_category_id":  3,
+                                  "ly_nickname":  "林间",
+                                  "ly_username":  "linjian",
+                                  "ly_avatar":  "images/ly_feed_harbour.jpg",
+                                  "ly_category_name":  "自然",
+                                  "ly_slug":  "nature"
+                              },
+                              {
+                                  "ly_id":  11,
+                                  "ly_title":  "清晨的茶餐厅",
+                                  "ly_summary":  "一盅两件，是这座城的起床方式。",
+                                  "ly_cover":  "images/ly_detail_street.jpg",
+                                  "ly_likes":  102,
+                                  "ly_views":  1250,
+                                  "ly_created_at":  "2026-12-08T11:05:00.000Z",
+                                  "ly_author_id":  7,
+                                  "ly_category_id":  5,
+                                  "ly_nickname":  "苏晚",
+                                  "ly_username":  "suwan",
+                                  "ly_avatar":  "images/ly_feed_beach.jpg",
+                                  "ly_category_name":  "美食",
+                                  "ly_slug":  "food"
+                              },
+                              {
+                                  "ly_id":  10,
+                                  "ly_title":  "深水埗的旧时光",
+                                  "ly_summary":  "旧楼、铁闸、街边修表摊，像走进老电影。",
+                                  "ly_cover":  "images/ly_detail_street.jpg",
+                                  "ly_likes":  84,
+                                  "ly_views":  970,
+                                  "ly_created_at":  "2026-12-08T06:30:00.000Z",
+                                  "ly_author_id":  5,
+                                  "ly_category_id":  8,
+                                  "ly_nickname":  "小满",
+                                  "ly_username":  "xiaoman",
+                                  "ly_avatar":  "images/ly_detail_street.jpg",
+                                  "ly_category_name":  "人文",
+                                  "ly_slug":  "culture"
+                              }
+                          ],
+                 "total":  12,
+                 "page":  1,
+                 "pageSize":  3,
+                 "totalPages":  4
+             }
+}
