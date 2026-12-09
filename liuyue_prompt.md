@@ -142,3 +142,7 @@
 时间：2026-12-09 16:25:00 | 大模型：DeepSeek-V4.1-Flash
 提示词：还是登陆不了。已确认本地 localhost:8220 登录正常，GitHub Pages 为静态托管无法连接本地接口，登录/注册失败时增加明确提示。
 
+
+时间：2026-12-09 16:55:00 | 大模型：DeepSeek-V4.1-Flash
+提示词：现在不要 LiuYue-三级项目展示-iCity.html 这个了，点开 GitHub 给的网址直接进入 frontend/welcome.html 这个页面。
+
