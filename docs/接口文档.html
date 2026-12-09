@@ -114,10 +114,23 @@ footer{padding:24px 0 40px;color:#94a3b8;font-size:12px;text-align:center}
       </table>
     </section>
 
+    <section class="card" id="stage2">
+      <h2>阶段 2 交付对照（数据与接口设计）</h2>
+      <table class="info">
+        <tr><td>实体设计</td><td>4 个实体：用户、分类、日记、评论；字段、主键、外键与 1:N 关系见 <a href="数据库设计文档.html">数据库设计文档</a></td></tr>
+        <tr><td>路径 A 建库建表</td><td>MySQL 8.0 库 <code>ly_icity</code>，建表 SQL 与测试数据见 <a href="数据库设计文档.html">数据库设计文档</a> 与 <code>backend/ly_icity.sql</code></td></tr>
+        <tr><td>数据规模</td><td>8 个用户 / 8 个分类 / 12 篇日记 / 16 条评论，每张表不少于 8 条真实业务数据</td></tr>
+        <tr><td>接口设计</td><td>共 23 个接口，含列表、详情（URL 传参）、搜索、注册登录、后台 CRUD 与统计，均以 <code>/api</code> 为前缀</td></tr>
+        <tr><td>后台鉴权</td><td><code>/api/admin/*</code> 未带 token 返回 HTTP 401，非管理员返回 403，见本页「四、鉴权失败场景」</td></tr>
+        <tr><td>统一响应</td><td><code>{ code, msg, message, data }</code>，分页统一返回 <code>list/total/page/pageSize/totalPages</code></td></tr>
+        <tr><td>接口测试</td><td>23 张真实请求截图见 <a href="接口测试截图/">接口测试截图</a>，可直接导入 Postman / Apifox 的集合见 <a href="liuyue_iCity.postman_collection.json">liuyue_iCity.postman_collection.json</a></td></tr>
+      </table>
+    </section>
+
     <section class="card" id="format">
       <h2>统一响应格式</h2>
-      <p>所有接口返回 JSON，结构固定为 <code>{ "code": 0, "msg": "提示信息", "data": {...} }</code>。其中 <code>code=0</code> 表示成功，非 0 表示失败；失败时 <code>data</code> 通常为 <code>null</code>，<code>msg</code> 为可直接展示的中文提示。</p>
-      <pre class="code">{ <span class="key">"code":</span> <span class="num">0</span>, <span class="key">"msg":</span> <span class="str">"操作成功"</span>, <span class="key">"data":</span> { } }</pre>
+      <p>所有接口返回 JSON，结构固定为 <code>{ "code": 0, "msg": "提示信息", "message": "提示信息", "data": {...} }</code>。其中 <code>code=0</code> 表示成功，非 0 表示失败；失败时 <code>data</code> 通常为 <code>null</code>，<code>msg</code> 为可直接展示的中文提示。<code>message</code> 与 <code>msg</code> 内容一致，用于兼容课程模板中的字段名。</p>
+      <pre class="code">{ <span class="key">"code":</span> <span class="num">0</span>, <span class="key">"msg":</span> <span class="str">"操作成功"</span>, <span class="key">"message":</span> <span class="str">"操作成功"</span>, <span class="key">"data":</span> { } }</pre>
       <p>分页类接口的 <code>data</code> 统一包含 <code>list</code>、<code>total</code>、<code>page</code>、<code>pageSize</code>、<code>totalPages</code> 五个字段。</p>
     </section>
 
@@ -380,7 +393,7 @@ footer{padding:24px 0 40px;color:#94a3b8;font-size:12px;text-align:center}
     <h3>05 日记搜索</h3>
     <span class="auth free">公开</span>
   </div>
-  <p class="desc">关键字必填的搜索接口，响应在列表结构上额外返回 keyword 字段。</p>
+  <p class="desc">关键字必填的搜索接口，响应在列表结构上额外返回 keyword 字段；同时兼容课程示例中的 <code>kw</code> 参数（与 keyword 等价）。</p>
   <div class="sub">请求参数</div>
   <table class="params"><thead><tr><th>参数</th><th>位置</th><th>必填</th><th>类型</th><th>说明</th><th>示例</th></tr></thead><tbody><tr><td><code>keyword</code></td><td>query</td><td>是</td><td>string</td><td>搜索关键字，为空返回 1102</td><td><code>雨</code></td></tr><tr><td><code>page</code></td><td>query</td><td>否</td><td>int</td><td>页码，默认 1</td><td><code>1</code></td></tr><tr><td><code>pageSize</code></td><td>query</td><td>否</td><td>int</td><td>每页条数，默认 6，最大 20</td><td><code>3</code></td></tr></tbody></table>
   <div class="sub">请求示例</div><pre class="code">GET /api/diaries/search?keyword=雨&amp;page=<span class="num">1</span>&amp;pageSize=<span class="num">3</span></pre>

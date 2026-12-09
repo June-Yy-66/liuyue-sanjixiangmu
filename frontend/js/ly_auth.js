@@ -138,6 +138,10 @@ function ly_initRegisterForm() {
       setTimeout(function () { window.location.href = 'login.html'; }, 1200);
     } catch (lyErr) {
       console.error('[iCity] 注册接口调用失败：' + lyErr.message);
+      if (lyErr instanceof TypeError || /Failed to fetch|fetch/i.test(lyErr.message)) {
+        ly_showToast('无法连接后端：静态网页不支持注册，请改用 http://localhost:8220/register.html');
+        return;
+      }
       ly_showToast(lyErr.message);
     }
   });
@@ -180,6 +184,11 @@ function ly_initLoginForm() {
       setTimeout(function () { window.location.href = lyTarget; }, 1000);
     } catch (lyErr) {
       console.error('[iCity] 登录接口调用失败：' + lyErr.message);
+      // GitHub Pages 等静态托管无法访问本机后端，给出明确提示
+      if (lyErr instanceof TypeError || /Failed to fetch|fetch/i.test(lyErr.message)) {
+        ly_showToast('无法连接后端：静态网页不支持登录，请改用 http://localhost:8220/login.html');
+        return;
+      }
       ly_showToast(lyErr.message);
     }
   });

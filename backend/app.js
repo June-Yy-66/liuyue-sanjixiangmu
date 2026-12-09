@@ -16,8 +16,14 @@ const lyUserRoutes = require('./routes/ly_user_routes');
 const lyAdminRoutes = require('./routes/ly_admin_routes');
 
 const lyApp = express();
-const LY_PORT = 8220;
+// 本地默认 8220，云服务器可通过环境变量 PORT 指定端口
+const LY_PORT = Number(process.env.PORT) || 8220;
 
+// 允许公网 HTTPS 页面（如 GitHub Pages）访问本机 loopback 后端（Chrome 私有网络访问策略）
+lyApp.use((req, res, next) => {
+  res.setHeader('Access-Control-Allow-Private-Network', 'true');
+  next();
+});
 lyApp.use(cors());
 lyApp.use(express.json());
 lyApp.use(express.urlencoded({ extended: true }));

@@ -4,10 +4,14 @@
   功能：前端接口请求与登录态工具（fetch 封装、token 存取、登录态判断）
 */
 
-/* 接口根地址：经 8220 端口访问时用同源，直接打开文件时回退到本地后端 */
-const LY_API_BASE = (window.location.port === '8220')
-  ? '/api'
-  : 'http://localhost:8220/api';
+/* 公网后端地址：部署完成后填 https://你的域名/api，GitHub Pages 会优先使用它 */
+const LY_PUBLIC_API = '';
+
+/* 接口根地址：后端同源部署时用 /api；静态托管时用公网后端，未配置则回退本机 8220 */
+const LY_IS_STATIC_PAGES = /\.github\.io$/i.test(window.location.hostname);
+const LY_API_BASE = (window.location.protocol === 'file:' || LY_IS_STATIC_PAGES)
+  ? (LY_PUBLIC_API || 'http://localhost:8220/api')
+  : '/api';
 
 /**
  * 统一处理 401：清除登录态并跳转登录页（登录页自身除外）

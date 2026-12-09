@@ -59,7 +59,8 @@ async function lyDiaryDetail(req, res, next) {
  */
 async function lyDiarySearch(req, res, next) {
   try {
-    const lyKeyword = String(req.query.keyword || '').trim();
+    // 兼容课程示例的 kw 参数，推荐使用 keyword
+    const lyKeyword = String(req.query.keyword || req.query.kw || '').trim();
     const lyPage = Math.max(1, Number(req.query.page) || 1);
     const lyPageSize = Math.min(20, Math.max(1, Number(req.query.pageSize) || 6));
     if (!lyKeyword) {

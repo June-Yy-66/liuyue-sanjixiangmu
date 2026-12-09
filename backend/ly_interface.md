@@ -1,7 +1,7 @@
 # iCity 接口文档（ly_interface.md）
 
 > 姓名：刘悦 | 学号：24002120220 | 大模型：DeepSeek-V4.1-Flash
-> 统一响应格式：`{ "code": 0, "msg": "提示信息", "data": {...} }`，`code=0` 成功，非 0 失败。
+> 统一响应格式：`{ "code": 0, "msg": "提示信息", "message": "提示信息", "data": {...} }`，`code=0` 成功，非 0 失败。`message` 与 `msg` 内容一致，用于兼容课程模板字段名。
 
 ---
 
@@ -84,11 +84,12 @@
 
 - 接口路径：`/api/diaries/search`
 - HTTP 方法：`GET`
-- 请求参数：`keyword`（必填）、`page`、`pageSize`
+- 请求参数：`keyword`（必填，兼容 `kw`）、`page`、`pageSize`
 
 | 参数 | 必填 | 示例 |
 |---|---|---|
 | keyword | 是 | `雨` |
+| kw | 否 | 与 keyword 等价，兼容课程示例参数名 |
 | page | 否 | `1` |
 | pageSize | 否 | `6` |
 
