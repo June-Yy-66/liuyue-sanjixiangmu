@@ -1,0 +1,473 @@
+{
+  "info": {
+    "_postman_id": "7c1d2f9a-5b64-4c2e-9a71-2026icity001",
+    "name": "liuyue_iCity",
+    "description": "iCity 日记社区接口集合（刘悦 / 24002120220）。\n\n使用前先导入 liuyue_iCity.postman_environment.json 并选择该环境；baseUrl 默认 http://localhost:8220。\n先执行「用户 → 用户登录（管理员）」，其测试脚本会自动把 token 写入集合变量与环境变量，后续受保护接口通过 {{token}} 引用。\n后台写操作会真实修改数据库，测试结束后请删除新建的临时数据。",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8220", "type": "string" },
+    { "key": "token", "value": "", "type": "string" }
+  ],
+  "item": [
+    {
+      "name": "公共接口",
+      "item": [
+        {
+          "name": "健康检查",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Accept", "value": "application/json", "type": "text" }],
+            "url": { "raw": "{{baseUrl}}/api/health", "host": ["{{baseUrl}}"], "path": ["api", "health"] },
+            "description": "检查服务与数据库连接是否正常。"
+          },
+          "response": []
+        },
+        {
+          "name": "分类列表",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Accept", "value": "application/json", "type": "text" }],
+            "url": { "raw": "{{baseUrl}}/api/categories", "host": ["{{baseUrl}}"], "path": ["api", "categories"] },
+            "description": "返回全部分类及每个分类下已发布日记数量。"
+          },
+          "response": []
+        },
+        {
+          "name": "日记列表",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Accept", "value": "application/json", "type": "text" }],
+            "url": {
+              "raw": "{{baseUrl}}/api/diaries?page=1&pageSize=6",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "diaries"],
+              "query": [
+                { "key": "page", "value": "1", "description": "页码，默认 1" },
+                { "key": "pageSize", "value": "6", "description": "每页条数，默认 6，最大 20" },
+                { "key": "categoryId", "value": "2", "description": "分类 ID，可选", "disabled": true },
+                { "key": "keyword", "value": "雨", "description": "关键字，可选", "disabled": true }
+              ]
+            },
+            "description": "按创建时间倒序返回已发布日记，支持分页、分类与关键字。"
+          },
+          "response": []
+        },
+        {
+          "name": "日记详情",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Accept", "value": "application/json", "type": "text" }],
+            "url": {
+              "raw": "{{baseUrl}}/api/diaries/:id",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "diaries", ":id"],
+              "variable": [{ "key": "id", "value": "1", "description": "日记 ID" }]
+            },
+            "description": "查询日记详情，浏览量 +1，并返回同分类的 3 条相关推荐。"
+          },
+          "response": []
+        },
+        {
+          "name": "日记搜索",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Accept", "value": "application/json", "type": "text" }],
+            "url": {
+              "raw": "{{baseUrl}}/api/diaries/search?keyword=%E9%9B%A8&page=1&pageSize=6",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "diaries", "search"],
+              "query": [
+                { "key": "keyword", "value": "雨", "description": "必填，关键词为空返回 1102" },
+                { "key": "page", "value": "1" },
+                { "key": "pageSize", "value": "6" }
+              ]
+            },
+            "description": "关键字必填的搜索接口。"
+          },
+          "response": []
+        },
+        {
+          "name": "AI 客服对话",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json", "type": "text" },
+              { "key": "Accept", "value": "application/json", "type": "text" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"messages\": [\n    { \"role\": \"user\", \"content\": \"你好，怎么发布日记？\" }\n  ]\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": { "raw": "{{baseUrl}}/api/chat", "host": ["{{baseUrl}}"], "path": ["api", "chat"] },
+            "description": "后台代理调用大模型，API Key 只存放在 backend/.env，请求中不包含密钥。"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "用户",
+      "item": [
+        {
+          "name": "用户注册",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json", "type": "text" },
+              { "key": "Accept", "value": "application/json", "type": "text" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"ly_api_test01\",\n  \"email\": \"ly_api_test01@icity.com\",\n  \"nickname\": \"接口测试用户\",\n  \"password\": \"abc123\",\n  \"phone\": \"\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": { "raw": "{{baseUrl}}/api/users/register", "host": ["{{baseUrl}}"], "path": ["api", "users", "register"] },
+            "description": "用户名 4-20 位字母/数字/下划线，密码 6-20 位，邮箱必填，手机号选填。"
+          },
+          "response": []
+        },
+        {
+          "name": "用户登录（管理员）",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const res = pm.response.json();",
+                  "pm.test('登录成功（code=0）', function () { pm.expect(res.code).to.eql(0); });",
+                  "if (res.code === 0 && res.data && res.data.token) {",
+                  "    pm.collectionVariables.set('token', res.data.token);",
+                  "    try { pm.environment.set('token', res.data.token); } catch (e) { }",
+                  "    console.log('token 已写入变量，角色：' + res.data.user.role);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json", "type": "text" },
+              { "key": "Accept", "value": "application/json", "type": "text" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"admin\",\n  \"password\": \"liuyue2026\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": { "raw": "{{baseUrl}}/api/users/login", "host": ["{{baseUrl}}"], "path": ["api", "users", "login"] },
+            "description": "username 支持用户名 / 邮箱 / 手机号。运行后测试脚本会把 token 写入 {{token}}。"
+          },
+          "response": []
+        },
+        {
+          "name": "当前登录用户",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}", "type": "text" },
+              { "key": "Accept", "value": "application/json", "type": "text" }
+            ],
+            "url": { "raw": "{{baseUrl}}/api/users/me", "host": ["{{baseUrl}}"], "path": ["api", "users", "me"] },
+            "description": "需要登录，Authorization: Bearer {{token}}。"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "后台管理",
+      "item": [
+        {
+          "name": "仪表盘统计",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}", "type": "text" },
+              { "key": "Accept", "value": "application/json", "type": "text" }
+            ],
+            "url": { "raw": "{{baseUrl}}/api/admin/dashboard", "host": ["{{baseUrl}}"], "path": ["api", "admin", "dashboard"] },
+            "description": "需管理员 token。返回日记/用户/分类统计、分类分布与月度趋势。"
+          },
+          "response": []
+        },
+        {
+          "name": "日记列表（含草稿）",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}", "type": "text" },
+              { "key": "Accept", "value": "application/json", "type": "text" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/admin/diaries?page=1&pageSize=8",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "admin", "diaries"],
+              "query": [
+                { "key": "page", "value": "1" },
+                { "key": "pageSize", "value": "8" },
+                { "key": "keyword", "value": "雨", "disabled": true },
+                { "key": "categoryId", "value": "1", "disabled": true }
+              ]
+            },
+            "description": "需管理员 token，列表包含草稿。"
+          },
+          "response": []
+        },
+        {
+          "name": "新增日记",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}", "type": "text" },
+              { "key": "Content-Type", "value": "application/json", "type": "text" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"接口测试临时日记\",\n  \"summary\": \"接口测试创建，用于验证新增/修改/删除流程\",\n  \"content\": \"这是一条自动化接口测试创建的临时日记，测试完成后会被删除。\",\n  \"cover\": \"images/ly_feed_harbour.jpg\",\n  \"authorId\": 1,\n  \"categoryId\": 1,\n  \"status\": 1\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": { "raw": "{{baseUrl}}/api/admin/diaries", "host": ["{{baseUrl}}"], "path": ["api", "admin", "diaries"] },
+            "description": "需管理员 token。title、content、categoryId 必填。"
+          },
+          "response": []
+        },
+        {
+          "name": "修改日记",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}", "type": "text" },
+              { "key": "Content-Type", "value": "application/json", "type": "text" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"接口测试临时日记（已修改）\",\n  \"summary\": \"接口测试创建，用于验证新增/修改/删除流程\",\n  \"content\": \"这是一条自动化接口测试创建的临时日记，测试完成后会被删除。\",\n  \"cover\": \"images/ly_feed_harbour.jpg\",\n  \"categoryId\": 1,\n  \"status\": 1\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/admin/diaries/:id",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "admin", "diaries", ":id"],
+              "variable": [{ "key": "id", "value": "13", "description": "请替换为新增日记返回的 id" }]
+            },
+            "description": "需管理员 token，路径 id 使用新增接口返回的 id。"
+          },
+          "response": []
+        },
+        {
+          "name": "删除日记",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}", "type": "text" },
+              { "key": "Accept", "value": "application/json", "type": "text" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/admin/diaries/:id",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "admin", "diaries", ":id"],
+              "variable": [{ "key": "id", "value": "13", "description": "请替换为待删除日记的 id" }]
+            },
+            "description": "需管理员 token，删除后其评论级联删除。"
+          },
+          "response": []
+        },
+        {
+          "name": "分类列表",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}", "type": "text" },
+              { "key": "Accept", "value": "application/json", "type": "text" }
+            ],
+            "url": { "raw": "{{baseUrl}}/api/admin/categories", "host": ["{{baseUrl}}"], "path": ["api", "admin", "categories"] },
+            "description": "需管理员 token。"
+          },
+          "response": []
+        },
+        {
+          "name": "新增分类",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}", "type": "text" },
+              { "key": "Content-Type", "value": "application/json", "type": "text" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"接口测试分类\",\n  \"slug\": \"ly_api_test_cat\",\n  \"sort\": 99\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": { "raw": "{{baseUrl}}/api/admin/categories", "host": ["{{baseUrl}}"], "path": ["api", "admin", "categories"] },
+            "description": "需管理员 token。slug 为 2-30 位小写字母、数字、下划线或短横线。"
+          },
+          "response": []
+        },
+        {
+          "name": "修改分类",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}", "type": "text" },
+              { "key": "Content-Type", "value": "application/json", "type": "text" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"接口测试分类（已修改）\",\n  \"slug\": \"ly_api_test_cat\",\n  \"sort\": 98\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/admin/categories/:id",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "admin", "categories", ":id"],
+              "variable": [{ "key": "id", "value": "9", "description": "请替换为新增分类返回的 id" }]
+            },
+            "description": "需管理员 token。"
+          },
+          "response": []
+        },
+        {
+          "name": "删除分类",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}", "type": "text" },
+              { "key": "Accept", "value": "application/json", "type": "text" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/admin/categories/:id",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "admin", "categories", ":id"],
+              "variable": [{ "key": "id", "value": "9", "description": "请替换为待删除分类的 id" }]
+            },
+            "description": "需管理员 token。分类下仍有日记时返回 1203。"
+          },
+          "response": []
+        },
+        {
+          "name": "用户列表",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}", "type": "text" },
+              { "key": "Accept", "value": "application/json", "type": "text" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/admin/users?page=1&pageSize=8",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "admin", "users"],
+              "query": [
+                { "key": "page", "value": "1" },
+                { "key": "pageSize", "value": "8" },
+                { "key": "keyword", "value": "刘悦", "disabled": true }
+              ]
+            },
+            "description": "需管理员 token，支持用户名/昵称关键字搜索。"
+          },
+          "response": []
+        },
+        {
+          "name": "修改用户",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}", "type": "text" },
+              { "key": "Content-Type", "value": "application/json", "type": "text" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nickname\": \"接口测试用户改\",\n  \"role\": \"user\",\n  \"status\": 1\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/admin/users/:id",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "admin", "users", ":id"],
+              "variable": [{ "key": "id", "value": "9", "description": "请替换为待修改用户 id" }]
+            },
+            "description": "需管理员 token。role 仅接受 admin / user。"
+          },
+          "response": []
+        },
+        {
+          "name": "删除用户",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}", "type": "text" },
+              { "key": "Accept", "value": "application/json", "type": "text" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/admin/users/:id",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "admin", "users", ":id"],
+              "variable": [{ "key": "id", "value": "9", "description": "请替换为待删除用户 id" }]
+            },
+            "description": "需管理员 token。不能删除自己（1204），用户仍有日记时禁止删除（1205）。"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "鉴权失败场景",
+      "item": [
+        {
+          "name": "未携带 token 访问管理接口（401）",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 401 且 code=401', function () {",
+                  "    pm.response.to.have.status(401);",
+                  "    pm.expect(pm.response.json().code).to.eql(401);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Accept", "value": "application/json", "type": "text" }],
+            "url": { "raw": "{{baseUrl}}/api/admin/dashboard", "host": ["{{baseUrl}}"], "path": ["api", "admin", "dashboard"] },
+            "description": "不携带 Authorization，预期 HTTP 401、code=401。"
+          },
+          "response": []
+        },
+        {
+          "name": "普通用户 token 访问管理接口（403）",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('非管理员被拒绝', function () {",
+                  "    pm.response.to.have.status(403);",
+                  "    pm.expect(pm.response.json().code).to.eql(403);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}", "type": "text" },
+              { "key": "Accept", "value": "application/json", "type": "text" }
+            ],
+            "url": { "raw": "{{baseUrl}}/api/admin/dashboard", "host": ["{{baseUrl}}"], "path": ["api", "admin", "dashboard"] },
+            "description": "需先把 {{token}} 换成普通用户（role=user）登录得到的 token，再运行；预期 HTTP 403、code=403。管理员 token 调用会返回 200。"
+          },
+          "response": []
+        }
+      ]
+    }
+  ]
+}

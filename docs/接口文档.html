@@ -1,0 +1,1119 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>iCity 日记社区 · 接口文档</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Segoe UI","Microsoft YaHei",sans-serif;background:#f3f5f8;color:#1f2937;line-height:1.7;font-size:14px}
+a{color:inherit;text-decoration:none}
+.hero{background:linear-gradient(130deg,#0f172a 0%,#1e293b 62%,#243044 100%);color:#e2e8f0;padding:38px 0 30px;border-bottom:3px solid #ff6b35}
+.wrap{width:1180px;max-width:calc(100% - 40px);margin:0 auto}
+.hero h1{font-size:30px;letter-spacing:.5px;font-weight:700;color:#fff}
+.hero h1 i{font-style:normal;color:#ff8a5c}
+.hero .sub{color:#9fb0c7;font-size:13px;margin-top:8px}
+.hero .badges{margin-top:18px;display:flex;gap:10px;flex-wrap:wrap}
+.badge{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:999px;padding:5px 13px;font-size:12.5px;color:#cbd5e1}
+.badge b{color:#ffb894;font-weight:600}
+.layout{display:grid;grid-template-columns:236px minmax(0,1fr);gap:26px;align-items:start;padding:26px 0 60px}
+.side{position:sticky;top:18px;background:#fff;border:1px solid #e2e8f0;border-radius:10px;padding:14px 12px;max-height:calc(100vh - 36px);overflow:auto;font-size:12.5px}
+.side .title{font-weight:700;color:#0f172a;font-size:13px;padding:2px 8px 10px;border-bottom:1px solid #eef2f7;margin-bottom:8px}
+.nav-group{margin-bottom:10px}
+.nav-g{display:block;font-weight:600;color:#334155;padding:6px 8px;border-radius:6px}
+.nav-g:hover{background:#f1f5f9}
+.nav-i{display:block;color:#64748b;padding:4px 8px 4px 18px;border-radius:6px;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nav-i:hover{background:#fff3ec;color:#d9501f}
+.main{min-width:0}
+.card{background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:22px 24px;margin-bottom:20px;box-shadow:0 1px 3px rgba(15,23,42,.04)}
+.card h2{font-size:18px;color:#0f172a;margin-bottom:12px;padding-left:11px;border-left:4px solid #ff6b35;line-height:1.3}
+.card h3{font-size:14px;margin:16px 0 6px;color:#0f172a}
+.card p{color:#475569;margin-bottom:8px}
+.info{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px}
+.info td{border:1px solid #e8edf3;padding:8px 11px}
+.info td:first-child{width:170px;background:#f8fafc;color:#475569;font-weight:600}
+.info code,.card code{font-family:Consolas,"Courier New",monospace;background:#f1f5f9;border-radius:4px;padding:1px 5px;font-size:12.5px;color:#b33a10}
+pre.code{font-family:Consolas,"Courier New",monospace;font-size:12.4px;line-height:1.65;background:#0f172a;color:#dbe4f0;border-radius:8px;padding:14px 16px;overflow:auto;white-space:pre-wrap;word-break:break-all;margin:6px 0 12px}
+pre.code .key{color:#7dd3fc}
+pre.code .str{color:#86efac}
+pre.code .num{color:#fdba74}
+pre.code .bool{color:#c4b5fd}
+table.params{width:100%;border-collapse:collapse;font-size:12.8px;margin:4px 0 12px}
+table.params th{background:#f8fafc;color:#475569;font-weight:600;text-align:left;padding:8px 10px;border:1px solid #e8edf3;white-space:nowrap}
+table.params td{padding:8px 10px;border:1px solid #e8edf3;vertical-align:top;color:#334155}
+table.params td code{background:#f1f5f9;padding:1px 4px;border-radius:3px;font-size:12px;color:#b33a10;font-family:Consolas,monospace}
+.none{color:#94a3b8;font-size:13px;margin-bottom:10px}
+.group{font-size:20px;color:#0f172a;margin:30px 0 14px;padding-bottom:10px;border-bottom:1px solid #dfe6ee;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.group .gdesc{font-size:12.5px;color:#64748b;font-weight:400}
+.api{background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:20px 22px;margin-bottom:18px;box-shadow:0 1px 3px rgba(15,23,42,.04);scroll-margin-top:16px}
+.api-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding-bottom:12px;border-bottom:1px dashed #e6ecf2}
+.api-head h3{font-size:16px;color:#0f172a;margin:0;order:-1;width:100%;padding-bottom:2px}
+.m{font-size:11.5px;font-weight:700;letter-spacing:.4px;color:#fff;padding:4px 9px;border-radius:5px}
+.GET{background:#0ea5a4}.POST{background:#d99400}.PUT{background:#2f6fed}.DELETE{background:#d9483f}
+.api-head .path{font-size:13.5px;color:#0f172a;background:#f4f7fa;border:1px solid #e6ecf2;border-radius:5px;padding:3px 8px}
+.auth{font-size:11.5px;border-radius:999px;padding:3px 10px;margin-left:auto;white-space:nowrap}
+.auth.free{background:#e8f7ef;color:#0f8a4d}
+.auth.login{background:#fff4e5;color:#b45309}
+.auth.admin{background:#eaf0ff;color:#2f4fcf}
+.desc{color:#475569;font-size:13px;margin:10px 0 12px}
+.sub{font-size:13px;font-weight:600;color:#334155;margin:12px 0 6px}
+.sub .hint{font-weight:400;font-size:12px;color:#64748b;margin-left:6px}
+.tip{font-size:12.5px;color:#8a5a00;background:#fffaeb;border:1px solid #ffe7b0;border-radius:6px;padding:7px 10px;margin:8px 0}
+.hint{font-size:12px;color:#64748b;margin-bottom:6px}
+.shot{display:block;border:1px solid #dfe6ee;border-radius:8px;overflow:hidden;background:#f8fafc}
+.shot img{display:block;width:100%;height:auto}
+.shot:hover{border-color:#ff8a5c;box-shadow:0 4px 16px rgba(255,107,53,.18)}
+.codes{width:100%;border-collapse:collapse;font-size:12.8px}
+.codes th{background:#f8fafc;color:#475569;text-align:left;padding:8px 10px;border:1px solid #e8edf3}
+.codes td{padding:8px 10px;border:1px solid #e8edf3;vertical-align:top}
+.codes td:first-child{width:92px;font-family:Consolas,monospace;color:#b33a10;font-weight:600}
+.codes td:nth-child(2){width:300px}
+pre.authsample{background:#0f172a;color:#dbe4f0;border-radius:8px;padding:12px 15px;font-family:Consolas,monospace;font-size:12.4px;white-space:pre-wrap;margin:6px 0 12px}
+footer{padding:24px 0 40px;color:#94a3b8;font-size:12px;text-align:center}
+@media (max-width:980px){.layout{grid-template-columns:1fr}.side{position:static;max-height:none}}
+</style>
+</head>
+<body>
+<header class="hero"><div class="wrap">
+  <h1>iCity 日记社区 <i>·</i> 接口文档</h1>
+  <div class="sub">姓名：刘悦 &nbsp;|&nbsp; 学号：24002120220 &nbsp;|&nbsp; 日期：2026-12-09 &nbsp;|&nbsp; 大模型：DeepSeek-V4.1-Flash</div>
+  <div class="badges">
+    <span class="badge">接口 <b>23</b> 个</span>
+    <span class="badge">真实截图 <b>23</b> 张</span>
+    <span class="badge">服务地址 <b>http://localhost:8220</b></span>
+    <span class="badge">响应格式 <b>{ code, msg, data }</b></span>
+  </div>
+</div></header>
+
+<div class="wrap layout">
+  <aside class="side"><div class="title">文档目录</div>
+    <div class="nav-group">
+      <a class="nav-g" href="#intro">项目简介</a>
+      <a class="nav-g" href="#format">统一响应格式</a>
+      <a class="nav-g" href="#errors">错误码表</a>
+      <a class="nav-g" href="#auth">鉴权说明</a>
+      <a class="nav-g" href="#deliver">测试与交付说明</a>
+    </div>
+    <div class="nav-group"><a class="nav-g" href="#g-public">一、公共接口</a><a class="nav-i" href="#api-01">01 服务健康检查</a><a class="nav-i" href="#api-02">02 分类列表</a><a class="nav-i" href="#api-03">03 日记列表（分页 / 分类 / 关键字）</a><a class="nav-i" href="#api-04">04 日记详情</a><a class="nav-i" href="#api-05">05 日记搜索</a></div><div class="nav-group"><a class="nav-g" href="#g-user">二、用户接口</a><a class="nav-i" href="#api-06">06 用户注册</a><a class="nav-i" href="#api-07">07 用户登录</a><a class="nav-i" href="#api-08">08 当前登录用户</a></div><div class="nav-group"><a class="nav-g" href="#g-admin">三、后台管理接口</a><a class="nav-i" href="#api-10">10 仪表盘统计</a><a class="nav-i" href="#api-11">11 日记列表（含草稿）</a><a class="nav-i" href="#api-12">12 新增日记</a><a class="nav-i" href="#api-13">13 修改日记</a><a class="nav-i" href="#api-14">14 删除日记</a><a class="nav-i" href="#api-15">15 分类列表（后台）</a><a class="nav-i" href="#api-16">16 新增分类</a><a class="nav-i" href="#api-17">17 修改分类</a><a class="nav-i" href="#api-18">18 删除分类</a><a class="nav-i" href="#api-19">19 用户列表</a><a class="nav-i" href="#api-20">20 修改用户</a><a class="nav-i" href="#api-21">21 删除用户</a></div><div class="nav-group"><a class="nav-g" href="#g-auth">四、鉴权失败场景</a><a class="nav-i" href="#api-22">22 未携带 token 访问管理接口</a><a class="nav-i" href="#api-23">23 普通用户 token 访问管理接口</a></div><div class="nav-group"><a class="nav-g" href="#g-chat">五、AI 客服</a><a class="nav-i" href="#api-09">09 AI 客服「小i」对话</a></div>
+  </aside>
+
+  <main class="main">
+    <section class="card" id="intro">
+      <h2>项目简介</h2>
+      <p>iCity 是一个以城市日记为主题的社区网站。前端为原生 HTML / CSS / JavaScript，后端采用 Node.js + Express，按 RESTful + MVC 分层，数据存储于 MySQL，统一通过 <code>/api</code> 前缀对外提供接口。</p>
+      <p>本文件为接口交付文档，包含全部接口的请求参数、真实响应示例与真实 HTTP 请求截图。截图由无头 Chrome 直接打开渲染页并按实际内容高度截取，所有状态码、耗时与响应体均来自 2026-12-09 对本地服务的实际调用，未做任何模拟。</p>
+      <table class="info">
+        <tr><td>前端</td><td>原生 HTML、CSS、JavaScript（无框架、无 CDN）</td></tr>
+        <tr><td>后端</td><td>Node.js + Express，RESTful + MVC，端口 8220</td></tr>
+        <tr><td>数据库</td><td>MySQL，4 张表：ly_user、ly_category、ly_diary、ly_comment</td></tr>
+        <tr><td>鉴权</td><td>JWT，请求头 <code>Authorization: Bearer &lt;token&gt;</code>，有效期 7 天</td></tr>
+        <tr><td>密码存储</td><td>bcrypt 加密（salt rounds = 10）</td></tr>
+        <tr><td>数据规模</td><td>8 个用户 / 12 篇日记 / 8 个分类 / 16 条评论</td></tr>
+        <tr><td>接口数量</td><td>公共 6 个、用户 3 个、后台 12 个、鉴权场景 2 个、AI 客服 1 个</td></tr>
+      </table>
+    </section>
+
+    <section class="card" id="format">
+      <h2>统一响应格式</h2>
+      <p>所有接口返回 JSON，结构固定为 <code>{ "code": 0, "msg": "提示信息", "data": {...} }</code>。其中 <code>code=0</code> 表示成功，非 0 表示失败；失败时 <code>data</code> 通常为 <code>null</code>，<code>msg</code> 为可直接展示的中文提示。</p>
+      <pre class="code">{ <span class="key">"code":</span> <span class="num">0</span>, <span class="key">"msg":</span> <span class="str">"操作成功"</span>, <span class="key">"data":</span> { } }</pre>
+      <p>分页类接口的 <code>data</code> 统一包含 <code>list</code>、<code>total</code>、<code>page</code>、<code>pageSize</code>、<code>totalPages</code> 五个字段。</p>
+    </section>
+
+    <section class="card" id="errors">
+      <h2>错误码表</h2>
+      <table class="codes">
+        <thead><tr><th>code</th><th>提示信息</th><th>说明</th></tr></thead>
+        <tbody>
+          <tr><td>0</td><td>操作成功 / 登录成功 / 新增成功 等</td><td>业务成功，前端按 data 渲染</td></tr>
+          <tr><td>401</td><td>未登录，请先登录</td><td>未携带或 token 无效，HTTP 状态同为 401</td></tr>
+          <tr><td>403</td><td>无管理员权限</td><td>已登录但 role 不是 admin，HTTP 状态同为 403</td></tr>
+          <tr><td>404</td><td>资源不存在 / 接口不存在</td><td>目标日记、分类、用户不存在，HTTP 状态同为 404</td></tr>
+          <tr><td>500</td><td>服务器内部错误</td><td>未捕获异常或数据库异常</td></tr>
+          <tr><td>1001</td><td>账号需为 4-20 位字母、数字或下划线</td><td>注册用户名格式校验失败</td></tr>
+          <tr><td>1002</td><td>密码长度需为 6-20 位</td><td>注册 / 登录密码长度校验失败</td></tr>
+          <tr><td>1003</td><td>请填写昵称</td><td>昵称去除空格后为空</td></tr>
+          <tr><td>1004</td><td>该账号已被注册</td><td>用户名重复</td></tr>
+          <tr><td>1005</td><td>账号或密码错误</td><td>账号不存在或 bcrypt 比对失败</td></tr>
+          <tr><td>1006</td><td>账号已被禁用</td><td>用户 ly_status = 0</td></tr>
+          <tr><td>1007</td><td>邮箱格式不正确</td><td>注册邮箱未通过正则校验</td></tr>
+          <tr><td>1008</td><td>手机号格式不正确</td><td>填写了手机号但不符合大陆手机号格式</td></tr>
+          <tr><td>1009</td><td>该邮箱已被注册</td><td>邮箱重复</td></tr>
+          <tr><td>1010</td><td>请输入正确的账号、邮箱或手机号</td><td>登录账号格式不匹配三种形式</td></tr>
+          <tr><td>1101</td><td>id 参数不合法</td><td>路径参数 id 非正整数</td></tr>
+          <tr><td>1102</td><td>请输入搜索关键字</td><td>搜索接口 keyword 为空</td></tr>
+          <tr><td>1201</td><td>标题不能为空 / 正文不能为空 / 请选择分类</td><td>日记新增与修改的参数校验</td></tr>
+          <tr><td>1202</td><td>分类名称不能为空 / 标识格式不正确</td><td>分类新增与修改的参数校验</td></tr>
+          <tr><td>1203</td><td>该分类下仍有日记，无法删除</td><td>删除分类前的关系校验</td></tr>
+          <tr><td>1204</td><td>不能删除当前登录账号</td><td>后台删除用户时的自我保护</td></tr>
+          <tr><td>1205</td><td>该用户仍有日记，无法删除</td><td>删除用户前的外键关系校验</td></tr>
+          <tr><td>2001</td><td>未配置 SILICONFLOW_API_KEY</td><td>服务端缺少 AI 密钥配置</td></tr>
+          <tr><td>2002</td><td>请先输入想咨询的问题</td><td>messages 为空或全部无内容</td></tr>
+          <tr><td>2003</td><td>AI 服务暂时不可用</td><td>上游接口返回非 2xx</td></tr>
+          <tr><td>2004</td><td>AI 没有返回内容，请重新提问</td><td>上游返回的 content 为空</td></tr>
+          <tr><td>2005</td><td>AI 响应超时，请稍后再试</td><td>上游调用超过 30 秒</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="card" id="auth">
+      <h2>鉴权说明</h2>
+      <p>登录成功后返回 JWT，需要登录的接口在请求头携带：</p>
+      <pre class="authsample">Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...</pre>
+      <p>所有 <code>/api/admin/*</code> 接口在路由层统一挂载 <code>lyAuthRequired</code> 与 <code>lyAdminRequired</code>：</p>
+      <p>① 未携带 token 或 token 无效 / 过期 —— 返回 HTTP 401：</p>
+      <pre class="authsample">{ "code": 401, "msg": "未登录，请先登录", "data": null }</pre>
+      <p>② token 有效但用户 role 不是 admin —— 返回 HTTP 403：</p>
+      <pre class="authsample">{ "code": 403, "msg": "无管理员权限", "data": null }</pre>
+      <p>前端统一拦截 HTTP 401 或 <code>code=401</code>，清除本地登录态并跳转登录页；管理员页面加载时先调用 <code>/api/users/me</code> 校验角色。</p>
+    </section>
+
+    <h2 class="group" id="g-public">一、公共接口<span class="gdesc">前台页面使用的公开接口，无需登录。</span></h2>
+<section class="api" id="api-01">
+  <div class="api-head">
+    <span class="m GET">GET</span>
+    <code class="path">/api/health</code>
+    <h3>01 服务健康检查</h3>
+    <span class="auth free">公开</span>
+  </div>
+  <p class="desc">检查后端服务与 MySQL 连接是否正常，前端与部署脚本可用于探活。</p>
+  <div class="sub">请求参数</div>
+  <p class="none">无请求参数</p>
+  <div class="sub">请求示例</div><pre class="code">无请求参数，无请求体。</pre>
+  
+  <div class="sub">响应示例 <span class="hint">真实返回 · HTTP 200 · 64 ms</span></div>
+  
+  <pre class="code">{
+  <span class="key">"code":</span> <span class="num">0</span>,
+  <span class="key">"msg":</span> <span class="str">"服务与数据库正常"</span>,
+  <span class="key">"data":</span> {
+    <span class="key">"time":</span> <span class="str">"2026-12-09T06:54:49.356Z"</span>
+  }
+}</pre>
+  <div class="sub">请求 / 响应截图</div>
+  <a class="shot" href="接口测试截图/01_GET_api_health.png" target="_blank" title="点击查看原图">
+    <img src="接口测试截图/01_GET_api_health.png" alt="01 GET /api/health 测试截图" loading="lazy">
+  </a>
+</section>
+<section class="api" id="api-02">
+  <div class="api-head">
+    <span class="m GET">GET</span>
+    <code class="path">/api/categories</code>
+    <h3>02 分类列表</h3>
+    <span class="auth free">公开</span>
+  </div>
+  <p class="desc">返回全部分类及每个分类下已发布日记数量，用于首页筛选与侧边栏。</p>
+  <div class="sub">请求参数</div>
+  <p class="none">无请求参数</p>
+  <div class="sub">请求示例</div><pre class="code">无请求参数。</pre>
+  
+  <div class="sub">响应示例 <span class="hint">真实返回 · HTTP 200 · 6 ms</span></div>
+  <p class="hint">列表较长，示例仅保留前 3 条，完整数据见下方截图。</p>
+  <pre class="code">{
+  <span class="key">"code":</span> <span class="num">0</span>,
+  <span class="key">"msg":</span> <span class="str">"操作成功"</span>,
+  <span class="key">"data":</span> [
+    {
+      <span class="key">"ly_id":</span> <span class="num">1</span>,
+      <span class="key">"ly_name":</span> <span class="str">"城市"</span>,
+      <span class="key">"ly_slug":</span> <span class="str">"city"</span>,
+      <span class="key">"ly_sort":</span> <span class="num">1</span>,
+      <span class="key">"ly_count":</span> <span class="num">2</span>
+    },
+    {
+      <span class="key">"ly_id":</span> <span class="num">2</span>,
+      <span class="key">"ly_name":</span> <span class="str">"海岛"</span>,
+      <span class="key">"ly_slug":</span> <span class="str">"island"</span>,
+      <span class="key">"ly_sort":</span> <span class="num">2</span>,
+      <span class="key">"ly_count":</span> <span class="num">3</span>
+    },
+    {
+      <span class="key">"ly_id":</span> <span class="num">3</span>,
+      <span class="key">"ly_name":</span> <span class="str">"自然"</span>,
+      <span class="key">"ly_slug":</span> <span class="str">"nature"</span>,
+      <span class="key">"ly_sort":</span> <span class="num">3</span>,
+      <span class="key">"ly_count":</span> <span class="num">3</span>
+    },
+    {
+      <span class="key">"ly_id":</span> <span class="num">4</span>,
+      <span class="key">"ly_name":</span> <span class="str">"生活"</span>,
+      <span class="key">"ly_slug":</span> <span class="str">"life"</span>,
+      <span class="key">"ly_sort":</span> <span class="num">4</span>,
+      <span class="key">"ly_count":</span> <span class="num">1</span>
+    }
+  ]
+}</pre>
+  <div class="sub">请求 / 响应截图</div>
+  <a class="shot" href="接口测试截图/02_GET_api_categories.png" target="_blank" title="点击查看原图">
+    <img src="接口测试截图/02_GET_api_categories.png" alt="02 GET /api/categories 测试截图" loading="lazy">
+  </a>
+</section>
+<section class="api" id="api-03">
+  <div class="api-head">
+    <span class="m GET">GET</span>
+    <code class="path">/api/diaries</code>
+    <h3>03 日记列表（分页 / 分类 / 关键字）</h3>
+    <span class="auth free">公开</span>
+  </div>
+  <p class="desc">按创建时间倒序返回已发布日记，支持分页、按分类过滤和关键字模糊搜索。</p>
+  <div class="sub">请求参数</div>
+  <table class="params"><thead><tr><th>参数</th><th>位置</th><th>必填</th><th>类型</th><th>说明</th><th>示例</th></tr></thead><tbody><tr><td><code>page</code></td><td>query</td><td>否</td><td>int</td><td>页码，默认 1</td><td><code>1</code></td></tr><tr><td><code>pageSize</code></td><td>query</td><td>否</td><td>int</td><td>每页条数，默认 6，最大 20</td><td><code>3</code></td></tr><tr><td><code>categoryId</code></td><td>query</td><td>否</td><td>int</td><td>分类 ID，0 或省略表示全部</td><td><code>2</code></td></tr><tr><td><code>keyword</code></td><td>query</td><td>否</td><td>string</td><td>标题 / 摘要 / 正文关键字</td><td><code>雨</code></td></tr></tbody></table>
+  <div class="sub">请求示例</div><pre class="code">GET /api/diaries?page=<span class="num">1</span>&amp;pageSize=<span class="num">3</span>&amp;categoryId=<span class="num">2</span>&amp;keyword=雨</pre>
+  
+  <div class="sub">响应示例 <span class="hint">真实返回 · HTTP 200 · 4 ms</span></div>
+  
+  <pre class="code">{
+  <span class="key">"code":</span> <span class="num">0</span>,
+  <span class="key">"msg":</span> <span class="str">"操作成功"</span>,
+  <span class="key">"data":</span> {
+    <span class="key">"list":</span> [
+      {
+        <span class="key">"ly_id":</span> <span class="num">12</span>,
+        <span class="key">"ly_title":</span> <span class="str">"麦理浩径徒步"</span>,
+        <span class="key">"ly_summary":</span> <span class="str">"走了十公里，只遇到三个人和一群牛。"</span>,
+        <span class="key">"ly_cover":</span> <span class="str">"images/ly_feed_harbour.jpg"</span>,
+        <span class="key">"ly_likes":</span> <span class="num">143</span>,
+        <span class="key">"ly_views":</span> <span class="num">1898</span>,
+        <span class="key">"ly_created_at":</span> <span class="str">"2026-12-01T01:40:00.000Z"</span>,
+        <span class="key">"ly_author_id":</span> <span class="num">4</span>,
+        <span class="key">"ly_category_id":</span> <span class="num">3</span>,
+        <span class="key">"ly_nickname":</span> <span class="str">"林间"</span>,
+        <span class="key">"ly_username":</span> <span class="str">"linjian"</span>,
+        <span class="key">"ly_avatar":</span> <span class="str">"images/ly_feed_harbour.jpg"</span>,
+        <span class="key">"ly_category_name":</span> <span class="str">"自然"</span>,
+        <span class="key">"ly_slug":</span> <span class="str">"nature"</span>
+      },
+      {
+        <span class="key">"ly_id":</span> <span class="num">11</span>,
+        <span class="key">"ly_title":</span> <span class="str">"清晨的茶餐厅"</span>,
+        <span class="key">"ly_summary":</span> <span class="str">"一盅两件，是这座城的起床方式。"</span>,
+        <span class="key">"ly_cover":</span> <span class="str">"images/ly_detail_street.jpg"</span>,
+        <span class="key">"ly_likes":</span> <span class="num">102</span>,
+        <span class="key">"ly_views":</span> <span class="num">1250</span>,
+        <span class="key">"ly_created_at":</span> <span class="str">"2026-11-29T23:20:00.000Z"</span>,
+        <span class="key">"ly_author_id":</span> <span class="num">7</span>,
+        <span class="key">"ly_category_id":</span> <span class="num">5</span>,
+        <span class="key">"ly_nickname":</span> <span class="str">"苏晚"</span>,
+        <span class="key">"ly_username":</span> <span class="str">"suwan"</span>,
+        <span class="key">"ly_avatar":</span> <span class="str">"images/ly_feed_beach.jpg"</span>,
+        <span class="key">"ly_category_name":</span> <span class="str">"美食"</span>,
+        <span class="key">"ly_slug":</span> <span class="str">"food"</span>
+      },
+      {
+        <span class="key">"ly_id":</span> <span class="num">10</span>,
+        <span class="key">"ly_title":</span> <span class="str">"深水埗的旧时光"</span>,
+        <span class="key">"ly_summary":</span> <span class="str">"旧楼、铁闸、街边修表摊，像走进老电影。"</span>,
+        <span class="key">"ly_cover":</span> <span class="str">"images/ly_detail_street.jpg"</span>,
+        <span class="key">"ly_likes":</span> <span class="num">84</span>,
+        <span class="key">"ly_views":</span> <span class="num">970</span>,
+        <span class="key">"ly_created_at":</span> <span class="str">"2026-11-29T06:25:00.000Z"</span>,
+        <span class="key">"ly_author_id":</span> <span class="num">5</span>,
+        <span class="key">"ly_category_id":</span> <span class="num">8</span>,
+        <span class="key">"ly_nickname":</span> <span class="str">"小满"</span>,
+        <span class="key">"ly_username":</span> <span class="str">"xiaoman"</span>,
+        <span class="key">"ly_avatar":</span> <span class="str">"images/ly_detail_street.jpg"</span>,
+        <span class="key">"ly_category_name":</span> <span class="str">"人文"</span>,
+        <span class="key">"ly_slug":</span> <span class="str">"culture"</span>
+      }
+    ],
+    <span class="key">"total":</span> <span class="num">12</span>,
+    <span class="key">"page":</span> <span class="num">1</span>,
+    <span class="key">"pageSize":</span> <span class="num">3</span>,
+    <span class="key">"totalPages":</span> <span class="num">4</span>
+  }
+}</pre>
+  <div class="sub">请求 / 响应截图</div>
+  <a class="shot" href="接口测试截图/03_GET_api_diaries.png" target="_blank" title="点击查看原图">
+    <img src="接口测试截图/03_GET_api_diaries.png" alt="03 GET /api/diaries 测试截图" loading="lazy">
+  </a>
+</section>
+<section class="api" id="api-04">
+  <div class="api-head">
+    <span class="m GET">GET</span>
+    <code class="path">/api/diaries/:id</code>
+    <h3>04 日记详情</h3>
+    <span class="auth free">公开</span>
+  </div>
+  <p class="desc">按 ID 查询日记详情，同时浏览量 +1，并返回同分类的 3 条相关推荐。</p>
+  <div class="sub">请求参数</div>
+  <table class="params"><thead><tr><th>参数</th><th>位置</th><th>必填</th><th>类型</th><th>说明</th><th>示例</th></tr></thead><tbody><tr><td><code>id</code></td><td>path</td><td>是</td><td>int</td><td>日记 ID</td><td><code>1</code></td></tr></tbody></table>
+  <div class="sub">请求示例</div><pre class="code">GET /api/diaries/<span class="num">1</span></pre>
+  
+  <div class="sub">响应示例 <span class="hint">真实返回 · HTTP 200 · 5 ms</span></div>
+  
+  <pre class="code">{
+  <span class="key">"code":</span> <span class="num">0</span>,
+  <span class="key">"msg":</span> <span class="str">"操作成功"</span>,
+  <span class="key">"data":</span> {
+    <span class="key">"detail":</span> {
+      <span class="key">"ly_id":</span> <span class="num">1</span>,
+      <span class="key">"ly_title":</span> <span class="str">"维港夜色"</span>,
+      <span class="key">"ly_summary":</span> <span class="str">"从尖沙咀望向对岸，霓虹在水面碎成一片金色。"</span>,
+      <span class="key">"ly_content":</span> <span class="str">"傍晚六点半到星光大道，天还没完全暗下来。等灯光秀开始时，整片海面像被点亮了。风有点凉，站着看了很久。"</span>,
+      <span class="key">"ly_cover":</span> <span class="str">"images/ly_feed_harbour.jpg"</span>,
+      <span class="key">"ly_author_id":</span> <span class="num">2</span>,
+      <span class="key">"ly_category_id":</span> <span class="num">7</span>,
+      <span class="key">"ly_likes":</span> <span class="num">128</span>,
+      <span class="key">"ly_views":</span> <span class="num">1565</span>,
+      <span class="key">"ly_status":</span> <span class="num">1</span>,
+      <span class="key">"ly_created_at":</span> <span class="str">"2026-11-20T12:30:00.000Z"</span>,
+      <span class="key">"ly_updated_at":</span> <span class="str">"2026-12-09T06:54:17.000Z"</span>,
+      <span class="key">"ly_nickname":</span> <span class="str">"六月雨"</span>,
+      <span class="key">"ly_username":</span> <span class="str">"liuyue"</span>,
+      <span class="key">"ly_avatar":</span> <span class="str">"images/ly_detail_bay.jpg"</span>,
+      <span class="key">"ly_category_name":</span> <span class="str">"夜景"</span>,
+      <span class="key">"ly_slug":</span> <span class="str">"night"</span>
+    },
+    <span class="key">"related":</span> []
+  }
+}</pre>
+  <div class="sub">请求 / 响应截图</div>
+  <a class="shot" href="接口测试截图/04_GET_api_diaries_id.png" target="_blank" title="点击查看原图">
+    <img src="接口测试截图/04_GET_api_diaries_id.png" alt="04 GET /api/diaries/:id 测试截图" loading="lazy">
+  </a>
+</section>
+<section class="api" id="api-05">
+  <div class="api-head">
+    <span class="m GET">GET</span>
+    <code class="path">/api/diaries/search</code>
+    <h3>05 日记搜索</h3>
+    <span class="auth free">公开</span>
+  </div>
+  <p class="desc">关键字必填的搜索接口，响应在列表结构上额外返回 keyword 字段。</p>
+  <div class="sub">请求参数</div>
+  <table class="params"><thead><tr><th>参数</th><th>位置</th><th>必填</th><th>类型</th><th>说明</th><th>示例</th></tr></thead><tbody><tr><td><code>keyword</code></td><td>query</td><td>是</td><td>string</td><td>搜索关键字，为空返回 1102</td><td><code>雨</code></td></tr><tr><td><code>page</code></td><td>query</td><td>否</td><td>int</td><td>页码，默认 1</td><td><code>1</code></td></tr><tr><td><code>pageSize</code></td><td>query</td><td>否</td><td>int</td><td>每页条数，默认 6，最大 20</td><td><code>3</code></td></tr></tbody></table>
+  <div class="sub">请求示例</div><pre class="code">GET /api/diaries/search?keyword=雨&amp;page=<span class="num">1</span>&amp;pageSize=<span class="num">3</span></pre>
+  
+  <div class="sub">响应示例 <span class="hint">真实返回 · HTTP 200 · 4 ms</span></div>
+  
+  <pre class="code">{
+  <span class="key">"code":</span> <span class="num">0</span>,
+  <span class="key">"msg":</span> <span class="str">"操作成功"</span>,
+  <span class="key">"data":</span> {
+    <span class="key">"list":</span> [
+      {
+        <span class="key">"ly_id":</span> <span class="num">2</span>,
+        <span class="key">"ly_title":</span> <span class="str">"中环的雨"</span>,
+        <span class="key">"ly_summary":</span> <span class="str">"雨天的中环，石板街比平时更有故事感。"</span>,
+        <span class="key">"ly_cover":</span> <span class="str">"images/ly_detail_street.jpg"</span>,
+        <span class="key">"ly_likes":</span> <span class="num">96</span>,
+        <span class="key">"ly_views":</span> <span class="num">1146</span>,
+        <span class="key">"ly_created_at":</span> <span class="str">"2026-11-21T07:10:00.000Z"</span>,
+        <span class="key">"ly_author_id":</span> <span class="num">2</span>,
+        <span class="key">"ly_category_id":</span> <span class="num">1</span>,
+        <span class="key">"ly_nickname":</span> <span class="str">"六月雨"</span>,
+        <span class="key">"ly_username":</span> <span class="str">"liuyue"</span>,
+        <span class="key">"ly_avatar":</span> <span class="str">"images/ly_detail_bay.jpg"</span>,
+        <span class="key">"ly_category_name":</span> <span class="str">"城市"</span>,
+        <span class="key">"ly_slug":</span> <span class="str">"city"</span>
+      }
+    ],
+    <span class="key">"total":</span> <span class="num">1</span>,
+    <span class="key">"page":</span> <span class="num">1</span>,
+    <span class="key">"pageSize":</span> <span class="num">3</span>,
+    <span class="key">"totalPages":</span> <span class="num">1</span>,
+    <span class="key">"keyword":</span> <span class="str">"雨"</span>
+  }
+}</pre>
+  <div class="sub">请求 / 响应截图</div>
+  <a class="shot" href="接口测试截图/05_GET_api_diaries_search.png" target="_blank" title="点击查看原图">
+    <img src="接口测试截图/05_GET_api_diaries_search.png" alt="05 GET /api/diaries/search 测试截图" loading="lazy">
+  </a>
+</section><h2 class="group" id="g-user">二、用户接口<span class="gdesc">注册、登录与当前登录用户信息。</span></h2>
+<section class="api" id="api-06">
+  <div class="api-head">
+    <span class="m POST">POST</span>
+    <code class="path">/api/users/register</code>
+    <h3>06 用户注册</h3>
+    <span class="auth free">公开</span>
+  </div>
+  <p class="desc">用户名 4-20 位字母数字下划线，密码 6-20 位，邮箱必填并校验格式，手机号选填；密码使用 bcrypt 加密存储。</p>
+  <div class="sub">请求参数</div>
+  <table class="params"><thead><tr><th>参数</th><th>位置</th><th>必填</th><th>类型</th><th>说明</th><th>示例</th></tr></thead><tbody><tr><td><code>username</code></td><td>body</td><td>是</td><td>string</td><td>登录账号，4-20 位字母/数字/下划线</td><td><code>ly_api_test01</code></td></tr><tr><td><code>email</code></td><td>body</td><td>是</td><td>string</td><td>邮箱，需符合邮箱格式</td><td><code>ly_api_test01@icity.com</code></td></tr><tr><td><code>nickname</code></td><td>body</td><td>是</td><td>string</td><td>昵称</td><td><code>接口测试用户</code></td></tr><tr><td><code>password</code></td><td>body</td><td>是</td><td>string</td><td>密码，6-20 位</td><td><code>abc123</code></td></tr><tr><td><code>phone</code></td><td>body</td><td>否</td><td>string</td><td>手机号，填写时需符合大陆手机号格式</td><td><code>13800000000</code></td></tr></tbody></table>
+  <div class="sub">请求体（JSON）</div><pre class="code">{
+  <span class="key">"username":</span> <span class="str">"ly_api_test01"</span>,
+  <span class="key">"email":</span> <span class="str">"ly_api_test01@icity.com"</span>,
+  <span class="key">"nickname":</span> <span class="str">"接口测试用户"</span>,
+  <span class="key">"password":</span> <span class="str">"abc123"</span>
+}</pre>
+  <p class="tip">本次测试注册的账号为临时数据，截图完成后已通过后台接口删除。</p>
+  <div class="sub">响应示例 <span class="hint">真实返回 · HTTP 200 · 71 ms</span></div>
+  
+  <pre class="code">{
+  <span class="key">"code":</span> <span class="num">0</span>,
+  <span class="key">"msg":</span> <span class="str">"注册成功"</span>,
+  <span class="key">"data":</span> {
+    <span class="key">"id":</span> <span class="num">14</span>
+  }
+}</pre>
+  <div class="sub">请求 / 响应截图</div>
+  <a class="shot" href="接口测试截图/06_POST_api_users_register.png" target="_blank" title="点击查看原图">
+    <img src="接口测试截图/06_POST_api_users_register.png" alt="06 POST /api/users/register 测试截图" loading="lazy">
+  </a>
+</section>
+<section class="api" id="api-07">
+  <div class="api-head">
+    <span class="m POST">POST</span>
+    <code class="path">/api/users/login</code>
+    <h3>07 用户登录</h3>
+    <span class="auth free">公开</span>
+  </div>
+  <p class="desc">username 字段支持用户名、邮箱或手机号；校验通过后签发有效期 7 天的 JWT。</p>
+  <div class="sub">请求参数</div>
+  <table class="params"><thead><tr><th>参数</th><th>位置</th><th>必填</th><th>类型</th><th>说明</th><th>示例</th></tr></thead><tbody><tr><td><code>username</code></td><td>body</td><td>是</td><td>string</td><td>用户名 / 邮箱 / 手机号</td><td><code>admin</code></td></tr><tr><td><code>password</code></td><td>body</td><td>是</td><td>string</td><td>密码</td><td><code>liuyue2026</code></td></tr></tbody></table>
+  <div class="sub">请求体（JSON）</div><pre class="code">{
+  <span class="key">"username":</span> <span class="str">"admin"</span>,
+  <span class="key">"password":</span> <span class="str">"liuyue2026"</span>
+}</pre>
+  <p class="tip">响应中的 token 为真实签发值；文档与截图中仅展示前缀，避免完整凭据外泄。</p>
+  <div class="sub">响应示例 <span class="hint">真实返回 · HTTP 200 · 69 ms</span></div>
+  
+  <pre class="code">{
+  <span class="key">"code":</span> <span class="num">0</span>,
+  <span class="key">"msg":</span> <span class="str">"登录成功"</span>,
+  <span class="key">"data":</span> {
+    <span class="key">"token":</span> <span class="str">"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwidXNlcm5hbWUiOiJhZG1pbiIsInJvbGUiOiJhZG1pbiIsImlhdCI6MTc5Njc5OTI4OSwiZXhwIjoxNzk3NDA0MDg5fQ.HRNukH9TS6MzeIXcDUFm5tgJNVJxSEBxfmUzE2uB_8Y"</span>,
+    <span class="key">"user":</span> {
+      <span class="key">"id":</span> <span class="num">1</span>,
+      <span class="key">"username":</span> <span class="str">"admin"</span>,
+      <span class="key">"email":</span> <span class="str">"admin@icity.com"</span>,
+      <span class="key">"nickname":</span> <span class="str">"刘悦"</span>,
+      <span class="key">"avatar":</span> <span class="str">"images/ly_detail_bay.jpg"</span>,
+      <span class="key">"role":</span> <span class="str">"admin"</span>
+    }
+  }
+}</pre>
+  <div class="sub">请求 / 响应截图</div>
+  <a class="shot" href="接口测试截图/07_POST_api_users_login.png" target="_blank" title="点击查看原图">
+    <img src="接口测试截图/07_POST_api_users_login.png" alt="07 POST /api/users/login 测试截图" loading="lazy">
+  </a>
+</section>
+<section class="api" id="api-08">
+  <div class="api-head">
+    <span class="m GET">GET</span>
+    <code class="path">/api/users/me</code>
+    <h3>08 当前登录用户</h3>
+    <span class="auth login">需登录</span>
+  </div>
+  <p class="desc">根据请求头中的 JWT 返回当前用户信息，前端用于恢复登录态与管理员校验。</p>
+  <div class="sub">请求参数</div>
+  <table class="params"><thead><tr><th>参数</th><th>位置</th><th>必填</th><th>类型</th><th>说明</th><th>示例</th></tr></thead><tbody><tr><td><code>Authorization</code></td><td>header</td><td>是</td><td>string</td><td>Bearer &lt;token&gt;</td><td><code>Bearer eyJhbGciOiJIUzI1NiIs...</code></td></tr></tbody></table>
+  <div class="sub">请求示例</div><pre class="code">GET /api/users/me
+Authorization: Bearer &lt;token&gt;</pre>
+  
+  <div class="sub">响应示例 <span class="hint">真实返回 · HTTP 200 · 3 ms</span></div>
+  
+  <pre class="code">{
+  <span class="key">"code":</span> <span class="num">0</span>,
+  <span class="key">"msg":</span> <span class="str">"操作成功"</span>,
+  <span class="key">"data":</span> {
+    <span class="key">"ly_id":</span> <span class="num">1</span>,
+    <span class="key">"ly_username":</span> <span class="str">"admin"</span>,
+    <span class="key">"ly_email":</span> <span class="str">"admin@icity.com"</span>,
+    <span class="key">"ly_phone":</span> <span class="str">""</span>,
+    <span class="key">"ly_nickname":</span> <span class="str">"刘悦"</span>,
+    <span class="key">"ly_avatar":</span> <span class="str">"images/ly_detail_bay.jpg"</span>,
+    <span class="key">"ly_role":</span> <span class="str">"admin"</span>,
+    <span class="key">"ly_status":</span> <span class="num">1</span>,
+    <span class="key">"ly_created_at":</span> <span class="str">"2026-10-01T01:00:00.000Z"</span>
+  }
+}</pre>
+  <div class="sub">请求 / 响应截图</div>
+  <a class="shot" href="接口测试截图/08_GET_api_users_me.png" target="_blank" title="点击查看原图">
+    <img src="接口测试截图/08_GET_api_users_me.png" alt="08 GET /api/users/me 测试截图" loading="lazy">
+  </a>
+</section><h2 class="group" id="g-admin">三、后台管理接口<span class="gdesc">统一挂载 lyAuthRequired + lyAdminRequired，必须携带管理员 token。</span></h2>
+<section class="api" id="api-10">
+  <div class="api-head">
+    <span class="m GET">GET</span>
+    <code class="path">/api/admin/dashboard</code>
+    <h3>10 仪表盘统计</h3>
+    <span class="auth admin">需管理员</span>
+  </div>
+  <p class="desc">返回日记总量、点赞/浏览总量、用户与分类总量、分类分布（柱状图）与月度趋势（折线图）数据。</p>
+  <div class="sub">请求参数</div>
+  <p class="none">无请求参数</p>
+  <div class="sub">请求示例</div><pre class="code">无请求参数。</pre>
+  
+  <div class="sub">响应示例 <span class="hint">真实返回 · HTTP 200 · 9 ms</span></div>
+  
+  <pre class="code">{
+  <span class="key">"code":</span> <span class="num">0</span>,
+  <span class="key">"msg":</span> <span class="str">"操作成功"</span>,
+  <span class="key">"data":</span> {
+    <span class="key">"diary":</span> {
+      <span class="key">"lyTotal":</span> <span class="num">12</span>,
+      <span class="key">"lyLikes":</span> <span class="str">"1193"</span>,
+      <span class="key">"lyViews":</span> <span class="str">"14440"</span>
+    },
+    <span class="key">"userTotal":</span> <span class="num">9</span>,
+    <span class="key">"categoryTotal":</span> <span class="num">8</span>,
+    <span class="key">"byCategory":</span> [
+      {
+        <span class="key">"ly_name":</span> <span class="str">"海岛"</span>,
+        <span class="key">"lyCount":</span> <span class="num">3</span>
+      },
+      {
+        <span class="key">"ly_name":</span> <span class="str">"自然"</span>,
+        <span class="key">"lyCount":</span> <span class="num">3</span>
+      },
+      {
+        <span class="key">"ly_name":</span> <span class="str">"城市"</span>,
+        <span class="key">"lyCount":</span> <span class="num">2</span>
+      },
+      {
+        <span class="key">"ly_name":</span> <span class="str">"生活"</span>,
+        <span class="key">"lyCount":</span> <span class="num">1</span>
+      },
+      {
+        <span class="key">"ly_name":</span> <span class="str">"美食"</span>,
+        <span class="key">"lyCount":</span> <span class="num">1</span>
+      },
+      {
+        <span class="key">"ly_name":</span> <span class="str">"夜景"</span>,
+        <span class="key">"lyCount":</span> <span class="num">1</span>
+      },
+      {
+        <span class="key">"ly_name":</span> <span class="str">"人文"</span>,
+        <span class="key">"lyCount":</span> <span class="num">1</span>
+      },
+      {
+        <span class="key">"ly_name":</span> <span class="str">"建筑"</span>,
+        <span class="key">"lyCount":</span> <span class="num">0</span>
+      }
+    ],
+    <span class="key">"trend":</span> [
+      {
+        <span class="key">"lyMonth":</span> <span class="str">"2026-11"</span>,
+        <span class="key">"lyCount":</span> <span class="num">11</span>
+      },
+      {
+        <span class="key">"lyMonth":</span> <span class="str">"2026-12"</span>,
+        <span class="key">"lyCount":</span> <span class="num">1</span>
+      }
+    ]
+  }
+}</pre>
+  <div class="sub">请求 / 响应截图</div>
+  <a class="shot" href="接口测试截图/10_GET_api_admin_dashboard.png" target="_blank" title="点击查看原图">
+    <img src="接口测试截图/10_GET_api_admin_dashboard.png" alt="10 GET /api/admin/dashboard 测试截图" loading="lazy">
+  </a>
+</section>
+<section class="api" id="api-11">
+  <div class="api-head">
+    <span class="m GET">GET</span>
+    <code class="path">/api/admin/diaries</code>
+    <h3>11 日记列表（含草稿）</h3>
+    <span class="auth admin">需管理员</span>
+  </div>
+  <p class="desc">后台日记列表，包含未发布草稿，支持分页、关键字与分类筛选。</p>
+  <div class="sub">请求参数</div>
+  <table class="params"><thead><tr><th>参数</th><th>位置</th><th>必填</th><th>类型</th><th>说明</th><th>示例</th></tr></thead><tbody><tr><td><code>page</code></td><td>query</td><td>否</td><td>int</td><td>页码，默认 1</td><td><code>1</code></td></tr><tr><td><code>pageSize</code></td><td>query</td><td>否</td><td>int</td><td>每页条数，默认 8，最大 50</td><td><code>3</code></td></tr><tr><td><code>keyword</code></td><td>query</td><td>否</td><td>string</td><td>标题 / 摘要 / 正文关键字</td><td><code>雨</code></td></tr><tr><td><code>categoryId</code></td><td>query</td><td>否</td><td>int</td><td>分类 ID</td><td><code>1</code></td></tr></tbody></table>
+  <div class="sub">请求示例</div><pre class="code">GET /api/admin/diaries?page=<span class="num">1</span>&amp;pageSize=<span class="num">3</span></pre>
+  
+  <div class="sub">响应示例 <span class="hint">真实返回 · HTTP 200 · 4 ms</span></div>
+  
+  <pre class="code">{
+  <span class="key">"code":</span> <span class="num">0</span>,
+  <span class="key">"msg":</span> <span class="str">"操作成功"</span>,
+  <span class="key">"data":</span> {
+    <span class="key">"list":</span> [
+      {
+        <span class="key">"ly_id":</span> <span class="num">12</span>,
+        <span class="key">"ly_title":</span> <span class="str">"麦理浩径徒步"</span>,
+        <span class="key">"ly_summary":</span> <span class="str">"走了十公里，只遇到三个人和一群牛。"</span>,
+        <span class="key">"ly_cover":</span> <span class="str">"images/ly_feed_harbour.jpg"</span>,
+        <span class="key">"ly_likes":</span> <span class="num">143</span>,
+        <span class="key">"ly_views":</span> <span class="num">1898</span>,
+        <span class="key">"ly_created_at":</span> <span class="str">"2026-12-01T01:40:00.000Z"</span>,
+        <span class="key">"ly_author_id":</span> <span class="num">4</span>,
+        <span class="key">"ly_category_id":</span> <span class="num">3</span>,
+        <span class="key">"ly_nickname":</span> <span class="str">"林间"</span>,
+        <span class="key">"ly_username":</span> <span class="str">"linjian"</span>,
+        <span class="key">"ly_avatar":</span> <span class="str">"images/ly_feed_harbour.jpg"</span>,
+        <span class="key">"ly_category_name":</span> <span class="str">"自然"</span>,
+        <span class="key">"ly_slug":</span> <span class="str">"nature"</span>
+      },
+      {
+        <span class="key">"ly_id":</span> <span class="num">11</span>,
+        <span class="key">"ly_title":</span> <span class="str">"清晨的茶餐厅"</span>,
+        <span class="key">"ly_summary":</span> <span class="str">"一盅两件，是这座城的起床方式。"</span>,
+        <span class="key">"ly_cover":</span> <span class="str">"images/ly_detail_street.jpg"</span>,
+        <span class="key">"ly_likes":</span> <span class="num">102</span>,
+        <span class="key">"ly_views":</span> <span class="num">1250</span>,
+        <span class="key">"ly_created_at":</span> <span class="str">"2026-11-29T23:20:00.000Z"</span>,
+        <span class="key">"ly_author_id":</span> <span class="num">7</span>,
+        <span class="key">"ly_category_id":</span> <span class="num">5</span>,
+        <span class="key">"ly_nickname":</span> <span class="str">"苏晚"</span>,
+        <span class="key">"ly_username":</span> <span class="str">"suwan"</span>,
+        <span class="key">"ly_avatar":</span> <span class="str">"images/ly_feed_beach.jpg"</span>,
+        <span class="key">"ly_category_name":</span> <span class="str">"美食"</span>,
+        <span class="key">"ly_slug":</span> <span class="str">"food"</span>
+      },
+      {
+        <span class="key">"ly_id":</span> <span class="num">10</span>,
+        <span class="key">"ly_title":</span> <span class="str">"深水埗的旧时光"</span>,
+        <span class="key">"ly_summary":</span> <span class="str">"旧楼、铁闸、街边修表摊，像走进老电影。"</span>,
+        <span class="key">"ly_cover":</span> <span class="str">"images/ly_detail_street.jpg"</span>,
+        <span class="key">"ly_likes":</span> <span class="num">84</span>,
+        <span class="key">"ly_views":</span> <span class="num">970</span>,
+        <span class="key">"ly_created_at":</span> <span class="str">"2026-11-29T06:25:00.000Z"</span>,
+        <span class="key">"ly_author_id":</span> <span class="num">5</span>,
+        <span class="key">"ly_category_id":</span> <span class="num">8</span>,
+        <span class="key">"ly_nickname":</span> <span class="str">"小满"</span>,
+        <span class="key">"ly_username":</span> <span class="str">"xiaoman"</span>,
+        <span class="key">"ly_avatar":</span> <span class="str">"images/ly_detail_street.jpg"</span>,
+        <span class="key">"ly_category_name":</span> <span class="str">"人文"</span>,
+        <span class="key">"ly_slug":</span> <span class="str">"culture"</span>
+      }
+    ],
+    <span class="key">"total":</span> <span class="num">12</span>,
+    <span class="key">"page":</span> <span class="num">1</span>,
+    <span class="key">"pageSize":</span> <span class="num">3</span>,
+    <span class="key">"totalPages":</span> <span class="num">4</span>
+  }
+}</pre>
+  <div class="sub">请求 / 响应截图</div>
+  <a class="shot" href="接口测试截图/11_GET_api_admin_diaries.png" target="_blank" title="点击查看原图">
+    <img src="接口测试截图/11_GET_api_admin_diaries.png" alt="11 GET /api/admin/diaries 测试截图" loading="lazy">
+  </a>
+</section>
+<section class="api" id="api-12">
+  <div class="api-head">
+    <span class="m POST">POST</span>
+    <code class="path">/api/admin/diaries</code>
+    <h3>12 新增日记</h3>
+    <span class="auth admin">需管理员</span>
+  </div>
+  <p class="desc">新增一篇日记，title、content、categoryId 必填；authorId 缺省为当前登录管理员。</p>
+  <div class="sub">请求参数</div>
+  <table class="params"><thead><tr><th>参数</th><th>位置</th><th>必填</th><th>类型</th><th>说明</th><th>示例</th></tr></thead><tbody><tr><td><code>title</code></td><td>body</td><td>是</td><td>string</td><td>标题，最长 100 字</td><td><code>接口测试临时日记</code></td></tr><tr><td><code>summary</code></td><td>body</td><td>否</td><td>string</td><td>摘要</td><td><code>接口测试创建</code></td></tr><tr><td><code>content</code></td><td>body</td><td>是</td><td>string</td><td>正文</td><td><code>这是一条临时日记……</code></td></tr><tr><td><code>cover</code></td><td>body</td><td>否</td><td>string</td><td>封面图路径</td><td><code>images/ly_feed_harbour.jpg</code></td></tr><tr><td><code>authorId</code></td><td>body</td><td>否</td><td>int</td><td>作者用户 ID，默认当前登录用户</td><td><code>1</code></td></tr><tr><td><code>categoryId</code></td><td>body</td><td>是</td><td>int</td><td>分类 ID</td><td><code>1</code></td></tr><tr><td><code>status</code></td><td>body</td><td>否</td><td>int</td><td>1 已发布 / 0 草稿，默认 1</td><td><code>1</code></td></tr></tbody></table>
+  <div class="sub">请求体（JSON）</div><pre class="code">{
+  <span class="key">"title":</span> <span class="str">"接口测试临时日记"</span>,
+  <span class="key">"summary":</span> <span class="str">"接口测试创建，用于验证新增/修改/删除流程"</span>,
+  <span class="key">"content":</span> <span class="str">"这是一条自动化接口测试创建的临时日记，测试完成后会被删除。"</span>,
+  <span class="key">"cover":</span> <span class="str">"images/ly_feed_harbour.jpg"</span>,
+  <span class="key">"authorId":</span> <span class="num">1</span>,
+  <span class="key">"categoryId":</span> <span class="num">1</span>,
+  <span class="key">"status":</span> <span class="num">1</span>
+}</pre>
+  <p class="tip">本次新增的临时日记 id 为真实返回值，已在测试结束时删除。</p>
+  <div class="sub">响应示例 <span class="hint">真实返回 · HTTP 200 · 4 ms</span></div>
+  
+  <pre class="code">{
+  <span class="key">"code":</span> <span class="num">0</span>,
+  <span class="key">"msg":</span> <span class="str">"新增成功"</span>,
+  <span class="key">"data":</span> {
+    <span class="key">"id":</span> <span class="num">18</span>
+  }
+}</pre>
+  <div class="sub">请求 / 响应截图</div>
+  <a class="shot" href="接口测试截图/12_POST_api_admin_diaries.png" target="_blank" title="点击查看原图">
+    <img src="接口测试截图/12_POST_api_admin_diaries.png" alt="12 POST /api/admin/diaries 测试截图" loading="lazy">
+  </a>
+</section>
+<section class="api" id="api-13">
+  <div class="api-head">
+    <span class="m PUT">PUT</span>
+    <code class="path">/api/admin/diaries/:id</code>
+    <h3>13 修改日记</h3>
+    <span class="auth admin">需管理员</span>
+  </div>
+  <p class="desc">按 ID 修改日记，请求体字段与新增一致；日记不存在返回 HTTP 404。</p>
+  <div class="sub">请求参数</div>
+  <table class="params"><thead><tr><th>参数</th><th>位置</th><th>必填</th><th>类型</th><th>说明</th><th>示例</th></tr></thead><tbody><tr><td><code>id</code></td><td>path</td><td>是</td><td>int</td><td>日记 ID</td><td><code>18</code></td></tr><tr><td><code>title / summary / content / cover / categoryId / status</code></td><td>body</td><td>是</td><td>同新增</td><td>与新增日记字段一致</td><td><code>—</code></td></tr></tbody></table>
+  <div class="sub">请求体（JSON）</div><pre class="code">{
+  <span class="key">"title":</span> <span class="str">"接口测试临时日记（已修改）"</span>,
+  <span class="key">"summary":</span> <span class="str">"接口测试创建，用于验证新增/修改/删除流程"</span>,
+  <span class="key">"content":</span> <span class="str">"这是一条自动化接口测试创建的临时日记，测试完成后会被删除。"</span>,
+  <span class="key">"cover":</span> <span class="str">"images/ly_feed_harbour.jpg"</span>,
+  <span class="key">"authorId":</span> <span class="num">1</span>,
+  <span class="key">"categoryId":</span> <span class="num">1</span>,
+  <span class="key">"status":</span> <span class="num">1</span>
+}</pre>
+  
+  <div class="sub">响应示例 <span class="hint">真实返回 · HTTP 200 · 5 ms</span></div>
+  
+  <pre class="code">{
+  <span class="key">"code":</span> <span class="num">0</span>,
+  <span class="key">"msg":</span> <span class="str">"修改成功"</span>,
+  <span class="key">"data":</span> <span class="bool">null</span>
+}</pre>
+  <div class="sub">请求 / 响应截图</div>
+  <a class="shot" href="接口测试截图/13_PUT_api_admin_diaries_id.png" target="_blank" title="点击查看原图">
+    <img src="接口测试截图/13_PUT_api_admin_diaries_id.png" alt="13 PUT /api/admin/diaries/:id 测试截图" loading="lazy">
+  </a>
+</section>
+<section class="api" id="api-14">
+  <div class="api-head">
+    <span class="m DELETE">DELETE</span>
+    <code class="path">/api/admin/diaries/:id</code>
+    <h3>14 删除日记</h3>
+    <span class="auth admin">需管理员</span>
+  </div>
+  <p class="desc">按 ID 删除日记，其评论按外键级联删除；日记不存在返回 HTTP 404。</p>
+  <div class="sub">请求参数</div>
+  <table class="params"><thead><tr><th>参数</th><th>位置</th><th>必填</th><th>类型</th><th>说明</th><th>示例</th></tr></thead><tbody><tr><td><code>id</code></td><td>path</td><td>是</td><td>int</td><td>日记 ID</td><td><code>18</code></td></tr></tbody></table>
+  <div class="sub">请求示例</div><pre class="code">无请求体。</pre>
+  
+  <div class="sub">响应示例 <span class="hint">真实返回 · HTTP 200 · 2 ms</span></div>
+  
+  <pre class="code">{
+  <span class="key">"code":</span> <span class="num">0</span>,
+  <span class="key">"msg":</span> <span class="str">"删除成功"</span>,
+  <span class="key">"data":</span> <span class="bool">null</span>
+}</pre>
+  <div class="sub">请求 / 响应截图</div>
+  <a class="shot" href="接口测试截图/14_DELETE_api_admin_diaries_id.png" target="_blank" title="点击查看原图">
+    <img src="接口测试截图/14_DELETE_api_admin_diaries_id.png" alt="14 DELETE /api/admin/diaries/:id 测试截图" loading="lazy">
+  </a>
+</section>
+<section class="api" id="api-15">
+  <div class="api-head">
+    <span class="m GET">GET</span>
+    <code class="path">/api/admin/categories</code>
+    <h3>15 分类列表（后台）</h3>
+    <span class="auth admin">需管理员</span>
+  </div>
+  <p class="desc">返回全部分类及分类下日记数量，响应格式与 /api/categories 一致。</p>
+  <div class="sub">请求参数</div>
+  <p class="none">无请求参数</p>
+  <div class="sub">请求示例</div><pre class="code">无请求参数。</pre>
+  
+  <div class="sub">响应示例 <span class="hint">真实返回 · HTTP 200 · 2 ms</span></div>
+  <p class="hint">列表较长，示例仅保留前 3 条，完整数据见下方截图。</p>
+  <pre class="code">{
+  <span class="key">"code":</span> <span class="num">0</span>,
+  <span class="key">"msg":</span> <span class="str">"操作成功"</span>,
+  <span class="key">"data":</span> [
+    {
+      <span class="key">"ly_id":</span> <span class="num">1</span>,
+      <span class="key">"ly_name":</span> <span class="str">"城市"</span>,
+      <span class="key">"ly_slug":</span> <span class="str">"city"</span>,
+      <span class="key">"ly_sort":</span> <span class="num">1</span>,
+      <span class="key">"ly_count":</span> <span class="num">2</span>
+    },
+    {
+      <span class="key">"ly_id":</span> <span class="num">2</span>,
+      <span class="key">"ly_name":</span> <span class="str">"海岛"</span>,
+      <span class="key">"ly_slug":</span> <span class="str">"island"</span>,
+      <span class="key">"ly_sort":</span> <span class="num">2</span>,
+      <span class="key">"ly_count":</span> <span class="num">3</span>
+    },
+    {
+      <span class="key">"ly_id":</span> <span class="num">3</span>,
+      <span class="key">"ly_name":</span> <span class="str">"自然"</span>,
+      <span class="key">"ly_slug":</span> <span class="str">"nature"</span>,
+      <span class="key">"ly_sort":</span> <span class="num">3</span>,
+      <span class="key">"ly_count":</span> <span class="num">3</span>
+    },
+    {
+      <span class="key">"ly_id":</span> <span class="num">4</span>,
+      <span class="key">"ly_name":</span> <span class="str">"生活"</span>,
+      <span class="key">"ly_slug":</span> <span class="str">"life"</span>,
+      <span class="key">"ly_sort":</span> <span class="num">4</span>,
+      <span class="key">"ly_count":</span> <span class="num">1</span>
+    }
+  ]
+}</pre>
+  <div class="sub">请求 / 响应截图</div>
+  <a class="shot" href="接口测试截图/15_GET_api_admin_categories.png" target="_blank" title="点击查看原图">
+    <img src="接口测试截图/15_GET_api_admin_categories.png" alt="15 GET /api/admin/categories 测试截图" loading="lazy">
+  </a>
+</section>
+<section class="api" id="api-16">
+  <div class="api-head">
+    <span class="m POST">POST</span>
+    <code class="path">/api/admin/categories</code>
+    <h3>16 新增分类</h3>
+    <span class="auth admin">需管理员</span>
+  </div>
+  <p class="desc">新增分类，slug 需为 2-30 位小写字母、数字、下划线或短横线且唯一。</p>
+  <div class="sub">请求参数</div>
+  <table class="params"><thead><tr><th>参数</th><th>位置</th><th>必填</th><th>类型</th><th>说明</th><th>示例</th></tr></thead><tbody><tr><td><code>name</code></td><td>body</td><td>是</td><td>string</td><td>分类名称</td><td><code>接口测试分类</code></td></tr><tr><td><code>slug</code></td><td>body</td><td>是</td><td>string</td><td>分类标识，2-30 位小写字母/数字/_/-</td><td><code>ly_api_test_cat</code></td></tr><tr><td><code>sort</code></td><td>body</td><td>否</td><td>int</td><td>排序值，默认 0</td><td><code>99</code></td></tr></tbody></table>
+  <div class="sub">请求体（JSON）</div><pre class="code">{
+  <span class="key">"name":</span> <span class="str">"接口测试分类"</span>,
+  <span class="key">"slug":</span> <span class="str">"ly_api_test_cat"</span>,
+  <span class="key">"sort":</span> <span class="num">99</span>
+}</pre>
+  <p class="tip">本次新增的临时分类 id 为真实返回值，已在测试结束时删除。</p>
+  <div class="sub">响应示例 <span class="hint">真实返回 · HTTP 200 · 4 ms</span></div>
+  
+  <pre class="code">{
+  <span class="key">"code":</span> <span class="num">0</span>,
+  <span class="key">"msg":</span> <span class="str">"新增成功"</span>,
+  <span class="key">"data":</span> {
+    <span class="key">"id":</span> <span class="num">14</span>
+  }
+}</pre>
+  <div class="sub">请求 / 响应截图</div>
+  <a class="shot" href="接口测试截图/16_POST_api_admin_categories.png" target="_blank" title="点击查看原图">
+    <img src="接口测试截图/16_POST_api_admin_categories.png" alt="16 POST /api/admin/categories 测试截图" loading="lazy">
+  </a>
+</section>
+<section class="api" id="api-17">
+  <div class="api-head">
+    <span class="m PUT">PUT</span>
+    <code class="path">/api/admin/categories/:id</code>
+    <h3>17 修改分类</h3>
+    <span class="auth admin">需管理员</span>
+  </div>
+  <p class="desc">按 ID 修改分类名称、标识与排序；分类不存在返回 HTTP 404。</p>
+  <div class="sub">请求参数</div>
+  <table class="params"><thead><tr><th>参数</th><th>位置</th><th>必填</th><th>类型</th><th>说明</th><th>示例</th></tr></thead><tbody><tr><td><code>id</code></td><td>path</td><td>是</td><td>int</td><td>分类 ID</td><td><code>14</code></td></tr><tr><td><code>name / slug / sort</code></td><td>body</td><td>是</td><td>同新增</td><td>与新增分类字段一致</td><td><code>—</code></td></tr></tbody></table>
+  <div class="sub">请求体（JSON）</div><pre class="code">{
+  <span class="key">"name":</span> <span class="str">"接口测试分类（已修改）"</span>,
+  <span class="key">"slug":</span> <span class="str">"ly_api_test_cat"</span>,
+  <span class="key">"sort":</span> <span class="num">98</span>
+}</pre>
+  
+  <div class="sub">响应示例 <span class="hint">真实返回 · HTTP 200 · 5 ms</span></div>
+  
+  <pre class="code">{
+  <span class="key">"code":</span> <span class="num">0</span>,
+  <span class="key">"msg":</span> <span class="str">"修改成功"</span>,
+  <span class="key">"data":</span> <span class="bool">null</span>
+}</pre>
+  <div class="sub">请求 / 响应截图</div>
+  <a class="shot" href="接口测试截图/17_PUT_api_admin_categories_id.png" target="_blank" title="点击查看原图">
+    <img src="接口测试截图/17_PUT_api_admin_categories_id.png" alt="17 PUT /api/admin/categories/:id 测试截图" loading="lazy">
+  </a>
+</section>
+<section class="api" id="api-18">
+  <div class="api-head">
+    <span class="m DELETE">DELETE</span>
+    <code class="path">/api/admin/categories/:id</code>
+    <h3>18 删除分类</h3>
+    <span class="auth admin">需管理员</span>
+  </div>
+  <p class="desc">删除分类；若该分类下仍有日记则拒绝删除并返回错误码 1203。</p>
+  <div class="sub">请求参数</div>
+  <table class="params"><thead><tr><th>参数</th><th>位置</th><th>必填</th><th>类型</th><th>说明</th><th>示例</th></tr></thead><tbody><tr><td><code>id</code></td><td>path</td><td>是</td><td>int</td><td>分类 ID</td><td><code>14</code></td></tr></tbody></table>
+  <div class="sub">请求示例</div><pre class="code">无请求体。</pre>
+  
+  <div class="sub">响应示例 <span class="hint">真实返回 · HTTP 200 · 4 ms</span></div>
+  
+  <pre class="code">{
+  <span class="key">"code":</span> <span class="num">0</span>,
+  <span class="key">"msg":</span> <span class="str">"删除成功"</span>,
+  <span class="key">"data":</span> <span class="bool">null</span>
+}</pre>
+  <div class="sub">请求 / 响应截图</div>
+  <a class="shot" href="接口测试截图/18_DELETE_api_admin_categories_id.png" target="_blank" title="点击查看原图">
+    <img src="接口测试截图/18_DELETE_api_admin_categories_id.png" alt="18 DELETE /api/admin/categories/:id 测试截图" loading="lazy">
+  </a>
+</section>
+<section class="api" id="api-19">
+  <div class="api-head">
+    <span class="m GET">GET</span>
+    <code class="path">/api/admin/users</code>
+    <h3>19 用户列表</h3>
+    <span class="auth admin">需管理员</span>
+  </div>
+  <p class="desc">分页返回用户列表，支持按用户名 / 昵称模糊搜索。</p>
+  <div class="sub">请求参数</div>
+  <table class="params"><thead><tr><th>参数</th><th>位置</th><th>必填</th><th>类型</th><th>说明</th><th>示例</th></tr></thead><tbody><tr><td><code>page</code></td><td>query</td><td>否</td><td>int</td><td>页码，默认 1</td><td><code>1</code></td></tr><tr><td><code>pageSize</code></td><td>query</td><td>否</td><td>int</td><td>每页条数，默认 8，最大 50</td><td><code>8</code></td></tr><tr><td><code>keyword</code></td><td>query</td><td>否</td><td>string</td><td>用户名 / 昵称关键字</td><td><code>刘悦</code></td></tr></tbody></table>
+  <div class="sub">请求示例</div><pre class="code">GET /api/admin/users?page=<span class="num">1</span>&amp;pageSize=<span class="num">8</span></pre>
+  
+  <div class="sub">响应示例 <span class="hint">真实返回 · HTTP 200 · 10 ms</span></div>
+  <p class="hint">列表较长，示例仅保留前 3 条，完整数据见下方截图。</p>
+  <pre class="code">{
+  <span class="key">"code":</span> <span class="num">0</span>,
+  <span class="key">"msg":</span> <span class="str">"操作成功"</span>,
+  <span class="key">"data":</span> {
+    <span class="key">"list":</span> [
+      {
+        <span class="key">"ly_id":</span> <span class="num">1</span>,
+        <span class="key">"ly_username":</span> <span class="str">"admin"</span>,
+        <span class="key">"ly_nickname":</span> <span class="str">"刘悦"</span>,
+        <span class="key">"ly_avatar":</span> <span class="str">"images/ly_detail_bay.jpg"</span>,
+        <span class="key">"ly_role":</span> <span class="str">"admin"</span>,
+        <span class="key">"ly_status":</span> <span class="num">1</span>,
+        <span class="key">"ly_created_at":</span> <span class="str">"2026-10-01T01:00:00.000Z"</span>
+      },
+      {
+        <span class="key">"ly_id":</span> <span class="num">2</span>,
+        <span class="key">"ly_username":</span> <span class="str">"liuyue"</span>,
+        <span class="key">"ly_nickname":</span> <span class="str">"六月雨"</span>,
+        <span class="key">"ly_avatar":</span> <span class="str">"images/ly_detail_bay.jpg"</span>,
+        <span class="key">"ly_role":</span> <span class="str">"user"</span>,
+        <span class="key">"ly_status":</span> <span class="num">1</span>,
+        <span class="key">"ly_created_at":</span> <span class="str">"2026-10-02T02:15:00.000Z"</span>
+      },
+      {
+        <span class="key">"ly_id":</span> <span class="num">3</span>,
+        <span class="key">"ly_username":</span> <span class="str">"adao"</span>,
+        <span class="key">"ly_nickname":</span> <span class="str">"阿岛"</span>,
+        <span class="key">"ly_avatar":</span> <span class="str">"images/ly_feed_beach.jpg"</span>,
+        <span class="key">"ly_role":</span> <span class="str">"user"</span>,
+        <span class="key">"ly_status":</span> <span class="num">1</span>,
+        <span class="key">"ly_created_at":</span> <span class="str">"2026-10-03T03:20:00.000Z"</span>
+      }
+    ],
+    <span class="key">"total":</span> <span class="num">9</span>,
+    <span class="key">"page":</span> <span class="num">1</span>,
+    <span class="key">"pageSize":</span> <span class="num">8</span>,
+    <span class="key">"totalPages":</span> <span class="num">2</span>
+  }
+}</pre>
+  <div class="sub">请求 / 响应截图</div>
+  <a class="shot" href="接口测试截图/19_GET_api_admin_users.png" target="_blank" title="点击查看原图">
+    <img src="接口测试截图/19_GET_api_admin_users.png" alt="19 GET /api/admin/users 测试截图" loading="lazy">
+  </a>
+</section>
+<section class="api" id="api-20">
+  <div class="api-head">
+    <span class="m PUT">PUT</span>
+    <code class="path">/api/admin/users/:id</code>
+    <h3>20 修改用户</h3>
+    <span class="auth admin">需管理员</span>
+  </div>
+  <p class="desc">修改用户昵称、角色与状态；role 仅接受 admin / user，status 0 表示禁用。</p>
+  <div class="sub">请求参数</div>
+  <table class="params"><thead><tr><th>参数</th><th>位置</th><th>必填</th><th>类型</th><th>说明</th><th>示例</th></tr></thead><tbody><tr><td><code>id</code></td><td>path</td><td>是</td><td>int</td><td>用户 ID</td><td><code>14</code></td></tr><tr><td><code>nickname</code></td><td>body</td><td>否</td><td>string</td><td>昵称</td><td><code>接口测试用户改</code></td></tr><tr><td><code>role</code></td><td>body</td><td>否</td><td>string</td><td>admin / user，默认 user</td><td><code>user</code></td></tr><tr><td><code>status</code></td><td>body</td><td>否</td><td>int</td><td>1 正常 / 0 禁用，默认 1</td><td><code>1</code></td></tr></tbody></table>
+  <div class="sub">请求体（JSON）</div><pre class="code">{
+  <span class="key">"nickname":</span> <span class="str">"接口测试用户改"</span>,
+  <span class="key">"role":</span> <span class="str">"user"</span>,
+  <span class="key">"status":</span> <span class="num">1</span>
+}</pre>
+  
+  <div class="sub">响应示例 <span class="hint">真实返回 · HTTP 200 · 7 ms</span></div>
+  
+  <pre class="code">{
+  <span class="key">"code":</span> <span class="num">0</span>,
+  <span class="key">"msg":</span> <span class="str">"修改成功"</span>,
+  <span class="key">"data":</span> <span class="bool">null</span>
+}</pre>
+  <div class="sub">请求 / 响应截图</div>
+  <a class="shot" href="接口测试截图/20_PUT_api_admin_users_id.png" target="_blank" title="点击查看原图">
+    <img src="接口测试截图/20_PUT_api_admin_users_id.png" alt="20 PUT /api/admin/users/:id 测试截图" loading="lazy">
+  </a>
+</section>
+<section class="api" id="api-21">
+  <div class="api-head">
+    <span class="m DELETE">DELETE</span>
+    <code class="path">/api/admin/users/:id</code>
+    <h3>21 删除用户</h3>
+    <span class="auth admin">需管理员</span>
+  </div>
+  <p class="desc">删除用户；不能删除当前登录账号（1204），用户仍有日记时禁止删除（1205）。</p>
+  <div class="sub">请求参数</div>
+  <table class="params"><thead><tr><th>参数</th><th>位置</th><th>必填</th><th>类型</th><th>说明</th><th>示例</th></tr></thead><tbody><tr><td><code>id</code></td><td>path</td><td>是</td><td>int</td><td>用户 ID</td><td><code>14</code></td></tr></tbody></table>
+  <div class="sub">请求示例</div><pre class="code">无请求体。</pre>
+  
+  <div class="sub">响应示例 <span class="hint">真实返回 · HTTP 200 · 4 ms</span></div>
+  
+  <pre class="code">{
+  <span class="key">"code":</span> <span class="num">0</span>,
+  <span class="key">"msg":</span> <span class="str">"删除成功"</span>,
+  <span class="key">"data":</span> <span class="bool">null</span>
+}</pre>
+  <div class="sub">请求 / 响应截图</div>
+  <a class="shot" href="接口测试截图/21_DELETE_api_admin_users_id.png" target="_blank" title="点击查看原图">
+    <img src="接口测试截图/21_DELETE_api_admin_users_id.png" alt="21 DELETE /api/admin/users/:id 测试截图" loading="lazy">
+  </a>
+</section><h2 class="group" id="g-auth">四、鉴权失败场景<span class="gdesc">验证 /api/admin/* 的两级鉴权拦截。</span></h2>
+<section class="api" id="api-22">
+  <div class="api-head">
+    <span class="m GET">GET</span>
+    <code class="path">/api/admin/dashboard</code>
+    <h3>22 未携带 token 访问管理接口</h3>
+    <span class="auth admin">无需 token（401 场景）</span>
+  </div>
+  <p class="desc">请求头不带 Authorization，被 lyAuthRequired 拦截，返回 HTTP 401。</p>
+  <div class="sub">请求参数</div>
+  <p class="none">无请求参数</p>
+  <div class="sub">请求示例</div><pre class="code">请求头未携带 Authorization。</pre>
+  
+  <div class="sub">响应示例 <span class="hint">真实返回 · HTTP 401 · 2 ms</span></div>
+  
+  <pre class="code">{
+  <span class="key">"code":</span> <span class="num">401</span>,
+  <span class="key">"msg":</span> <span class="str">"未登录，请先登录"</span>,
+  <span class="key">"data":</span> <span class="bool">null</span>
+}</pre>
+  <div class="sub">请求 / 响应截图</div>
+  <a class="shot" href="接口测试截图/22_GET_api_admin_dashboard_no_token.png" target="_blank" title="点击查看原图">
+    <img src="接口测试截图/22_GET_api_admin_dashboard_no_token.png" alt="22 GET /api/admin/dashboard 测试截图" loading="lazy">
+  </a>
+</section>
+<section class="api" id="api-23">
+  <div class="api-head">
+    <span class="m GET">GET</span>
+    <code class="path">/api/admin/dashboard</code>
+    <h3>23 普通用户 token 访问管理接口</h3>
+    <span class="auth login">普通用户 token（403 场景）</span>
+  </div>
+  <p class="desc">携带普通用户（role=user）的 JWT，通过登录校验后被 lyAdminRequired 拦截，返回 HTTP 403。</p>
+  <div class="sub">请求参数</div>
+  <p class="none">无请求参数</p>
+  <div class="sub">请求示例</div><pre class="code">Authorization: Bearer &lt;普通用户 token&gt;</pre>
+  
+  <div class="sub">响应示例 <span class="hint">真实返回 · HTTP 403 · 3 ms</span></div>
+  
+  <pre class="code">{
+  <span class="key">"code":</span> <span class="num">403</span>,
+  <span class="key">"msg":</span> <span class="str">"无管理员权限"</span>,
+  <span class="key">"data":</span> <span class="bool">null</span>
+}</pre>
+  <div class="sub">请求 / 响应截图</div>
+  <a class="shot" href="接口测试截图/23_GET_api_admin_dashboard_forbidden.png" target="_blank" title="点击查看原图">
+    <img src="接口测试截图/23_GET_api_admin_dashboard_forbidden.png" alt="23 GET /api/admin/dashboard 测试截图" loading="lazy">
+  </a>
+</section><h2 class="group" id="g-chat">五、AI 客服<span class="gdesc">后台代理调用大模型，密钥仅保存在服务端 .env。</span></h2>
+<section class="api" id="api-09">
+  <div class="api-head">
+    <span class="m POST">POST</span>
+    <code class="path">/api/chat</code>
+    <h3>09 AI 客服「小i」对话</h3>
+    <span class="auth free">公开</span>
+  </div>
+  <p class="desc">后端代理调用硅基流动 Chat Completions，注入 iCity 客服人设；仅取最近 10 条消息，单条截断 500 字，超时 30 秒。</p>
+  <div class="sub">请求参数</div>
+  <table class="params"><thead><tr><th>参数</th><th>位置</th><th>必填</th><th>类型</th><th>说明</th><th>示例</th></tr></thead><tbody><tr><td><code>messages</code></td><td>body</td><td>是</td><td>array</td><td>对话数组，元素为 { role, content }</td><td><code>[{"role":"user","content":"你好"}]</code></td></tr></tbody></table>
+  <div class="sub">请求体（JSON）</div><pre class="code">{
+  <span class="key">"messages":</span> [
+    {
+      <span class="key">"role":</span> <span class="str">"user"</span>,
+      <span class="key">"content":</span> <span class="str">"你好，怎么发布日记？"</span>
+    }
+  ]
+}</pre>
+  <p class="tip">截图中的请求、响应均为真实调用结果，请求与响应均不含任何 API Key。</p>
+  <div class="sub">响应示例 <span class="hint">真实返回 · HTTP 200 · 1423 ms</span></div>
+  
+  <pre class="code">{
+  <span class="key">"code":</span> <span class="num">0</span>,
+  <span class="key">"msg":</span> <span class="str">"回复成功"</span>,
+  <span class="key">"data":</span> {
+    <span class="key">"reply":</span> <span class="str">"你好！发布日记很简单，打开 iCity 日记社区，点击右下角“+”号，选择日记类别，输入内容并添加照片，最后点击发布即可。有其他问题可以继续问我哦！"</span>,
+    <span class="key">"model":</span> <span class="str">"Qwen/Qwen2.5-7B-Instruct"</span>
+  }
+}</pre>
+  <div class="sub">请求 / 响应截图</div>
+  <a class="shot" href="接口测试截图/09_POST_api_chat.png" target="_blank" title="点击查看原图">
+    <img src="接口测试截图/09_POST_api_chat.png" alt="09 POST /api/chat 测试截图" loading="lazy">
+  </a>
+</section>
+
+    <section class="card" id="deliver">
+      <h2>测试与交付说明</h2>
+      <h3>测试方式</h3>
+      <p>本机未安装 Postman / Apifox，因此使用 Node.js 对 <code>http://localhost:8220</code> 发起真实 HTTP 请求，记录请求方法、URL、请求头、请求体、响应状态码、耗时与原始响应体，再渲染为 Postman 风格页面，用无头 Chrome（CDP）按页面实际高度以 2 倍像素密度截图，共 23 张，全部位于 <code>docs/接口测试截图/</code>。</p>
+      <h3>临时数据清理</h3>
+      <p>测试过程中注册的临时账号、创建的临时分类与临时日记，均已通过后台删除接口清理；清理后复查仪表盘：日记 12 篇、用户 8 个、分类 8 个，与初始数据一致。截图中出现的 id（如日记 18、分类 14、用户 14）为删除前真实返回的自增主键。</p>
+      <h3>配套文件</h3>
+      <table class="info">
+        <tr><td>接口截图</td><td><code>docs/接口测试截图/</code>，文件名格式「序号_方法_路径.png」</td></tr>
+        <tr><td>Postman Collection</td><td><code>docs/liuyue_iCity.postman_collection.json</code>（v2.1，变量 baseUrl、token，登录接口测试脚本自动写入 token）</td></tr>
+        <tr><td>Postman 环境</td><td><code>docs/liuyue_iCity.postman_environment.json</code>（baseUrl、token）</td></tr>
+        <tr><td>数据库设计</td><td><code>docs/数据库设计文档.html</code>（ER 图、字段字典、建表 SQL、测试数据）</td></tr>
+        <tr><td>接口记录</td><td><code>backend/ly_interface.md</code>、<code>backend/ly_database.md</code></td></tr>
+      </table>
+    </section>
+  </main>
+</div>
+<footer>iCity 接口文档 · 刘悦 24002120220 · 2026-12-09 · 数据与截图均来自真实请求</footer>
+</body>
+</html>

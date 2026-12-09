@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!--
+  姓名：刘悦 | 学号：24002120220
+  时间：2026-12-07 | 大模型：DeepSeek-V4.1-Flash
+  功能：iCity 阶段2 数据库设计文档（实体设计、ER 图、字段字典、建表 SQL、测试数据）
+-->
+<title>刘悦-数据库设计文档-iCity</title>
+<style>
+  :root{
+    --ink:#1f2733; --muted:#5b6674; --line:#d8dee7; --line-soft:#eaeef4;
+    --accent:#3b6fd4; --accent-soft:#eef3fb; --bg:#f5f7fa; --code-bg:#f7f9fc;
+    --pk:#b8860b; --fk:#2f6fd0; --uk:#7a5bb5;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; padding:0 0 60px; background:var(--bg); color:var(--ink);
+    font-family:"PingFang SC","Microsoft YaHei","Hiragino Sans GB","Helvetica Neue",Arial,sans-serif;
+    font-size:14px; line-height:1.75; -webkit-font-smoothing:antialiased;
+  }
+  .page{max-width:1060px; margin:0 auto; background:#fff; padding:52px 60px 64px;
+        box-shadow:0 2px 24px rgba(31,39,51,.06); border-radius:4px;}
+  header{border-bottom:2px solid var(--ink); padding-bottom:22px; margin-bottom:8px;}
+  header h1{margin:0 0 10px; font-size:27px; letter-spacing:.5px; font-weight:700;}
+  header .sub{color:var(--muted); font-size:13px;}
+  header .sub span{margin-right:18px; display:inline-block;}
+  .meta{margin:16px 0 0; font-size:12.5px; color:var(--muted);}
+  h2{font-size:18px; margin:44px 0 14px; padding-left:11px; border-left:4px solid var(--accent); line-height:1.3;}
+  h3{font-size:15px; margin:28px 0 10px; color:var(--ink);}
+  p{margin:10px 0;}
+  .lead{color:var(--muted);}
+  /* 概览卡片 */
+  .cards{display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin:22px 0 6px;}
+  .card{background:var(--accent-soft); border:1px solid #dce6f6; border-radius:8px; padding:14px 16px;}
+  .card b{display:block; font-size:20px; color:var(--accent); line-height:1.3;}
+  .card span{font-size:12.5px; color:var(--muted);}
+  /* 表格 */
+  table{width:100%; border-collapse:collapse; margin:14px 0; font-size:13px;}
+  th,td{border:1px solid var(--line); padding:8px 10px; text-align:left; vertical-align:top;}
+  th{background:#f2f5fa; font-weight:600; color:#33404f; white-space:nowrap;}
+  td code,th code{background:#eef1f6; border-radius:3px; padding:1px 5px; font-size:12px;
+                  font-family:Consolas,"Courier New",monospace; color:#2b3a4d;}
+  tbody tr:nth-child(even){background:#fbfcfe;}
+  .tag{display:inline-block; font-size:11px; line-height:1.6; padding:0 6px; border-radius:3px;
+       border:1px solid; font-weight:600;}
+  .tag-pk{color:var(--pk); border-color:#e3cd8a; background:#fdf7e6;}
+  .tag-fk{color:var(--fk); border-color:#c2d5f3; background:#eef4fd;}
+  .tag-uk{color:var(--uk); border-color:#d6c9ee; background:#f4effc;}
+  .tag-no{color:#8a94a3; border-color:#e2e6ec; background:#f6f7f9;}
+  /* 代码块 */
+  pre{background:var(--code-bg); border:1px solid var(--line-soft); border-left:3px solid var(--accent);
+      border-radius:6px; padding:14px 16px; overflow-x:auto; margin:12px 0;
+      font-family:Consolas,"Courier New",monospace; font-size:12.5px; line-height:1.65; color:#2b3a4d;}
+  pre .c{color:#7c8899;}
+  /* ER 图 */
+  .er-wrap{background:#fbfcfe; border:1px solid var(--line-soft); border-radius:10px; padding:8px 4px 0; margin:16px 0;}
+  .er-wrap svg{display:block; width:100%; height:auto;}
+  .legend{display:flex; gap:20px; flex-wrap:wrap; font-size:12px; color:var(--muted); padding:0 16px 14px;}
+  .legend i{display:inline-block; width:10px; height:10px; border-radius:2px; margin-right:5px; vertical-align:-1px;}
+  .note{background:#fffdf4; border:1px solid #f0e6c8; border-radius:6px; padding:12px 16px; font-size:13px; color:#5a5232;}
+  footer{margin-top:48px; padding-top:18px; border-top:1px solid var(--line); font-size:12px; color:var(--muted);}
+  @media print{
+    body{background:#fff; padding:0;}
+    .page{box-shadow:none; max-width:none; padding:0 8mm;}
+    h2{page-break-after:avoid;}
+    table,pre{page-break-inside:avoid;}
+    .er-wrap{page-break-inside:avoid;}
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+<header>
+  <h1>iCity 我的日记 —— 数据库设计文档</h1>
+  <div class="sub">
+    <span>阶段 2 · 数据与接口设计</span>
+    <span>路径 A：本机 MySQL 建库建表并导出 SQL</span>
+  </div>
+  <div class="meta">姓名：刘悦 &nbsp;|&nbsp; 学号：24002120220 &nbsp;|&nbsp; 时间：2026-12-07 &nbsp;|&nbsp; 数据库：ly_icity &nbsp;|&nbsp; MySQL 8.0.30 &nbsp;|&nbsp; 字符集：utf8mb4</div>
+</header>
+
+<h2>一、设计概述</h2>
+<p class="lead">
+  iCity 是一个移动端日记分享站点，核心业务是「用户写日记 → 按分类浏览 → 查看详情 → 评论互动」。
+  据此抽象出 4 个实体：<b>用户</b>、<b>分类</b>、<b>日记（内容）</b>、<b>评论</b>，满足考核要求「不少于 3 个实体」。
+</p>
+<div class="cards">
+  <div class="card"><b>4</b><span>实体（表）</span></div>
+  <div class="card"><b>5</b><span>外键关系</span></div>
+  <div class="card"><b>44</b><span>测试数据（条）</span></div>
+  <div class="card"><b>utf8mb4</b><span>字符集 / InnoDB</span></div>
+</div>
+
+<h3>1.1 设计规范</h3>
+<table>
+  <thead><tr><th style="width:130px">规范项</th><th>说明</th></tr></thead>
+  <tbody>
+    <tr><td>命名前缀</td><td>所有表名、字段名统一以 <code>ly_</code> 开头，符合项目 AGENTS.md 约定</td></tr>
+    <tr><td>主键</td><td>统一使用 <code>ly_id</code>，<code>INT UNSIGNED AUTO_INCREMENT</code> 自增代理主键</td></tr>
+    <tr><td>外键</td><td>统一命名为 <code>ly_&lt;被引用实体&gt;_id</code>，如 <code>ly_author_id</code>、<code>ly_category_id</code></td></tr>
+    <tr><td>时间字段</td><td><code>ly_created_at</code> 默认 <code>CURRENT_TIMESTAMP</code>；<code>ly_updated_at</code> 追加 <code>ON UPDATE</code></td></tr>
+    <tr><td>状态字段</td><td>用 <code>TINYINT</code>（1 有效 / 0 无效）软删除与上下架，避免物理删除导致关联断裂</td></tr>
+    <tr><td>存储引擎</td><td>InnoDB，支持事务与外键约束；字符集 utf8mb4，可存 Emoji</td></tr>
+    <tr><td>索引</td><td>外键字段、<code>ly_created_at</code> 建普通索引，支撑列表分页与排序</td></tr>
+  </tbody>
+</table>
+
+<h2>二、实体关系图（ER 图）</h2>
+<p class="lead">下图为 4 个实体及其关系，标注了主键（PK）、外键（FK）、唯一键（UK）与基数。</p>
+<div class="er-wrap">
+<svg viewBox="0 0 1060 620" xmlns="http://www.w3.org/2000/svg" font-family="PingFang SC, Microsoft YaHei, Arial, sans-serif">
+  <defs>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#8b98a8"/>
+    </marker>
+  </defs>
+
+  <!-- 关系线（先画线，后画框，避免线压住框） -->
+  <!-- user -> diary -->
+  <path d="M 280 150 L 340 150 L 340 250 L 400 250" fill="none" stroke="#8b98a8" stroke-width="1.6" marker-end="url(#ar)"/>
+  <!-- category -> diary -->
+  <path d="M 280 497 L 340 497 L 340 320 L 400 320" fill="none" stroke="#8b98a8" stroke-width="1.6" marker-end="url(#ar)"/>
+  <!-- diary -> comment -->
+  <path d="M 670 281 L 770 281" fill="none" stroke="#8b98a8" stroke-width="1.6" marker-end="url(#ar)"/>
+  <!-- user -> comment（评论人，走顶部绕行） -->
+  <path d="M 155 70 L 155 36 L 895 36 L 895 190" fill="none" stroke="#8b98a8" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#ar)"/>
+  <!-- comment 自关联 -->
+  <path d="M 860 372 L 860 412 L 950 412 L 950 372" fill="none" stroke="#8b98a8" stroke-width="1.6" marker-end="url(#ar)"/>
+
+  <!-- 基数标注 -->
+  <text x="286" y="143" font-size="12" fill="#5b6674" font-weight="600">1</text>
+  <text x="386" y="243" font-size="12" fill="#5b6674" font-weight="600">N</text>
+  <text x="286" y="490" font-size="12" fill="#5b6674" font-weight="600">1</text>
+  <text x="386" y="313" font-size="12" fill="#5b6674" font-weight="600">N</text>
+  <text x="676" y="274" font-size="12" fill="#5b6674" font-weight="600">1</text>
+  <text x="750" y="274" font-size="12" fill="#5b6674" font-weight="600">N</text>
+  <text x="163" y="60" font-size="12" fill="#5b6674" font-weight="600">1</text>
+  <text x="903" y="182" font-size="12" fill="#5b6674" font-weight="600">N</text>
+  <text x="905" y="432" font-size="11.5" fill="#5b6674" text-anchor="middle">回复 1 : N</text>
+
+  <!-- 关系名 -->
+  <text x="310" y="200" font-size="11.5" fill="#7c8899" text-anchor="middle">发布</text>
+  <text x="310" y="412" font-size="11.5" fill="#7c8899" text-anchor="middle">归属</text>
+  <text x="720" y="272" font-size="11.5" fill="#7c8899" text-anchor="middle">评论</text>
+  <text x="525" y="28" font-size="11.5" fill="#7c8899" text-anchor="middle">发表（评论人）</text>
+
+  <!-- 用户表 -->
+  <g>
+    <rect x="30" y="70" width="250" height="160" rx="8" fill="#ffffff" stroke="#d5dbe3" stroke-width="1.4"/>
+    <rect x="30" y="70" width="250" height="18" rx="8" fill="#eef3fb"/>
+    <rect x="30" y="86" width="250" height="20" fill="#eef3fb"/>
+    <line x1="30" y1="106" x2="280" y2="106" stroke="#dfe5ee"/>
+    <text x="44" y="92" font-size="12.5" font-weight="700" fill="#2b3a4d">用户表 ly_user</text>
+    <text x="44" y="130" font-size="12" fill="#3c4757">ly_id</text>
+    <text x="268" y="130" font-size="10.5" fill="#b8860b" text-anchor="end" font-weight="700">PK</text>
+    <text x="44" y="154" font-size="12" fill="#3c4757">ly_username</text>
+    <text x="268" y="154" font-size="10.5" fill="#7a5bb5" text-anchor="end" font-weight="700">UK</text>
+    <text x="44" y="178" font-size="12" fill="#3c4757">ly_email / ly_phone</text>
+    <text x="44" y="202" font-size="12" fill="#3c4757">ly_nickname / ly_role</text>
+    <text x="44" y="222" font-size="11" fill="#96a0ae">… 共 10 个字段</text>
+  </g>
+
+  <!-- 分类表 -->
+  <g>
+    <rect x="30" y="430" width="250" height="134" rx="8" fill="#ffffff" stroke="#d5dbe3" stroke-width="1.4"/>
+    <rect x="30" y="430" width="250" height="18" rx="8" fill="#eef3fb"/>
+    <rect x="30" y="446" width="250" height="20" fill="#eef3fb"/>
+    <line x1="30" y1="466" x2="280" y2="466" stroke="#dfe5ee"/>
+    <text x="44" y="452" font-size="12.5" font-weight="700" fill="#2b3a4d">分类表 ly_category</text>
+    <text x="44" y="490" font-size="12" fill="#3c4757">ly_id</text>
+    <text x="268" y="490" font-size="10.5" fill="#b8860b" text-anchor="end" font-weight="700">PK</text>
+    <text x="44" y="514" font-size="12" fill="#3c4757">ly_name</text>
+    <text x="44" y="538" font-size="12" fill="#3c4757">ly_slug</text>
+    <text x="268" y="538" font-size="10.5" fill="#7a5bb5" text-anchor="end" font-weight="700">UK</text>
+    <text x="44" y="558" font-size="11" fill="#96a0ae">… 共 5 个字段</text>
+  </g>
+
+  <!-- 日记表 -->
+  <g>
+    <rect x="400" y="190" width="270" height="182" rx="8" fill="#ffffff" stroke="#c8d4e6" stroke-width="1.6"/>
+    <rect x="400" y="190" width="270" height="18" rx="8" fill="#e4eefc"/>
+    <rect x="400" y="206" width="270" height="20" fill="#e4eefc"/>
+    <line x1="400" y1="226" x2="670" y2="226" stroke="#cfdcef"/>
+    <text x="414" y="212" font-size="12.5" font-weight="700" fill="#22406b">日记表 ly_diary</text>
+    <text x="414" y="250" font-size="12" fill="#3c4757">ly_id</text>
+    <text x="658" y="250" font-size="10.5" fill="#b8860b" text-anchor="end" font-weight="700">PK</text>
+    <text x="414" y="274" font-size="12" fill="#3c4757">ly_title / ly_summary</text>
+    <text x="414" y="298" font-size="12" fill="#3c4757">ly_content</text>
+    <text x="414" y="322" font-size="12" fill="#3c4757">ly_author_id</text>
+    <text x="658" y="322" font-size="10.5" fill="#2f6fd0" text-anchor="end" font-weight="700">FK</text>
+    <text x="414" y="346" font-size="12" fill="#3c4757">ly_category_id</text>
+    <text x="658" y="346" font-size="10.5" fill="#2f6fd0" text-anchor="end" font-weight="700">FK</text>
+    <text x="414" y="366" font-size="11" fill="#96a0ae">… 共 12 个字段</text>
+  </g>
+
+  <!-- 评论表 -->
+  <g>
+    <rect x="770" y="190" width="250" height="182" rx="8" fill="#ffffff" stroke="#d5dbe3" stroke-width="1.4"/>
+    <rect x="770" y="190" width="250" height="18" rx="8" fill="#eef3fb"/>
+    <rect x="770" y="206" width="250" height="20" fill="#eef3fb"/>
+    <line x1="770" y1="226" x2="1020" y2="226" stroke="#dfe5ee"/>
+    <text x="784" y="212" font-size="12.5" font-weight="700" fill="#2b3a4d">评论表 ly_comment</text>
+    <text x="784" y="250" font-size="12" fill="#3c4757">ly_id</text>
+    <text x="1008" y="250" font-size="10.5" fill="#b8860b" text-anchor="end" font-weight="700">PK</text>
+    <text x="784" y="274" font-size="12" fill="#3c4757">ly_diary_id</text>
+    <text x="1008" y="274" font-size="10.5" fill="#2f6fd0" text-anchor="end" font-weight="700">FK</text>
+    <text x="784" y="298" font-size="12" fill="#3c4757">ly_user_id</text>
+    <text x="1008" y="298" font-size="10.5" fill="#2f6fd0" text-anchor="end" font-weight="700">FK</text>
+    <text x="784" y="322" font-size="12" fill="#3c4757">ly_parent_id</text>
+    <text x="1008" y="322" font-size="10.5" fill="#2f6fd0" text-anchor="end" font-weight="700">FK</text>
+    <text x="784" y="346" font-size="12" fill="#3c4757">ly_content / ly_likes</text>
+    <text x="784" y="366" font-size="11" fill="#96a0ae">… 共 8 个字段</text>
+  </g>
+</svg>
+<div class="legend">
+  <span><i style="background:#b8860b"></i>PK 主键</span>
+  <span><i style="background:#2f6fd0"></i>FK 外键</span>
+  <span><i style="background:#7a5bb5"></i>UK 唯一键</span>
+  <span><i style="background:#8b98a8"></i>实线：普通关联</span>
+  <span><i style="background:#8b98a8"></i>虚线：跨表关联（绕行）</span>
+</div>
+</div>
+
+<h2>三、数据表清单</h2>
+<table>
+  <thead><tr><th style="width:150px">表名</th><th style="width:110px">中文名</th><th>职责</th><th style="width:90px">测试数据</th></tr></thead>
+  <tbody>
+    <tr><td><code>ly_user</code></td><td>用户表</td><td>账号、密码（bcrypt）、昵称头像、角色与启用状态</td><td>8 条</td></tr>
+    <tr><td><code>ly_category</code></td><td>分类表</td><td>日记分类（城市 / 海岛 / 自然 …），含排序值</td><td>8 条</td></tr>
+    <tr><td><code>ly_diary</code></td><td>日记表</td><td>日记正文、封面、作者、分类、点赞浏览数与发布状态</td><td>12 条</td></tr>
+    <tr><td><code>ly_comment</code></td><td>评论表</td><td>日记评论，<code>ly_parent_id</code> 自关联实现两级回复</td><td>16 条</td></tr>
+  </tbody>
+</table>
+
+<h2>四、字段字典</h2>
+
+<h3>4.1 ly_user 用户表</h3>
+<table>
+  <thead><tr><th style="width:170px">字段名</th><th style="width:180px">类型</th><th style="width:110px">约束</th><th>说明</th></tr></thead>
+  <tbody>
+    <tr><td><code>ly_id</code></td><td>INT UNSIGNED</td><td><span class="tag tag-pk">PK</span> 自增</td><td>用户 ID</td></tr>
+    <tr><td><code>ly_username</code></td><td>VARCHAR(50)</td><td><span class="tag tag-uk">UK</span> NOT NULL</td><td>登录账号，注册时校验唯一</td></tr>
+    <tr><td><code>ly_email</code></td><td>VARCHAR(100)</td><td>NOT NULL 默认 ''</td><td>邮箱，注册必填，正则校验</td></tr>
+    <tr><td><code>ly_phone</code></td><td>VARCHAR(20)</td><td>NOT NULL 默认 ''</td><td>手机号，选填，匹配 <code>^1[3-9]\d{9}$</code></td></tr>
+    <tr><td><code>ly_password</code></td><td>VARCHAR(100)</td><td>NOT NULL</td><td>bcrypt 加密后的密码，不存明文</td></tr>
+    <tr><td><code>ly_nickname</code></td><td>VARCHAR(50)</td><td>NOT NULL</td><td>昵称，列表与详情页展示</td></tr>
+    <tr><td><code>ly_avatar</code></td><td>VARCHAR(255)</td><td>NOT NULL 默认 ''</td><td>头像相对路径</td></tr>
+    <tr><td><code>ly_role</code></td><td>ENUM('user','admin')</td><td>NOT NULL 默认 'user'</td><td>角色，admin 才可进后台</td></tr>
+    <tr><td><code>ly_status</code></td><td>TINYINT</td><td>NOT NULL 默认 1</td><td>1 正常 / 0 禁用</td></tr>
+    <tr><td><code>ly_created_at</code></td><td>DATETIME</td><td>默认 CURRENT_TIMESTAMP</td><td>注册时间</td></tr>
+  </tbody>
+</table>
+
+<h3>4.2 ly_category 分类表</h3>
+<table>
+  <thead><tr><th style="width:170px">字段名</th><th style="width:180px">类型</th><th style="width:110px">约束</th><th>说明</th></tr></thead>
+  <tbody>
+    <tr><td><code>ly_id</code></td><td>INT UNSIGNED</td><td><span class="tag tag-pk">PK</span> 自增</td><td>分类 ID</td></tr>
+    <tr><td><code>ly_name</code></td><td>VARCHAR(30)</td><td>NOT NULL</td><td>分类名称，如「城市」「海岛」</td></tr>
+    <tr><td><code>ly_slug</code></td><td>VARCHAR(30)</td><td><span class="tag tag-uk">UK</span> NOT NULL</td><td>英文标识，前端筛选与 URL 参数用</td></tr>
+    <tr><td><code>ly_sort</code></td><td>INT</td><td>NOT NULL 默认 0</td><td>排序值，越小越靠前</td></tr>
+    <tr><td><code>ly_created_at</code></td><td>DATETIME</td><td>默认 CURRENT_TIMESTAMP</td><td>创建时间</td></tr>
+  </tbody>
+</table>
+
+<h3>4.3 ly_diary 日记表</h3>
+<table>
+  <thead><tr><th style="width:170px">字段名</th><th style="width:180px">类型</th><th style="width:110px">约束</th><th>说明</th></tr></thead>
+  <tbody>
+    <tr><td><code>ly_id</code></td><td>INT UNSIGNED</td><td><span class="tag tag-pk">PK</span> 自增</td><td>日记 ID，详情页 URL 传参</td></tr>
+    <tr><td><code>ly_title</code></td><td>VARCHAR(100)</td><td>NOT NULL</td><td>标题</td></tr>
+    <tr><td><code>ly_summary</code></td><td>VARCHAR(255)</td><td>NOT NULL 默认 ''</td><td>摘要，列表卡片展示</td></tr>
+    <tr><td><code>ly_content</code></td><td>TEXT</td><td>NOT NULL</td><td>正文，支持长文本</td></tr>
+    <tr><td><code>ly_cover</code></td><td>VARCHAR(255)</td><td>NOT NULL 默认 ''</td><td>封面图相对路径</td></tr>
+    <tr><td><code>ly_author_id</code></td><td>INT UNSIGNED</td><td><span class="tag tag-fk">FK</span> → ly_user</td><td>作者 ID，关联 <code>ly_user.ly_id</code></td></tr>
+    <tr><td><code>ly_category_id</code></td><td>INT UNSIGNED</td><td><span class="tag tag-fk">FK</span> → ly_category</td><td>分类 ID，关联 <code>ly_category.ly_id</code></td></tr>
+    <tr><td><code>ly_likes</code></td><td>INT</td><td>NOT NULL 默认 0</td><td>点赞数，仪表盘求和用</td></tr>
+    <tr><td><code>ly_views</code></td><td>INT</td><td>NOT NULL 默认 0</td><td>浏览数，详情页每次访问 +1</td></tr>
+    <tr><td><code>ly_status</code></td><td>TINYINT</td><td>NOT NULL 默认 1</td><td>1 已发布 / 0 草稿（前台仅查 1）</td></tr>
+    <tr><td><code>ly_created_at</code></td><td>DATETIME</td><td>默认 CURRENT_TIMESTAMP</td><td>发布时间，列表倒序依据</td></tr>
+    <tr><td><code>ly_updated_at</code></td><td>DATETIME</td><td>ON UPDATE CURRENT_TIMESTAMP</td><td>最后修改时间，自动更新</td></tr>
+  </tbody>
+</table>
+<p class="note">
+  <b>索引设计：</b><code>ly_idx_category(ly_category_id)</code>、<code>ly_idx_author(ly_author_id)</code> 支撑分类筛选与作者聚合，
+  <code>ly_idx_created(ly_created_at)</code> 支撑列表按时间倒序分页；标题 / 摘要 / 正文的模糊搜索走 <code>LIKE '%kw%'</code>。
+</p>
+
+<h3>4.4 ly_comment 评论表</h3>
+<table>
+  <thead><tr><th style="width:170px">字段名</th><th style="width:180px">类型</th><th style="width:110px">约束</th><th>说明</th></tr></thead>
+  <tbody>
+    <tr><td><code>ly_id</code></td><td>INT UNSIGNED</td><td><span class="tag tag-pk">PK</span> 自增</td><td>评论 ID</td></tr>
+    <tr><td><code>ly_diary_id</code></td><td>INT UNSIGNED</td><td><span class="tag tag-fk">FK</span> → ly_diary</td><td>所属日记，<code>ON DELETE CASCADE</code> 随日记删除</td></tr>
+    <tr><td><code>ly_user_id</code></td><td>INT UNSIGNED</td><td><span class="tag tag-fk">FK</span> → ly_user</td><td>评论人</td></tr>
+    <tr><td><code>ly_parent_id</code></td><td>INT UNSIGNED</td><td><span class="tag tag-fk">FK</span> 可空 · 自关联</td><td>父评论 ID，NULL 表示一级评论，否则为回复</td></tr>
+    <tr><td><code>ly_content</code></td><td>VARCHAR(500)</td><td>NOT NULL</td><td>评论内容，限 500 字</td></tr>
+    <tr><td><code>ly_likes</code></td><td>INT</td><td>NOT NULL 默认 0</td><td>评论点赞数</td></tr>
+    <tr><td><code>ly_status</code></td><td>TINYINT</td><td>NOT NULL 默认 1</td><td>1 正常 / 0 已隐藏（后台审核用）</td></tr>
+    <tr><td><code>ly_created_at</code></td><td>DATETIME</td><td>默认 CURRENT_TIMESTAMP</td><td>评论时间</td></tr>
+  </tbody>
+</table>
+
+<h2>五、实体关系说明</h2>
+<table>
+  <thead><tr><th style="width:80px">关系</th><th style="width:130px">主表</th><th style="width:130px">从表</th><th style="width:150px">外键字段</th><th style="width:90px">基数</th><th>业务含义</th></tr></thead>
+  <tbody>
+    <tr><td>发布</td><td><code>ly_user</code></td><td><code>ly_diary</code></td><td><code>ly_author_id</code></td><td>1 : N</td><td>一个用户可发布多篇日记，一篇日记只有一个作者</td></tr>
+    <tr><td>归属</td><td><code>ly_category</code></td><td><code>ly_diary</code></td><td><code>ly_category_id</code></td><td>1 : N</td><td>一个分类下有多篇日记，一篇日记只归一个分类</td></tr>
+    <tr><td>评论</td><td><code>ly_diary</code></td><td><code>ly_comment</code></td><td><code>ly_diary_id</code></td><td>1 : N</td><td>一篇日记可有多条评论；删日记级联删评论</td></tr>
+    <tr><td>发表</td><td><code>ly_user</code></td><td><code>ly_comment</code></td><td><code>ly_user_id</code></td><td>1 : N</td><td>一个用户可发表多条评论</td></tr>
+    <tr><td>回复</td><td><code>ly_comment</code></td><td><code>ly_comment</code></td><td><code>ly_parent_id</code></td><td>1 : N（自关联）</td><td>一条评论可被多条评论回复，形成两级结构</td></tr>
+  </tbody>
+</table>
+
+<h2>六、建表 SQL（路径 A：MySQL 建库建表）</h2>
+<p class="lead">以下为完整建库建表语句，可直接在 MySQL 8.0 执行；完整版（含全部测试数据）见 <code>backend/ly_icity.sql</code>。</p>
+
+<pre><span class="c">-- 1. 创建数据库</span>
+CREATE DATABASE IF NOT EXISTS ly_icity DEFAULT CHARSET utf8mb4 COLLATE utf8mb4_general_ci;
+USE ly_icity;
+
+<span class="c">-- 2. 用户表</span>
+CREATE TABLE IF NOT EXISTS ly_user (
+  ly_id         INT UNSIGNED NOT NULL AUTO_INCREMENT COMMENT '用户ID',
+  ly_username   VARCHAR(50)  NOT NULL COMMENT '登录账号',
+  ly_email      VARCHAR(100) NOT NULL DEFAULT '' COMMENT '邮箱',
+  ly_phone      VARCHAR(20)  NOT NULL DEFAULT '' COMMENT '手机号',
+  ly_password   VARCHAR(100) NOT NULL COMMENT 'bcrypt 加密密码',
+  ly_nickname   VARCHAR(50)  NOT NULL COMMENT '昵称',
+  ly_avatar     VARCHAR(255) NOT NULL DEFAULT '' COMMENT '头像地址',
+  ly_role       ENUM('user','admin') NOT NULL DEFAULT 'user' COMMENT '角色',
+  ly_status     TINYINT      NOT NULL DEFAULT 1 COMMENT '1正常 0禁用',
+  ly_created_at DATETIME     NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+  PRIMARY KEY (ly_id),
+  UNIQUE KEY ly_uk_username (ly_username)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='用户表';
+
+<span class="c">-- 3. 分类表</span>
+CREATE TABLE IF NOT EXISTS ly_category (
+  ly_id         INT UNSIGNED NOT NULL AUTO_INCREMENT COMMENT '分类ID',
+  ly_name       VARCHAR(30)  NOT NULL COMMENT '分类名称',
+  ly_slug       VARCHAR(30)  NOT NULL COMMENT '分类标识',
+  ly_sort       INT          NOT NULL DEFAULT 0 COMMENT '排序值',
+  ly_created_at DATETIME     NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+  PRIMARY KEY (ly_id),
+  UNIQUE KEY ly_uk_slug (ly_slug)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='日记分类表';
+
+<span class="c">-- 4. 日记表</span>
+CREATE TABLE IF NOT EXISTS ly_diary (
+  ly_id          INT UNSIGNED NOT NULL AUTO_INCREMENT COMMENT '日记ID',
+  ly_title       VARCHAR(100) NOT NULL COMMENT '标题',
+  ly_summary     VARCHAR(255) NOT NULL DEFAULT '' COMMENT '摘要',
+  ly_content     TEXT         NOT NULL COMMENT '正文',
+  ly_cover       VARCHAR(255) NOT NULL DEFAULT '' COMMENT '封面图',
+  ly_author_id   INT UNSIGNED NOT NULL COMMENT '作者ID',
+  ly_category_id INT UNSIGNED NOT NULL COMMENT '分类ID',
+  ly_likes       INT          NOT NULL DEFAULT 0 COMMENT '点赞数',
+  ly_views       INT          NOT NULL DEFAULT 0 COMMENT '浏览数',
+  ly_status      TINYINT      NOT NULL DEFAULT 1 COMMENT '1已发布 0草稿',
+  ly_created_at  DATETIME     NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+  ly_updated_at  DATETIME     NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
+  PRIMARY KEY (ly_id),
+  KEY ly_idx_category (ly_category_id),
+  KEY ly_idx_author (ly_author_id),
+  KEY ly_idx_created (ly_created_at),
+  CONSTRAINT ly_fk_diary_user     FOREIGN KEY (ly_author_id)   REFERENCES ly_user (ly_id),
+  CONSTRAINT ly_fk_diary_category FOREIGN KEY (ly_category_id) REFERENCES ly_category (ly_id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='日记表';
+
+<span class="c">-- 5. 评论表（第 4 个实体，自关联实现回复）</span>
+CREATE TABLE IF NOT EXISTS ly_comment (
+  ly_id         INT UNSIGNED NOT NULL AUTO_INCREMENT COMMENT '评论ID',
+  ly_diary_id   INT UNSIGNED NOT NULL COMMENT '所属日记ID',
+  ly_user_id    INT UNSIGNED NOT NULL COMMENT '评论人ID',
+  ly_parent_id  INT UNSIGNED NULL DEFAULT NULL COMMENT '父评论ID，NULL 表示一级评论',
+  ly_content    VARCHAR(500) NOT NULL COMMENT '评论内容',
+  ly_likes      INT          NOT NULL DEFAULT 0 COMMENT '点赞数',
+  ly_status     TINYINT      NOT NULL DEFAULT 1 COMMENT '1正常 0已隐藏',
+  ly_created_at DATETIME     NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '评论时间',
+  PRIMARY KEY (ly_id),
+  KEY ly_idx_comment_diary (ly_diary_id),
+  KEY ly_idx_comment_user (ly_user_id),
+  KEY ly_idx_comment_parent (ly_parent_id),
+  KEY ly_idx_comment_created (ly_created_at),
+  CONSTRAINT ly_fk_comment_diary  FOREIGN KEY (ly_diary_id)  REFERENCES ly_diary (ly_id) ON DELETE CASCADE,
+  CONSTRAINT ly_fk_comment_user   FOREIGN KEY (ly_user_id)   REFERENCES ly_user (ly_id),
+  CONSTRAINT ly_fk_comment_parent FOREIGN KEY (ly_parent_id) REFERENCES ly_comment (ly_id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='日记评论表';</pre>
+
+<h2>七、测试数据与校验</h2>
+<p class="lead">每张表均插入不少于 8 条有真实业务意义的数据（均为香港本地场景的真实地名与体验描述）。</p>
+<table>
+  <thead><tr><th style="width:150px">表名</th><th style="width:110px">记录数</th><th>说明</th></tr></thead>
+  <tbody>
+    <tr><td><code>ly_user</code></td><td>8</td><td>1 个管理员 admin + 7 个普通用户，密码 bcrypt 加密</td></tr>
+    <tr><td><code>ly_category</code></td><td>8</td><td>城市、海岛、自然、生活、美食、建筑、夜景、人文</td></tr>
+    <tr><td><code>ly_diary</code></td><td>12</td><td>覆盖 8 个分类，发布时间跨 11 月—12 月，支撑趋势图</td></tr>
+    <tr><td><code>ly_comment</code></td><td>16</td><td>含 4 条二级回复（<code>ly_parent_id</code> 非空），覆盖 10 篇日记</td></tr>
+  </tbody>
+</table>
+<pre><span class="c">-- 数据量校验</span>
+SELECT 'ly_user' AS ly_table, COUNT(*) AS ly_count FROM ly_user
+UNION ALL SELECT 'ly_category', COUNT(*) FROM ly_category
+UNION ALL SELECT 'ly_diary',    COUNT(*) FROM ly_diary
+UNION ALL SELECT 'ly_comment',  COUNT(*) FROM ly_comment;</pre>
+
+<footer>
+  姓名：刘悦 &nbsp;|&nbsp; 学号：24002120220 &nbsp;|&nbsp; 时间：2026-12-07 &nbsp;|&nbsp; 大模型：DeepSeek-V4.1-Flash
+</footer>
+
+</div>
+</body>
+</html>

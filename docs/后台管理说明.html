@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!--
+  姓名：刘悦 | 学号：24002120220
+  时间：2026-12-09 | 大模型：DeepSeek-V4.1-Flash
+  功能：iCity 后台管理与仪表盘交付说明（截图、评分点对照、数据来源）
+-->
+<title>iCity 后台管理与仪表盘说明 - 刘悦</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: #f4f6fa;
+    color: #1f2430;
+    font-family: "PingFang SC", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+    line-height: 1.7;
+  }
+  .ly_doc {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 40px 28px 80px;
+  }
+  .ly_doc_head {
+    padding: 32px 36px;
+    border-radius: 16px;
+    background: linear-gradient(135deg, #1d2a44, #2f4f8f);
+    color: #ffffff;
+  }
+  .ly_doc_head h1 { margin: 0 0 8px; font-size: 26px; }
+  .ly_doc_head p { margin: 4px 0; font-size: 14px; color: #cfdcf5; }
+  .ly_section {
+    margin-top: 32px;
+    padding: 26px 30px;
+    border-radius: 14px;
+    background: #ffffff;
+    box-shadow: 0 4px 18px rgba(29, 42, 68, 0.06);
+  }
+  .ly_section h2 {
+    margin: 0 0 6px;
+    font-size: 20px;
+    color: #1d2a44;
+  }
+  .ly_section h3 {
+    margin: 26px 0 8px;
+    font-size: 16px;
+    color: #2f4f8f;
+  }
+  .ly_section p, .ly_section li { font-size: 14px; color: #4a5568; }
+  .ly_section ul { padding-left: 22px; margin: 8px 0; }
+  .ly_table {
+    width: 100%;
+    margin: 14px 0;
+    border-collapse: collapse;
+    font-size: 13.5px;
+  }
+  .ly_table th, .ly_table td {
+    padding: 10px 12px;
+    border: 1px solid #e2e8f0;
+    text-align: left;
+    vertical-align: top;
+  }
+  .ly_table th { background: #eef3fc; color: #1d2a44; font-weight: 600; }
+  .ly_ok { color: #1a7f4b; font-weight: 600; }
+  .ly_shot {
+    margin: 18px 0 26px;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    overflow: hidden;
+    background: #fbfcfe;
+  }
+  .ly_shot img { display: block; width: 100%; height: auto; }
+  .ly_shot figcaption {
+    padding: 10px 14px;
+    font-size: 13px;
+    color: #5a6577;
+    background: #f7f9fd;
+    border-top: 1px solid #e2e8f0;
+  }
+  .ly_shot_row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+    align-items: start;
+  }
+  .ly_mobile_row {
+    display: grid;
+    grid-template-columns: 375px 375px;
+    gap: 24px;
+    justify-content: start;
+  }
+  .ly_mobile_row .ly_shot img { width: 100%; }
+  .ly_note {
+    margin: 14px 0;
+    padding: 12px 16px;
+    border-left: 4px solid #4a7fd4;
+    background: #f2f6ff;
+    font-size: 13.5px;
+    color: #3b4a66;
+  }
+  .ly_doc_foot {
+    margin-top: 36px;
+    text-align: center;
+    font-size: 12.5px;
+    color: #93a0b5;
+  }
+  @media (max-width: 900px) {
+    .ly_shot_row, .ly_mobile_row { grid-template-columns: 1fr; }
+    .ly_mobile_row { justify-content: center; }
+    .ly_section { padding: 20px 18px; }
+  }
+</style>
+</head>
+<body>
+<div class="ly_doc">
+  <header class="ly_doc_head">
+    <h1>iCity 我的日记 —— 后台管理与仪表盘说明</h1>
+    <p>姓名：刘悦 ｜ 学号：24002120220 ｜ 时间：2026-12-09 ｜ 大模型：DeepSeek-V4.1-Flash</p>
+    <p>技术：原生 HTML / CSS / JavaScript（ES6+）· Node.js + Express + MySQL · 无任何第三方库与 CDN 引用</p>
+  </header>
+
+  <section class="ly_section">
+    <h2>一、评分点对照</h2>
+    <table class="ly_table">
+      <thead>
+        <tr><th>评分点</th><th>实现情况</th><th>佐证</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>管理 3 个实体</td>
+          <td><span class="ly_ok">已实现</span>：日记、分类、用户</td>
+          <td>截图 05、13、16</td>
+        </tr>
+        <tr>
+          <td>每个实体增、删、改、查（列表）</td>
+          <td><span class="ly_ok">已实现</span>：新增/编辑弹窗、删除确认、列表查询</td>
+          <td>截图 08–12、14–15、18；删除接口截图见接口测试 14/18/21</td>
+        </tr>
+        <tr>
+          <td>搜索与分页</td>
+          <td><span class="ly_ok">已实现</span>：日记按标题/摘要/正文搜索，用户按账号/昵称搜索；服务端分页</td>
+          <td>截图 05（分页 1/2）、07（搜索“海”）、17（搜索“liu”）</td>
+        </tr>
+        <tr>
+          <td>覆盖前台列表与详情的主要内容</td>
+          <td><span class="ly_ok">已实现</span>：日记管理覆盖标题、摘要、正文、封面、分类、状态、作者、浏览量、点赞</td>
+          <td>截图 05、08、10</td>
+        </tr>
+        <tr>
+          <td>未登录访问管理接口被拦截</td>
+          <td><span class="ly_ok">已实现</span>：接口返回 401 / 403，页面跳转登录页并携带 redirect 参数</td>
+          <td>截图 03；接口测试截图 22、23</td>
+        </tr>
+        <tr>
+          <td>仪表盘图表由接口真实数据驱动</td>
+          <td><span class="ly_ok">已实现</span>：KPI 与两张图表均来自 <code>GET /api/admin/dashboard</code>，Canvas 原生绘制，无写死数据</td>
+          <td>截图 04；接口测试截图 10</td>
+        </tr>
+        <tr>
+          <td>不少于 1 个图表</td>
+          <td><span class="ly_ok">已实现</span>：分类分布柱状图、近 6 个月发布趋势折线图（共 2 个）</td>
+          <td>截图 04</td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="ly_note">
+      课程要求禁止使用第三方库与 CDN，因此图表未引入 ECharts，而是使用原生 Canvas 2D 绘制，同样满足“图表数据来自统计接口、不得写死”的要求。
+    </div>
+  </section>
+
+  <section class="ly_section">
+    <h2>二、登录与注册页面</h2>
+    <div class="ly_mobile_row">
+      <figure class="ly_shot">
+        <img src="后台管理截图/01_登录页.png" alt="登录页">
+        <figcaption>01 登录页：支持用户名 / 邮箱 / 手机号，密码可见切换，登录成功保存 token</figcaption>
+      </figure>
+      <figure class="ly_shot">
+        <img src="后台管理截图/02_注册页.png" alt="注册页">
+        <figcaption>02 注册页：邮箱、用户名、密码正则校验，密码使用 bcrypt 加密存储</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="ly_section">
+    <h2>三、鉴权拦截</h2>
+    <figure class="ly_shot">
+      <img src="后台管理截图/03_未登录访问后台跳转登录.png" alt="未登录访问后台跳转登录页">
+      <figcaption>03 未登录直接访问 /admin.html，被重定向到 /login.html?redirect=admin.html，后台页面未渲染</figcaption>
+    </figure>
+    <div class="ly_shot_row">
+      <figure class="ly_shot">
+        <img src="接口测试截图/22_GET_api_admin_dashboard_no_token.png" alt="无 token 访问管理接口返回 401">
+        <figcaption>接口层：无 token 调用 /api/admin/dashboard 返回 HTTP 401</figcaption>
+      </figure>
+      <figure class="ly_shot">
+        <img src="接口测试截图/23_GET_api_admin_dashboard_forbidden.png" alt="普通用户访问管理接口返回 403">
+        <figcaption>接口层：普通用户 token 调用返回 HTTP 403，前端统一拦截并清理登录态</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="ly_section">
+    <h2>四、仪表盘（数据来自统计接口）</h2>
+    <figure class="ly_shot">
+      <img src="后台管理截图/04_仪表盘.png" alt="后台仪表盘">
+      <figcaption>04 仪表盘：4 个 KPI + 分类分布柱状图 + 近 6 个月发布趋势折线图</figcaption>
+    </figure>
+    <div class="ly_note">
+      数据来源：页面加载时请求 <code>GET /api/admin/dashboard</code>，接口返回
+      <code>diary.lyTotal、lyViewTotal、lyLikeTotal、userTotal、byCategory[]、trend[]</code>；
+      当前截图对应数据为日记 12 篇、总浏览量 14440、总点赞 1193、注册用户 8 个，与数据库一致。
+      趋势图当前只有 2026-11 与 2026-12 两个月份点，是测试数据的实际分布，未做任何补点。
+    </div>
+  </section>
+
+  <section class="ly_section">
+    <h2>五、日记管理（增 / 删 / 改 / 查 + 搜索 + 分页）</h2>
+    <figure class="ly_shot">
+      <img src="后台管理截图/05_日记管理列表.png" alt="日记管理列表">
+      <figcaption>05 日记列表：显示 ID、标题、分类、作者、赞/浏览、状态、创建时间与操作；右下角为服务端分页（共 2 页）</figcaption>
+    </figure>
+    <figure class="ly_shot">
+      <img src="后台管理截图/07_日记搜索.png" alt="日记搜索">
+      <figcaption>07 搜索“海”：返回标题或正文包含“海”的记录，分页同步更新为 1 页</figcaption>
+    </figure>
+    <div class="ly_shot_row">
+      <figure class="ly_shot">
+        <img src="后台管理截图/08_新增日记弹窗.png" alt="新增日记弹窗">
+        <figcaption>08 新增日记：填写标题、摘要、正文，选择封面、分类与状态</figcaption>
+      </figure>
+      <figure class="ly_shot">
+        <img src="后台管理截图/09_新增成功列表.png" alt="新增成功后的列表">
+        <figcaption>09 新增成功：列表首行出现新记录（ID 20，作者刘悦）</figcaption>
+      </figure>
+    </div>
+    <div class="ly_shot_row">
+      <figure class="ly_shot">
+        <img src="后台管理截图/10_编辑日记弹窗.png" alt="编辑日记弹窗">
+        <figcaption>10 编辑日记：弹窗回填原有内容，可修改后保存</figcaption>
+      </figure>
+      <figure class="ly_shot">
+        <img src="后台管理截图/11_修改成功列表.png" alt="修改成功后的列表">
+        <figcaption>11 修改成功：标题更新为“后台演示日记（已修改）”</figcaption>
+      </figure>
+    </div>
+    <figure class="ly_shot">
+      <img src="后台管理截图/12_删除后列表.png" alt="删除后的列表">
+      <figcaption>12 删除成功：演示记录已从列表移除，总数恢复为 12 篇</figcaption>
+    </figure>
+    <div class="ly_note">
+      删除操作使用浏览器原生确认框，系统弹窗无法进入页面截图；上图为确认删除后的列表状态，删除接口的实际请求与响应见
+      <a href="接口测试截图/14_DELETE_api_admin_diaries_id.png">接口测试截图 14</a>。
+    </div>
+  </section>
+
+  <section class="ly_section">
+    <h2>六、分类管理（增 / 删 / 改 / 查）</h2>
+    <div class="ly_shot_row">
+      <figure class="ly_shot">
+        <img src="后台管理截图/13_分类管理列表.png" alt="分类管理列表">
+        <figcaption>13 分类列表：名称、标识、排序、日记数，支持编辑与删除</figcaption>
+      </figure>
+      <figure class="ly_shot">
+        <img src="后台管理截图/14_新增分类弹窗.png" alt="新增分类弹窗">
+        <figcaption>14 新增分类：名称、标识（小写字母/数字/下划线）、排序值</figcaption>
+      </figure>
+    </div>
+    <figure class="ly_shot">
+      <img src="后台管理截图/15_分类新增后列表.png" alt="分类新增后的列表">
+      <figcaption>15 新增成功：列表末尾出现“演示分类”（标识 ly_demo_5495），演示完成后已删除</figcaption>
+    </figure>
+  </section>
+
+  <section class="ly_section">
+    <h2>七、用户管理（查 / 改 / 删 + 搜索 + 分页）</h2>
+    <figure class="ly_shot">
+      <img src="后台管理截图/16_用户管理列表.png" alt="用户管理列表">
+      <figcaption>16 用户列表：账号、昵称、角色、状态、注册时间，带分页</figcaption>
+    </figure>
+    <div class="ly_shot_row">
+      <figure class="ly_shot">
+        <img src="后台管理截图/17_用户搜索.png" alt="用户搜索">
+        <figcaption>17 搜索“liu”：按账号或昵称过滤，返回匹配用户</figcaption>
+      </figure>
+      <figure class="ly_shot">
+        <img src="后台管理截图/18_编辑用户弹窗.png" alt="编辑用户弹窗">
+        <figcaption>18 编辑用户：可修改昵称、角色与状态；当前登录管理员不可修改自身角色</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <footer class="ly_doc_foot">
+    © 2026 刘悦 · iCity 三级项目 · 后台管理与仪表盘交付说明
+  </footer>
+</div>
+</body>
+</html>

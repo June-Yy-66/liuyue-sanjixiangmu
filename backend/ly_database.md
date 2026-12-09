@@ -131,3 +131,73 @@ UPDATE ly_user SET ly_email = CONCAT(ly_username, '@icity.com') WHERE ly_email =
 - 说明：邮箱在注册时必填并用正则校验；手机号选填，填写时需匹配 `^1[3-9]\d{9}$`。
 - 登录支持用户名 / 邮箱 / 手机号三种账号形式，密码仍使用 bcrypt 加密存储。
 
+## 7. 评论表 ly_comment（2026-12-07 新增，第 4 个实体）
+
+> 设计说明：评论挂在日记下，评论人关联用户表；`ly_parent_id` 自关联实现「回复某条评论」的两级结构，
+> 为 NULL 表示一级评论。删除日记时其评论级联删除（ON DELETE CASCADE）。
+
+```sql
+CREATE TABLE IF NOT EXISTS ly_comment (
+  ly_id INT UNSIGNED NOT NULL AUTO_INCREMENT COMMENT '评论ID',
+  ly_diary_id INT UNSIGNED NOT NULL COMMENT '所属日记ID',
+  ly_user_id INT UNSIGNED NOT NULL COMMENT '评论人ID',
+  ly_parent_id INT UNSIGNED NULL DEFAULT NULL COMMENT '父评论ID，NULL 表示一级评论',
+  ly_content VARCHAR(500) NOT NULL COMMENT '评论内容',
+  ly_likes INT NOT NULL DEFAULT 0 COMMENT '点赞数',
+  ly_status TINYINT NOT NULL DEFAULT 1 COMMENT '1正常 0已隐藏',
+  ly_created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '评论时间',
+  PRIMARY KEY (ly_id),
+  KEY ly_idx_comment_diary (ly_diary_id),
+  KEY ly_idx_comment_user (ly_user_id),
+  KEY ly_idx_comment_parent (ly_parent_id),
+  KEY ly_idx_comment_created (ly_created_at),
+  CONSTRAINT ly_fk_comment_diary FOREIGN KEY (ly_diary_id) REFERENCES ly_diary (ly_id) ON DELETE CASCADE,
+  CONSTRAINT ly_fk_comment_user FOREIGN KEY (ly_user_id) REFERENCES ly_user (ly_id),
+  CONSTRAINT ly_fk_comment_parent FOREIGN KEY (ly_parent_id) REFERENCES ly_comment (ly_id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci COMMENT='日记评论表';
+```
+
+```sql
+INSERT INTO ly_comment (ly_diary_id, ly_user_id, ly_parent_id, ly_content, ly_likes, ly_status, ly_created_at) VALUES
+(1, 3, NULL, '这个角度拍得真好，我上次去人太多，完全挤不到栏杆边。', 12, 1, '2026-11-20 21:05:00'),
+(1, 7, 1,   '工作日去会好很多，周五晚上七点前到基本还有位置。', 5, 1, '2026-11-20 21:40:00'),
+(1, 5, NULL, '灯光秀是几点开始的？想照着你的时间去一趟。', 8, 1, '2026-11-21 09:12:00'),
+(2, 6, NULL, '砵典乍街那几家茶餐厅我也常去，奶茶确实比别处浓。', 6, 1, '2026-11-21 17:20:00'),
+(2, 2, 4,   '下次带你去拐角那家，菠萝油刚出炉的时候最好吃。', 4, 1, '2026-11-21 18:02:00'),
+(3, 8, NULL, '长洲的芒果糯米糍是真的顶，一次能吃三个。', 9, 1, '2026-11-22 15:30:00'),
+(4, 4, NULL, '山顶的风太大了，我上次帽子直接被吹下去。', 15, 1, '2026-11-23 19:45:00'),
+(4, 5, 7,   '哈哈哈哈这个画面感太强了，是在凌霄阁那边吗？', 7, 1, '2026-11-23 20:10:00'),
+(5, 7, NULL, '街市早上六点半就开了，七点去已经算晚的。', 4, 1, '2026-11-24 08:35:00'),
+(6, 3, NULL, '大澳的虾酱我买过一瓶，拌面特别香。', 6, 1, '2026-11-25 12:40:00'),
+(7, 8, NULL, '榕树湾到索罟湾这段路，日落前一小时出发刚刚好。', 11, 1, '2026-11-26 19:20:00'),
+(8, 6, NULL, '叮叮车二层第一排是最好的位置，就是要抢。', 13, 1, '2026-11-27 17:15:00'),
+(9, 2, NULL, '石澳的浪比浅水湾大不少，下水要注意。', 5, 1, '2026-11-28 11:30:00'),
+(10, 4, NULL, '鸭寮街淘相机要看运气，你这台成色不错。', 8, 1, '2026-11-29 16:05:00'),
+(11, 3, NULL, '一盅两件才是正经早餐，鸳鸯记得要少甜。', 10, 1, '2026-11-30 08:50:00'),
+(12, 7, NULL, '第二段走完腿会酸三天，但风景值了。', 14, 1, '2026-12-01 20:00:00');
+```
+
+## 8. 数据校验与整体导出（2026-12-07）
+
+```sql
+SELECT 'ly_user' AS ly_table, COUNT(*) AS ly_count FROM ly_user
+UNION ALL SELECT 'ly_category', COUNT(*) FROM ly_category
+UNION ALL SELECT 'ly_diary', COUNT(*) FROM ly_diary
+UNION ALL SELECT 'ly_comment', COUNT(*) FROM ly_comment;
+```
+
+预期结果：`ly_user` 8 条、`ly_category` 8 条、`ly_diary` 12 条、`ly_comment` 16 条。
+
+完整重建脚本已导出到 `backend/ly_icity.sql`（mysqldump，含建库、4 张表结构与全部测试数据），
+在新机器上执行 `mysql -u root -p < backend/ly_icity.sql` 即可一键还原。
+
+## 9. 实体关系汇总
+
+| 关系 | 主表 | 从表 | 外键字段 | 基数 | 说明 |
+| --- | --- | --- | --- | --- | --- |
+| 发布 | ly_user | ly_diary | ly_author_id | 1 : N | 一个用户可发布多篇日记 |
+| 归属 | ly_category | ly_diary | ly_category_id | 1 : N | 一篇日记只属于一个分类 |
+| 评论 | ly_diary | ly_comment | ly_diary_id | 1 : N | 一篇日记可有多条评论，删除日记级联删评论 |
+| 发表 | ly_user | ly_comment | ly_user_id | 1 : N | 一个用户可发表多条评论 |
+| 回复 | ly_comment | ly_comment | ly_parent_id | 1 : N（自关联） | 一条评论可被多条评论回复 |
+
