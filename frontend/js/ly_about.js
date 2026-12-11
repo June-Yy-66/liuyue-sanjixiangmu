@@ -73,10 +73,13 @@ function ly_aboutInit() {
     });
   });
 
-  // 设置项点击（本地日志 + 提示）
+  // 设置项点击（本地日志 + 提示；无 data-row 的链接项如后台管理直接跳转）
   document.querySelectorAll('.ly_about_row').forEach(function (ly_row) {
     ly_row.addEventListener('click', function () {
       const ly_name = ly_row.dataset.row;
+      if (!ly_name) {
+        return;
+      }
       console.log('[iCity] 点击设置项：' + ly_name);
       ly_aboutToast(ly_name + ' · 功能开发中');
     });

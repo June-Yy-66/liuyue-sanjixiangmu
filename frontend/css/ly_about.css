@@ -228,6 +228,12 @@ body {
 .ly_about_panel .ly_about_row:nth-child(2) { border-top: 0; }
 .ly_about_row:active { background: #f2f2f2; }
 
+/* 行样式链接（后台管理入口） */
+.ly_about_row_link {
+  text-decoration: none;
+  color: #1c1c1c;
+}
+
 .ly_about_row_label {
   flex: 1;
   display: flex;
