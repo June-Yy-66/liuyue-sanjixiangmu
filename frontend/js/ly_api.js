@@ -5,7 +5,7 @@
 */
 
 /* 公网后端地址：cloudflared 临时隧道，重启隧道后需同步更新此处 */
-const LY_PUBLIC_API = 'https://course-crm-picking-bathrooms.trycloudflare.com/api';
+const LY_PUBLIC_API = 'https://cardiovascular-decided-hispanic-poker.trycloudflare.com/api';
 
 /* 接口根地址：后端同源部署时用 /api；静态托管时用公网后端，未配置则回退本机 8220 */
 const LY_IS_STATIC_PAGES = /\.github\.io$/i.test(window.location.hostname);

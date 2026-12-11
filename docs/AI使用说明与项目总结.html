@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!--
+  姓名：刘悦 | 学号：24002120220
+  时间：2026-12-09 | 大模型：DeepSeek-V4.1-Flash
+  功能：AI 使用说明与项目总结（课程报告附件，可直接打印或另存为 PDF）
+-->
+<title>AI 使用说明与项目总结 - iCity</title>
+<style>
+  :root {
+    --ly-ink: #1f2430;
+    --ly-sub: #5b6472;
+    --ly-line: #e3e7ee;
+    --ly-blue: #3f6fd8;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 48px 20px 80px;
+    background: #f4f6f9;
+    color: var(--ly-ink);
+    font-family: "PingFang SC", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+    font-size: 15px;
+    line-height: 1.85;
+  }
+  .ly_paper {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 56px 64px 64px;
+    background: #fff;
+    border-radius: 10px;
+    box-shadow: 0 8px 40px rgba(31, 36, 48, .08);
+  }
+  h1 {
+    margin: 0 0 6px;
+    font-size: 26px;
+    letter-spacing: 1px;
+    text-align: center;
+  }
+  .ly_meta {
+    margin: 0 0 34px;
+    text-align: center;
+    color: var(--ly-sub);
+    font-size: 13px;
+  }
+  h2 {
+    margin: 38px 0 14px;
+    padding-left: 12px;
+    border-left: 4px solid var(--ly-blue);
+    font-size: 19px;
+  }
+  h3 {
+    margin: 24px 0 8px;
+    font-size: 15.5px;
+    color: #2b3442;
+  }
+  p { margin: 8px 0; text-align: justify; }
+  ul, ol { margin: 8px 0; padding-left: 24px; }
+  li { margin: 5px 0; }
+  table {
+    width: 100%;
+    margin: 14px 0 18px;
+    border-collapse: collapse;
+    font-size: 13.5px;
+  }
+  th, td {
+    padding: 9px 12px;
+    border: 1px solid var(--ly-line);
+    text-align: left;
+    vertical-align: top;
+  }
+  th { background: #f4f7fd; font-weight: 600; }
+  code {
+    padding: 1px 5px;
+    border-radius: 4px;
+    background: #f1f3f7;
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 13px;
+  }
+  .ly_quote {
+    margin: 12px 0;
+    padding: 10px 16px;
+    border-left: 3px solid #c8d6f5;
+    background: #f7f9fe;
+    color: #3b4454;
+    font-size: 13.5px;
+  }
+  .ly_stat {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 14px 0 18px;
+  }
+  .ly_stat_item {
+    flex: 1 1 150px;
+    padding: 12px 14px;
+    border: 1px solid var(--ly-line);
+    border-radius: 8px;
+    background: #fbfcfe;
+  }
+  .ly_stat_item b { display: block; font-size: 20px; color: var(--ly-blue); }
+  .ly_stat_item span { font-size: 12.5px; color: var(--ly-sub); }
+  .ly_end {
+    margin-top: 44px;
+    padding-top: 16px;
+    border-top: 1px dashed var(--ly-line);
+    text-align: right;
+    font-size: 13px;
+    color: var(--ly-sub);
+  }
+  @media print {
+    body { padding: 0; background: #fff; }
+    .ly_paper { max-width: none; padding: 0; box-shadow: none; border-radius: 0; }
+    h2 { page-break-after: avoid; }
+    table, .ly_stat { page-break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+<div class="ly_paper">
+  <h1>AI 使用说明与项目总结</h1>
+  <p class="ly_meta">项目：icity 的模仿与制作　|　姓名：刘悦　|　学号：24002120220　|　2026 年 12 月</p>
+
+  <h2>一、AI 使用说明</h2>
+
+  <h3>1.1 使用的工具与大模型</h3>
+  <table>
+    <tr><th style="width:28%">项目</th><th>内容</th></tr>
+    <tr><td>AI 编程工具</td><td>Trae（AI 原生 IDE，Agent 模式）</td></tr>
+    <tr><td>使用大模型</td><td>DeepSeek-V4.1-Flash</td></tr>
+    <tr><td>使用方式</td><td>通过自然语言提示词驱动：需求描述、页面还原、接口开发、问题排查、文档整理</td></tr>
+    <tr><td>使用范围</td><td>需求梳理、页面结构与样式、接口与数据库设计、调试修复、测试材料与文档撰写</td></tr>
+  </table>
+
+  <h3>1.2 AI 参与的环节</h3>
+  <table>
+    <tr><th style="width:18%">阶段</th><th style="width:40%">AI 承担的工作</th><th>本人承担的工作</th></tr>
+    <tr>
+      <td>需求与规范</td>
+      <td>根据考核要求整理页面清单、接口清单、命名与目录规范</td>
+      <td>确定选题、提供参考图、确认技术方案（Express + MySQL）</td>
+    </tr>
+    <tr>
+      <td>页面还原</td>
+      <td>按参考图编写 HTML/CSS，实现移动端 rem 适配、导航、轮播、卡片列表等</td>
+      <td>提供设计图、逐项比对差异、指出未还原之处（如列表九宫格、详情页文案）</td>
+    </tr>
+    <tr>
+      <td>接口与数据库</td>
+      <td>设计 4 张表、编写 23 个 RESTful 接口、统一 JSON 响应、实现 JWT 鉴权</td>
+      <td>确认业务字段与测试数据含义、提供数据库账号环境</td>
+    </tr>
+    <tr>
+      <td>AI 功能</td>
+      <td>接入硅基流动大模型，实现「小i」客服对话接口与聊天页</td>
+      <td>提供 API Key、确定客服名称与交互方式</td>
+    </tr>
+    <tr>
+      <td>调试</td>
+      <td>定位 MySQL 8 认证失败、CORS 拦截、GitHub 证书、图表数据不变等问题</td>
+      <td>复现问题、反馈现象与截图、确认修复结果</td>
+    </tr>
+    <tr>
+      <td>文档与测试</td>
+      <td>生成接口文档、数据库文档、测试截图与部署配置</td>
+      <td>核对数据真实性、确认提交范围、完成最终验收</td>
+    </tr>
+  </table>
+
+  <h3>1.3 典型提示词示例</h3>
+  <div class="ly_quote">1:1 还原图 1 页面，这个为首页，图片替换成图 2，页面中要有导航、轮播、推荐列表、页脚。</div>
+  <div class="ly_quote">list.html 第二个地方是九宫格，你没还原。</div>
+  <div class="ly_quote">登录与注册：完成登录、注册两个页面及接口；使用正则对用户名、密码长度、邮箱/手机号进行校验；登录成功后保存 token，刷新页面仍保持登录状态；实现密码加密存储或图形验证码中的至少 1 项。</div>
+  <div class="ly_quote">仪表盘不是要写近七日趋势吗，怎么没变化？</div>
+  <p>每次发出指令后，均按要求把时间、提示词全文、模型名称追加记录到项目根目录的 <code>liuyue_prompt.md</code>，作为 AI 使用过程的可追溯依据，不覆盖历史记录。</p>
+
+  <h3>1.4 使用规范</h3>
+  <ul>
+    <li><b>记录留痕：</b>所有提示词按时间顺序追加到 <code>liuyue_prompt.md</code>，包含时间、模型、完整提示词。</li>
+    <li><b>人工校验：</b>AI 产出的代码、数据、文档均由本人在浏览器与数据库中实际验证后才确认，不直接采信描述。</li>
+    <li><b>代码审查：</b>统一使用 <code>ly_</code> 前缀命名，文件头标注作者、时间与模型，接口与 SQL 变更同步写入接口文档和数据库文档。</li>
+    <li><b>安全约束：</b>数据库密码、JWT 密钥、大模型 API Key 只放在 <code>backend/.env</code>，通过 <code>.gitignore</code> 排除，不写入代码与仓库。</li>
+  </ul>
+
+  <h3>1.5 AI 协助解决的主要问题</h3>
+  <table>
+    <tr><th style="width:30%">问题现象</th><th>原因与处理</th></tr>
+    <tr>
+      <td>列表接口返回 500</td>
+      <td>MySQL 8 使用 <code>caching_sha2_password</code>，连接池需开启 <code>allowPublicKeyRetrieval</code>，修正后接口恢复正常。</td>
+    </tr>
+    <tr>
+      <td>GitHub Pages 打开是 README</td>
+      <td>静态站点从仓库根目录发布，根目录缺少入口文件；新增根目录 <code>index.html</code> 后按需跳转。</td>
+    </tr>
+    <tr>
+      <td>公网页面登录提示 Failed to fetch</td>
+      <td>静态托管无法访问本机 8220 后端；通过 Cloudflare 隧道临时发布后端，并将前端接口地址改为 HTTPS 公网地址。</td>
+    </tr>
+    <tr>
+      <td>仪表盘趋势图几乎不变</td>
+      <td>原统计按近 6 个月分组，测试数据集中在两个月；改为近 7 天按日统计并补零，图表随数据真实起伏。</td>
+    </tr>
+  </table>
+
+  <h3>1.6 使用心得</h3>
+  <p>AI 显著提升了页面还原和接口搭建的效率，尤其是重复性的结构代码、样式适配和文档整理。但 AI 的输出不能直接当作结果：参考图细节需要逐项比对，接口数据必须实际请求验证，涉及安全与环境的部分（数据库认证、跨域、HTTPS）必须理解原因再采用。把需求描述得越具体（页面元素、字段、错误码、交互顺序），返工越少；把每次提示词与结果记录下来，既便于回滚，也形成了完整的过程材料。</p>
+
+  <h2>二、项目总结</h2>
+
+  <h3>2.1 项目概况</h3>
+  <p>本项目以 iCity 为原型，完成了一套移动端日记社区应用：前端共 9 个前台页面，后端基于 Node.js + Express + MySQL 提供 23 个 RESTful 接口，并配套一个包含仪表盘与三个实体管理的后台系统。</p>
+  <div class="ly_stat">
+    <div class="ly_stat_item"><b>9</b><span>前台页面</span></div>
+    <div class="ly_stat_item"><b>23</b><span>后端接口</span></div>
+    <div class="ly_stat_item"><b>4</b><span>数据表</span></div>
+    <div class="ly_stat_item"><b>3</b><span>后台管理实体</span></div>
+    <div class="ly_stat_item"><b>16</b><span>JS 交互效果</span></div>
+    <div class="ly_stat_item"><b>5</b><span>CSS 动画</span></div>
+  </div>
+
+  <h3>2.2 技术栈</h3>
+  <ul>
+    <li><b>前端：</b>原生 HTML5 + CSS3 + JavaScript（ES6+），Flex/Grid 布局，rem 移动端适配，无任何框架、第三方库与 CDN。</li>
+    <li><b>后端：</b>Node.js + Express，MVC 分层（routes / controllers / models），cors、jsonwebtoken、bcryptjs、dotenv，端口 8220。</li>
+    <li><b>数据库：</b>MySQL 8，库名 <code>ly_icity</code>，mysql2 连接池。</li>
+    <li><b>部署：</b>GitHub Pages 托管静态页面，后端可本地运行，亦可通过隧道或云服务器对外提供接口。</li>
+  </ul>
+
+  <h3>2.3 已完成的功能</h3>
+  <table>
+    <tr><th style="width:24%">模块</th><th>内容</th></tr>
+    <tr><td>前台页面</td><td>欢迎页、首页（轮播 + 推荐）、列表页（分类筛选 + 分页）、世界动态页（频道切换 + 点赞）、个人详情页（URL 传参 + 相关推荐）、登录、注册、程序设置、AI 客服</td></tr>
+    <tr><td>数据接口</td><td>列表、详情、搜索、分类、注册、登录、当前用户、AI 对话，共 7 个前台接口；后台管理接口 12 个；另有健康检查等</td></tr>
+    <tr><td>登录注册</td><td>用户名/邮箱/手机号登录，正则校验，bcrypt 密码加密，JWT 登录态保持，刷新不丢失</td></tr>
+    <tr><td>后台管理</td><td>日记、分类、用户三个实体的增删改查、搜索、分页；未登录 401、无权限 403，前端统一拦截并跳转登录</td></tr>
+    <tr><td>仪表盘</td><td>日记总量、浏览量、点赞、用户数统计，分类分布柱状图与近 7 天新增折线图，数据全部来自统计接口</td></tr>
+    <tr><td>AI 客服</td><td>「小i」聊天页，快捷提问、气泡对话、打字动画、会话记忆，后端代理硅基流动大模型，密钥不下发前端</td></tr>
+  </table>
+
+  <h3>2.4 技术亮点</h3>
+  <ul>
+    <li><b>全栈闭环：</b>从建库建表、接口设计到前端渲染、后台管理形成完整链路，统一 <code>{ code, msg, data }</code> 响应格式。</li>
+    <li><b>安全实践：</b>密码 bcrypt 哈希存储，JWT 鉴权，管理接口双重校验，敏感配置与代码分离。</li>
+    <li><b>真实数据驱动：</b>页面列表、详情、后台表格与图表全部调用接口，无写死数据；数据库内置 12 篇日记等测试数据。</li>
+    <li><b>零依赖还原：</b>图标、吉祥物、背景纹理均用内联 SVG 与 CSS 绘制，图表用 Canvas 手写，满足禁止第三方库与 CDN 的要求。</li>
+  </ul>
+
+  <h3>2.5 不足与改进方向</h3>
+  <ul>
+    <li>缺少滚动监听类交互，可增加页头收起、滚动加载更多等效果。</li>
+    <li>公网访问依赖临时隧道，电脑关机即失效；后续应部署到云服务器并配置正式域名与 HTTPS。</li>
+    <li>世界动态页为满足 1:1 还原采用了静态数据，后续可改为接口驱动并保留同样的视觉结构。</li>
+    <li>未做单元测试与真机测试，兼容性仅在 Chrome、Edge 与模拟视口下验证。</li>
+  </ul>
+
+  <h3>2.6 收获</h3>
+  <p>通过本次项目，完整走通了「需求分析—数据库设计—接口开发—前端还原—调试部署—文档交付」的流程，熟悉了 Express 分层结构、MySQL 连接池、JWT 鉴权与跨域处理，也理解了移动端适配与像素级还原的取舍。更重要的是学会了把 AI 当作协作工具：用清晰的提示词表达需求，用实际测试验证结果，用记录文件保留过程，最终对交付物负责。</p>
+
+  <p class="ly_end">刘悦　24002120220　2026 年 12 月</p>
+</div>
+</body>
+</html>
